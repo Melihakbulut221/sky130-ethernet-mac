@@ -1,0 +1,399 @@
+1
+00:00:02,500 --> 00:00:06,182
+This is an Ethernet chip, designed from scratch on an
+
+2
+00:00:06,182 --> 00:00:08,298
+open 130 nm process.
+
+3
+00:00:08,358 --> 00:00:10,951
+A 10 and 100 megabit Ethernet MAC,
+
+4
+00:00:10,951 --> 00:00:14,675
+taken from Verilog all the way to a routed layout,
+
+5
+00:00:14,675 --> 00:00:16,311
+with open tools only.
+
+6
+00:00:16,371 --> 00:00:17,845
+And it starts with a question.
+
+7
+00:00:17,905 --> 00:00:19,396
+Does Ethernet need SRAM?
+
+8
+00:00:20,056 --> 00:00:21,409
+The protocol does not.
+
+9
+00:00:21,469 --> 00:00:23,787
+A frame can be handled in a single pass:
+
+10
+00:00:23,787 --> 00:00:26,672
+the checksum is computed while the bytes stream by,
+
+11
+00:00:26,672 --> 00:00:28,406
+and only compared at the end.
+
+12
+00:00:28,466 --> 00:00:30,030
+So nothing has to be stored.
+
+13
+00:00:30,090 --> 00:00:32,537
+What a MAC really needs is a small buffer,
+
+14
+00:00:32,537 --> 00:00:35,954
+to cross from the clock of the line to the clock of the host.
+
+15
+00:00:36,014 --> 00:00:38,467
+Here that is two FIFOs of 16 entries,
+
+16
+00:00:38,467 --> 00:00:39,906
+built from flip-flops.
+
+17
+00:00:39,966 --> 00:00:43,153
+304 bits in total, and no SRAM macro.
+
+18
+00:00:43,213 --> 00:00:45,616
+Real products add memory for comfort:
+
+19
+00:00:45,616 --> 00:00:49,461
+a few kilobytes, so that a slow processor does not lose frames.
+
+20
+00:00:49,521 --> 00:00:51,198
+And a switch cannot live without it.
+
+21
+00:00:51,258 --> 00:00:54,382
+Its packet queues and address tables are mostly SRAM.
+
+22
+00:00:55,042 --> 00:00:56,118
+Here is the chip.
+
+23
+00:00:56,178 --> 00:00:59,011
+On the left, the host: a simple byte stream in each
+
+24
+00:00:59,011 --> 00:01:01,195
+direction, running at 50 MHz.
+
+25
+00:01:01,255 --> 00:01:04,453
+On the right, the PHY, the analog chip that drives the cable.
+
+26
+00:01:04,513 --> 00:01:08,236
+It talks MII: four data bits at 25 MHz.
+
+27
+00:01:08,296 --> 00:01:10,475
+And it supplies two clocks of its own,
+
+28
+00:01:10,475 --> 00:01:12,589
+one for transmit and one for receive.
+
+29
+00:01:12,649 --> 00:01:14,697
+In between sit the transmitter,
+
+30
+00:01:14,697 --> 00:01:17,769
+the receiver, the two FIFOs, and a small management
+
+31
+00:01:17,769 --> 00:01:21,536
+port, MDIO, that reads and writes the registers of the PHY.
+
+32
+00:01:22,196 --> 00:01:23,438
+Transmitting a frame.
+
+33
+00:01:23,498 --> 00:01:25,670
+The host pushes bytes into the FIFO.
+
+34
+00:01:25,730 --> 00:01:28,153
+The MAC sends seven bytes of preamble,
+
+35
+00:01:28,153 --> 00:01:30,350
+a start marker, and then the data,
+
+36
+00:01:30,350 --> 00:01:31,547
+low nibble first.
+
+37
+00:01:31,607 --> 00:01:33,752
+Short frames are padded to 60 bytes.
+
+38
+00:01:33,812 --> 00:01:36,289
+Then come the four bytes of the CRC,
+
+39
+00:01:36,289 --> 00:01:39,927
+and at least 96 bit times of silence before the next frame.
+
+40
+00:01:39,987 --> 00:01:42,204
+The preamble does a second job here:
+
+41
+00:01:42,204 --> 00:01:44,607
+it gives the small FIFO time to fill.
+
+42
+00:01:45,267 --> 00:01:46,841
+Receiving is the mirror image,
+
+43
+00:01:46,841 --> 00:01:47,756
+with one trick.
+
+44
+00:01:47,816 --> 00:01:50,205
+The last four bytes of a frame are the checksum.
+
+45
+00:01:50,265 --> 00:01:52,909
+But the receiver cannot know which bytes are the last
+
+46
+00:01:52,909 --> 00:01:54,745
+ones, until the line goes quiet.
+
+47
+00:01:54,805 --> 00:01:56,955
+So every byte waits in a delay line,
+
+48
+00:01:56,955 --> 00:01:58,034
+five bytes long.
+
+49
+00:01:58,094 --> 00:02:00,622
+When the frame ends, the checksum is dropped,
+
+50
+00:02:00,622 --> 00:02:04,300
+and the last data byte goes to the host with a verdict: good or bad.
+
+51
+00:02:04,360 --> 00:02:07,385
+Bad means a wrong CRC, an error from the PHY,
+
+52
+00:02:07,385 --> 00:02:09,886
+a frame that is too short or too long,
+
+53
+00:02:09,886 --> 00:02:11,812
+or a FIFO that overflowed.
+
+54
+00:02:12,472 --> 00:02:15,314
+Three clocks, and none of them is related to the others.
+
+55
+00:02:15,374 --> 00:02:18,777
+Every signal that crosses goes through a FIFO with Gray
+
+56
+00:02:18,777 --> 00:02:22,180
+coded pointers, where only one bit changes at a time,
+
+57
+00:02:22,180 --> 00:02:24,474
+or through a two flop synchronizer.
+
+58
+00:02:24,534 --> 00:02:27,232
+The timing tool is then told to treat the three clocks
+
+59
+00:02:27,232 --> 00:02:28,272
+as asynchronous.
+
+60
+00:02:28,932 --> 00:02:30,088
+Verification.
+
+61
+00:02:30,148 --> 00:02:34,966
+One self checking testbench sends 14 frames out and 23 frames in.
+
+62
+00:02:35,026 --> 00:02:37,475
+Good ones, wrong addresses, bad checksums,
+
+63
+00:02:37,475 --> 00:02:39,592
+runts, oversize frames, an overflow.
+
+64
+00:02:39,652 --> 00:02:42,187
+The expected checksums come from Python,
+
+65
+00:02:42,187 --> 00:02:45,695
+so the hardware CRC is compared with an independent one.
+
+66
+00:02:45,755 --> 00:02:48,278
+Then I broke the design on purpose, 8 times.
+
+67
+00:02:48,338 --> 00:02:50,899
+A wrong polynomial, a short gap, no padding.
+
+68
+00:02:50,959 --> 00:02:52,071
+All 8 were caught.
+
+69
+00:02:52,131 --> 00:02:55,318
+And the same test passes on the final gate level netlist.
+
+70
+00:02:55,978 --> 00:02:57,056
+Now the layout.
+
+71
+00:02:57,116 --> 00:02:59,934
+LibreLane takes the Verilog through synthesis,
+
+72
+00:02:59,934 --> 00:03:02,567
+placement, clock trees, routing and sign-off.
+
+73
+00:03:02,627 --> 00:03:06,586
+The result: 4889 standard cells,
+
+74
+00:03:06,586 --> 00:03:12,711
+775 of them flip-flops, on a die of 307 by 318 microns.
+
+75
+00:03:12,771 --> 00:03:15,192
+That is a tenth of a square millimeter,
+
+76
+00:03:15,192 --> 00:03:16,973
+with 94 millimeters of wire.
+
+77
+00:03:17,633 --> 00:03:18,731
+Does it meet timing?
+
+78
+00:03:18,791 --> 00:03:21,098
+The slowest path is in the host domain:
+
+79
+00:03:21,098 --> 00:03:24,350
+out of the receive FIFO, through its read multiplexer,
+
+80
+00:03:24,350 --> 00:03:25,586
+to the output pins.
+
+81
+00:03:25,646 --> 00:03:28,793
+At the slow corner, hot and at low voltage,
+
+82
+00:03:28,793 --> 00:03:32,245
+it still has 5.5 ns to spare, out of 20.
+
+83
+00:03:32,305 --> 00:03:35,445
+Hold is the tight one, and the tool added about 700
+
+84
+00:03:35,445 --> 00:03:37,778
+delay buffers to keep it positive.
+
+85
+00:03:37,838 --> 00:03:39,217
+All nine corners pass.
+
+86
+00:03:39,877 --> 00:03:40,763
+Sign-off.
+
+87
+00:03:40,823 --> 00:03:43,357
+Zero design rule errors, in two checkers.
+
+88
+00:03:43,417 --> 00:03:45,022
+Layout and schematic match.
+
+89
+00:03:45,082 --> 00:03:46,626
+No antenna violations.
+
+90
+00:03:46,686 --> 00:03:47,631
+And the gaps.
+
+91
+00:03:47,691 --> 00:03:51,861
+30 pins exceed the slew limit at the slowest corner,
+
+92
+00:03:51,861 --> 00:03:54,150
+by 0.06 ns at most.
+
+93
+00:03:54,210 --> 00:03:58,210
+This is the digital MAC only: no analog PHY, no pads.
+
+94
+00:03:58,270 --> 00:03:59,741
+And it was not fabricated.
+
+95
+00:03:59,801 --> 00:04:03,042
+Every number here comes from simulation and layout tools.
+
+96
+00:04:03,702 --> 00:04:05,320
+So, does Ethernet need SRAM?
+
+97
+00:04:05,380 --> 00:04:07,187
+For a MAC like this one, no.
+
+98
+00:04:07,247 --> 00:04:09,254
+304 flip-flops are enough.
+
+99
+00:04:09,314 --> 00:04:12,443
+The Verilog, the testbench, the layout and every timing
+
+100
+00:04:12,443 --> 00:04:13,913
+report are on GitHub.

@@ -1,0 +1,2484 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+1. Executing Liberty frontend: /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+[INFO] Using SDC file '/eth/flow/runs/run1/06-yosys-synthesis/synthesis.abc.sdc' for ABC…
+
+2. Executing Verilog-2005 frontend: /eth/rtl/eth_mac_top.v
+Parsing SystemVerilog input from `/eth/rtl/eth_mac_top.v' to AST representation.
+Storing AST representation for module `$abstract\eth_mac_top'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /eth/rtl/mac_tx.v
+Parsing SystemVerilog input from `/eth/rtl/mac_tx.v' to AST representation.
+Storing AST representation for module `$abstract\mac_tx'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /eth/rtl/mac_rx.v
+Parsing SystemVerilog input from `/eth/rtl/mac_rx.v' to AST representation.
+Storing AST representation for module `$abstract\mac_rx'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /eth/rtl/async_fifo.v
+Parsing SystemVerilog input from `/eth/rtl/async_fifo.v' to AST representation.
+Storing AST representation for module `$abstract\async_fifo'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /eth/rtl/mdio_master.v
+Parsing SystemVerilog input from `/eth/rtl/mdio_master.v' to AST representation.
+Storing AST representation for module `$abstract\mdio_master'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /eth/rtl/eth_util.v
+Parsing SystemVerilog input from `/eth/rtl/eth_util.v' to AST representation.
+Storing AST representation for module `$abstract\crc32_nibble'.
+Storing AST representation for module `$abstract\reset_sync'.
+Storing AST representation for module `$abstract\sync2'.
+Storing AST representation for module `$abstract\toggle_sync'.
+Successfully finished Verilog frontend.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+9. Executing AST frontend in derive mode using pre-parsed AST for module `\eth_mac_top'.
+Generating RTLIL representation for module `\eth_mac_top'.
+
+9.1. Analyzing design hierarchy..
+Top module:  \eth_mac_top
+
+9.2. Executing AST frontend in derive mode using pre-parsed AST for module `\toggle_sync'.
+Generating RTLIL representation for module `\toggle_sync'.
+Parameter \W = 10
+Parameter \AW = 4
+
+9.3. Executing AST frontend in derive mode using pre-parsed AST for module `\async_fifo'.
+Parameter \W = 10
+Parameter \AW = 4
+Generating RTLIL representation for module `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo'.
+
+9.4. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_rx'.
+Generating RTLIL representation for module `\mac_rx'.
+
+9.5. Executing AST frontend in derive mode using pre-parsed AST for module `\sync2'.
+Generating RTLIL representation for module `\sync2'.
+
+9.6. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_tx'.
+Generating RTLIL representation for module `\mac_tx'.
+Parameter \W = 9
+Parameter \AW = 4
+
+9.7. Executing AST frontend in derive mode using pre-parsed AST for module `\async_fifo'.
+Parameter \W = 9
+Parameter \AW = 4
+Generating RTLIL representation for module `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo'.
+
+9.8. Executing AST frontend in derive mode using pre-parsed AST for module `\mdio_master'.
+Generating RTLIL representation for module `\mdio_master'.
+
+9.9. Executing AST frontend in derive mode using pre-parsed AST for module `\reset_sync'.
+Generating RTLIL representation for module `\reset_sync'.
+
+9.10. Analyzing design hierarchy..
+Top module:  \eth_mac_top
+Used module:     \toggle_sync
+Used module:     $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo
+Used module:     \mac_rx
+Used module:     \sync2
+Used module:     \mac_tx
+Used module:     $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo
+Used module:     \mdio_master
+Used module:     \reset_sync
+
+9.11. Executing AST frontend in derive mode using pre-parsed AST for module `\crc32_nibble'.
+Generating RTLIL representation for module `\crc32_nibble'.
+
+9.12. Analyzing design hierarchy..
+Top module:  \eth_mac_top
+Used module:     \toggle_sync
+Used module:     $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo
+Used module:     \mac_rx
+Used module:         \crc32_nibble
+Used module:     \sync2
+Used module:     \mac_tx
+Used module:     $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo
+Used module:     \mdio_master
+Used module:     \reset_sync
+
+9.13. Analyzing design hierarchy..
+Top module:  \eth_mac_top
+Used module:     \toggle_sync
+Used module:     $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo
+Used module:     \mac_rx
+Used module:         \crc32_nibble
+Used module:     \sync2
+Used module:     \mac_tx
+Used module:     $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo
+Used module:     \mdio_master
+Used module:     \reset_sync
+Removing unused module `$abstract\toggle_sync'.
+Removing unused module `$abstract\sync2'.
+Removing unused module `$abstract\reset_sync'.
+Removing unused module `$abstract\crc32_nibble'.
+Removing unused module `$abstract\mdio_master'.
+Removing unused module `$abstract\async_fifo'.
+Removing unused module `$abstract\mac_rx'.
+Removing unused module `$abstract\mac_tx'.
+Removing unused module `$abstract\eth_mac_top'.
+Removed 9 unused modules.
+Renaming module eth_mac_top to eth_mac_top.
+
+10. Executing ATTRMAP pass (move or copy attributes).
+
+11. Executing TRIBUF pass.
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \eth_mac_top
+Used module:     \toggle_sync
+Used module:     $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo
+Used module:     \mac_rx
+Used module:         \crc32_nibble
+Used module:     \sync2
+Used module:     \mac_tx
+Used module:     $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo
+Used module:     \mdio_master
+Used module:     \reset_sync
+
+12.2. Analyzing design hierarchy..
+Top module:  \eth_mac_top
+Used module:     \toggle_sync
+Used module:     $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo
+Used module:     \mac_rx
+Used module:         \crc32_nibble
+Used module:     \sync2
+Used module:     \mac_tx
+Used module:     $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo
+Used module:     \mdio_master
+Used module:     \reset_sync
+Removed 0 unused modules.
+
+13. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/eth/rtl/eth_mac_top.v:75$2 in module eth_mac_top.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/eth_util.v:26$182 in module reset_sync.
+Marked 3 switch rules as full_case in process $proc$/eth/rtl/mdio_master.v:33$168 in module mdio_master.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/async_fifo.v:50$163 in module $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/async_fifo.v:41$150 in module $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/async_fifo.v:32$148 in module $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.
+Marked 5 switch rules as full_case in process $proc$/eth/rtl/mac_tx.v:38$116 in module mac_tx.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/eth_util.v:40$106 in module sync2.
+Marked 9 switch rules as full_case in process $proc$/eth/rtl/mac_rx.v:93$83 in module mac_rx.
+Marked 5 switch rules as full_case in process $proc$/eth/rtl/mac_rx.v:75$72 in module mac_rx.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/mac_rx.v:56$52 in module mac_rx.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/mac_rx.v:34$44 in module mac_rx.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/async_fifo.v:50$41 in module $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/async_fifo.v:41$28 in module $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/async_fifo.v:32$26 in module $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.
+Marked 1 switch rules as full_case in process $proc$/eth/rtl/eth_util.v:54$15 in module toggle_sync.
+Removed a total of 0 dead cases.
+
+15. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 31 redundant assignments.
+Promoted 12 assignments to connections.
+
+16. Executing PROC_INIT pass (extract init attributes).
+
+17. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_s_n in `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+Found async reset \arst_n in `\reset_sync.$proc$/eth/rtl/eth_util.v:26$182'.
+Found async reset \rst_n in `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+Found async reset \rrst_n in `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:50$163'.
+Found async reset \wrst_n in `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:32$148'.
+Found async reset \rst_n in `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+Found async reset \rst_n in `\sync2.$proc$/eth/rtl/eth_util.v:40$106'.
+Found async reset \rst_n in `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+Found async reset \rst_n in `\mac_rx.$proc$/eth/rtl/mac_rx.v:34$44'.
+Found async reset \rrst_n in `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:50$41'.
+Found async reset \wrst_n in `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:32$26'.
+Found async reset \rst_n in `\toggle_sync.$proc$/eth/rtl/eth_util.v:54$15'.
+
+18. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~51 debug messages>
+
+19. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+     1/16: $0\cfg_rdata[7:0]
+     2/16: $0\md_wdata[15:0] [15:8]
+     3/16: $0\md_wdata[15:0] [7:0]
+     4/16: $0\mac_addr[47:0] [7:0]
+     5/16: $0\mac_addr[47:0] [23:16]
+     6/16: $0\mac_addr[47:0] [31:24]
+     7/16: $0\mac_addr[47:0] [39:32]
+     8/16: $0\mac_addr[47:0] [47:40]
+     9/16: $0\md_start_rd[0:0]
+    10/16: $0\cnt_err[7:0]
+    11/16: $0\cnt_ok[7:0]
+    12/16: $0\mac_addr[47:0] [15:8]
+    13/16: $0\md_reg[4:0]
+    14/16: $0\md_phy[4:0]
+    15/16: $0\ctrl[3:0]
+    16/16: $0\md_start_wr[0:0]
+Creating decoders for process `\crc32_nibble.$proc$/eth/rtl/eth_util.v:12$184'.
+Creating decoders for process `\reset_sync.$proc$/eth/rtl/eth_util.v:26$182'.
+     1/1: $0\ff[1:0]
+Creating decoders for process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+     1/8: $0\div[4:0]
+     2/8: $0\is_rd[0:0]
+     3/8: $0\bitcnt[6:0]
+     4/8: $0\sh[63:0]
+     5/8: $0\busy[0:0]
+     6/8: $0\rdata[15:0]
+     7/8: $0\mdio_oe[0:0]
+     8/8: $0\mdio_o[0:0]
+Creating decoders for process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:50$163'.
+     1/5: $0\rq2_wgray[4:0]
+     2/5: $0\rq1_wgray[4:0]
+     3/5: $0\rempty[0:0]
+     4/5: $0\rgray[4:0]
+     5/5: $0\rbin[4:0]
+Creating decoders for process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:41$150'.
+     1/3: $1$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$156
+     2/3: $1$memwr$\mem$/eth/rtl/async_fifo.v:42$140_DATA[8:0]$155
+     3/3: $1$memwr$\mem$/eth/rtl/async_fifo.v:42$140_ADDR[3:0]$154
+Creating decoders for process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:32$148'.
+     1/5: $0\wq2_rgray[4:0]
+     2/5: $0\wq1_rgray[4:0]
+     3/5: $0\wfull[0:0]
+     4/5: $0\wgray[4:0]
+     5/5: $0\wbin[4:0]
+Creating decoders for process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+     1/10: $0\bcnt[5:0]
+     2/10: $0\drain[0:0]
+     3/10: $0\crc[31:0]
+     4/10: $0\cnt[4:0]
+     5/10: $0\phase[0:0]
+     6/10: $0\state[2:0]
+     7/10: $0\done_tgl[0:0]
+     8/10: $0\mii_tx_er[0:0]
+     9/10: $0\mii_tx_en[0:0]
+    10/10: $0\mii_txd[3:0]
+Creating decoders for process `\sync2.$proc$/eth/rtl/eth_util.v:40$106'.
+     1/1: $0\ff[1:0]
+Creating decoders for process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+     1/20: $0\term_err[0:0]
+     2/20: $0\accept[0:0]
+     3/20: $0\m_mc[0:0]
+     4/20: $0\m_bc[0:0]
+     5/20: $0\m_uni[0:0]
+     6/20: $0\f_long[0:0]
+     7/20: $0\f_ovf[0:0]
+     8/20: $0\f_er[0:0]
+     9/20: $0\crc[31:0]
+    10/20: $0\sr4[7:0]
+    11/20: $0\sr3[7:0]
+    12/20: $0\sr2[7:0]
+    13/20: $0\sr1[7:0]
+    14/20: $0\sr0[7:0]
+    15/20: $0\cnt[10:0]
+    16/20: $0\lo[3:0]
+    17/20: $0\phase[0:0]
+    18/20: $0\state[2:0]
+    19/20: $0\err_tgl[0:0]
+    20/20: $0\ok_tgl[0:0]
+Creating decoders for process `\mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+     1/11: $5\fifo_we[0:0]
+     2/11: $3\fifo_wdata[9:0]
+     3/11: $4\fifo_we[0:0]
+     4/11: $2\fifo_wdata[9:0]
+     5/11: $3\set_ovf[0:0]
+     6/11: $3\fifo_we[0:0]
+     7/11: $2\set_ovf[0:0]
+     8/11: $2\fifo_we[0:0]
+     9/11: $1\set_ovf[0:0]
+    10/11: $1\fifo_we[0:0]
+    11/11: $1\fifo_wdata[9:0]
+Creating decoders for process `\mac_rx.$proc$/eth/rtl/mac_rx.v:56$52'.
+     1/1: $1\addr_byte[7:0]
+Creating decoders for process `\mac_rx.$proc$/eth/rtl/mac_rx.v:34$44'.
+     1/4: $0\dv_d[0:0]
+     2/4: $0\er_r[0:0]
+     3/4: $0\dv_r[0:0]
+     4/4: $0\rxd_r[3:0]
+Creating decoders for process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:50$41'.
+     1/5: $0\rq2_wgray[4:0]
+     2/5: $0\rq1_wgray[4:0]
+     3/5: $0\rempty[0:0]
+     4/5: $0\rgray[4:0]
+     5/5: $0\rbin[4:0]
+Creating decoders for process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:41$28'.
+     1/3: $1$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$34
+     2/3: $1$memwr$\mem$/eth/rtl/async_fifo.v:42$18_DATA[9:0]$33
+     3/3: $1$memwr$\mem$/eth/rtl/async_fifo.v:42$18_ADDR[3:0]$32
+Creating decoders for process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:32$26'.
+     1/5: $0\wq2_rgray[4:0]
+     2/5: $0\wq1_rgray[4:0]
+     3/5: $0\wfull[0:0]
+     4/5: $0\wgray[4:0]
+     5/5: $0\wbin[4:0]
+Creating decoders for process `\toggle_sync.$proc$/eth/rtl/eth_util.v:54$15'.
+     1/1: $0\ff[2:0]
+
+20. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\crc32_nibble.\i' from process `\crc32_nibble.$proc$/eth/rtl/eth_util.v:12$184'.
+No latch inferred for signal `\crc32_nibble.\crc_out' from process `\crc32_nibble.$proc$/eth/rtl/eth_util.v:12$184'.
+No latch inferred for signal `\mac_rx.\fifo_we' from process `\mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+No latch inferred for signal `\mac_rx.\fifo_wdata' from process `\mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+No latch inferred for signal `\mac_rx.\set_ovf' from process `\mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+No latch inferred for signal `\mac_rx.\addr_byte' from process `\mac_rx.$proc$/eth/rtl/mac_rx.v:56$52'.
+
+21. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\eth_mac_top.\cfg_rdata' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$909' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\mac_addr' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$914' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\ctrl' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$919' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\md_phy' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$924' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\md_reg' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$929' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\md_wdata' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$934' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\md_start_rd' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$939' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\md_start_wr' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$944' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\cnt_ok' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$949' with positive edge clock and positive level reset.
+Creating register for signal `\eth_mac_top.\cnt_err' using process `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+  created $adff cell `$procdff$954' with positive edge clock and positive level reset.
+Creating register for signal `\reset_sync.\ff' using process `\reset_sync.$proc$/eth/rtl/eth_util.v:26$182'.
+  created $adff cell `$procdff$959' with positive edge clock and positive level reset.
+Creating register for signal `\mdio_master.\mdio_o' using process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+  created $adff cell `$procdff$964' with positive edge clock and positive level reset.
+Creating register for signal `\mdio_master.\mdio_oe' using process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+  created $adff cell `$procdff$969' with positive edge clock and positive level reset.
+Creating register for signal `\mdio_master.\rdata' using process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+  created $adff cell `$procdff$974' with positive edge clock and positive level reset.
+Creating register for signal `\mdio_master.\busy' using process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+  created $adff cell `$procdff$979' with positive edge clock and positive level reset.
+Creating register for signal `\mdio_master.\div' using process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+  created $adff cell `$procdff$984' with positive edge clock and positive level reset.
+Creating register for signal `\mdio_master.\sh' using process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+  created $adff cell `$procdff$989' with positive edge clock and positive level reset.
+Creating register for signal `\mdio_master.\bitcnt' using process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+  created $adff cell `$procdff$994' with positive edge clock and positive level reset.
+Creating register for signal `\mdio_master.\is_rd' using process `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+  created $adff cell `$procdff$999' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\rempty' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:50$163'.
+  created $adff cell `$procdff$1004' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\rbin' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:50$163'.
+  created $adff cell `$procdff$1009' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\rgray' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:50$163'.
+  created $adff cell `$procdff$1014' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\rq1_wgray' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:50$163'.
+  created $adff cell `$procdff$1019' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\rq2_wgray' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:50$163'.
+  created $adff cell `$procdff$1024' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$memwr$\mem$/eth/rtl/async_fifo.v:42$140_ADDR' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:41$150'.
+  created $dff cell `$procdff$1025' with positive edge clock.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$memwr$\mem$/eth/rtl/async_fifo.v:42$140_DATA' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:41$150'.
+  created $dff cell `$procdff$1026' with positive edge clock.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:41$150'.
+  created $dff cell `$procdff$1027' with positive edge clock.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\wfull' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:32$148'.
+  created $adff cell `$procdff$1032' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\wbin' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:32$148'.
+  created $adff cell `$procdff$1037' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\wgray' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:32$148'.
+  created $adff cell `$procdff$1042' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\wq1_rgray' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:32$148'.
+  created $adff cell `$procdff$1047' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.\wq2_rgray' using process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:32$148'.
+  created $adff cell `$procdff$1052' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\mii_txd' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1057' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\mii_tx_en' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1062' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\mii_tx_er' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1067' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\done_tgl' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1072' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\state' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1077' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\phase' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1082' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\cnt' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1087' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\crc' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1092' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\drain' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1097' with positive edge clock and positive level reset.
+Creating register for signal `\mac_tx.\bcnt' using process `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+  created $adff cell `$procdff$1102' with positive edge clock and positive level reset.
+Creating register for signal `\sync2.\ff' using process `\sync2.$proc$/eth/rtl/eth_util.v:40$106'.
+  created $adff cell `$procdff$1107' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\ok_tgl' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1112' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\err_tgl' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1117' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\state' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1122' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\phase' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1127' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\lo' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1132' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\cnt' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1137' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\sr0' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1142' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\sr1' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1147' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\sr2' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1152' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\sr3' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1157' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\sr4' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1162' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\crc' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1167' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\f_er' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1172' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\f_ovf' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1177' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\f_long' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1182' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\m_uni' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1187' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\m_bc' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1192' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\m_mc' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1197' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\accept' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1202' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\term_err' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+  created $adff cell `$procdff$1207' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\rxd_r' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:34$44'.
+  created $adff cell `$procdff$1212' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\dv_r' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:34$44'.
+  created $adff cell `$procdff$1217' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\er_r' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:34$44'.
+  created $adff cell `$procdff$1222' with positive edge clock and positive level reset.
+Creating register for signal `\mac_rx.\dv_d' using process `\mac_rx.$proc$/eth/rtl/mac_rx.v:34$44'.
+  created $adff cell `$procdff$1227' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\rempty' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:50$41'.
+  created $adff cell `$procdff$1232' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\rbin' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:50$41'.
+  created $adff cell `$procdff$1237' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\rgray' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:50$41'.
+  created $adff cell `$procdff$1242' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\rq1_wgray' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:50$41'.
+  created $adff cell `$procdff$1247' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\rq2_wgray' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:50$41'.
+  created $adff cell `$procdff$1252' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$memwr$\mem$/eth/rtl/async_fifo.v:42$18_ADDR' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:41$28'.
+  created $dff cell `$procdff$1253' with positive edge clock.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$memwr$\mem$/eth/rtl/async_fifo.v:42$18_DATA' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:41$28'.
+  created $dff cell `$procdff$1254' with positive edge clock.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:41$28'.
+  created $dff cell `$procdff$1255' with positive edge clock.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\wfull' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:32$26'.
+  created $adff cell `$procdff$1260' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\wbin' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:32$26'.
+  created $adff cell `$procdff$1265' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\wgray' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:32$26'.
+  created $adff cell `$procdff$1270' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\wq1_rgray' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:32$26'.
+  created $adff cell `$procdff$1275' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.\wq2_rgray' using process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:32$26'.
+  created $adff cell `$procdff$1280' with positive edge clock and positive level reset.
+Creating register for signal `\toggle_sync.\ff' using process `\toggle_sync.$proc$/eth/rtl/eth_util.v:54$15'.
+  created $adff cell `$procdff$1285' with positive edge clock and positive level reset.
+
+22. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+23. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+Removing empty process `eth_mac_top.$proc$/eth/rtl/eth_mac_top.v:75$2'.
+Removing empty process `crc32_nibble.$proc$/eth/rtl/eth_util.v:12$184'.
+Removing empty process `reset_sync.$proc$/eth/rtl/eth_util.v:26$182'.
+Found and cleaned up 5 empty switches in `\mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+Removing empty process `mdio_master.$proc$/eth/rtl/mdio_master.v:33$168'.
+Removing empty process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:50$163'.
+Found and cleaned up 1 empty switch in `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:41$150'.
+Removing empty process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:41$150'.
+Removing empty process `$paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.$proc$/eth/rtl/async_fifo.v:32$148'.
+Found and cleaned up 14 empty switches in `\mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+Removing empty process `mac_tx.$proc$/eth/rtl/mac_tx.v:38$116'.
+Removing empty process `sync2.$proc$/eth/rtl/eth_util.v:40$106'.
+Found and cleaned up 19 empty switches in `\mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+Removing empty process `mac_rx.$proc$/eth/rtl/mac_rx.v:93$83'.
+Found and cleaned up 5 empty switches in `\mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+Removing empty process `mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+Found and cleaned up 1 empty switch in `\mac_rx.$proc$/eth/rtl/mac_rx.v:56$52'.
+Removing empty process `mac_rx.$proc$/eth/rtl/mac_rx.v:56$52'.
+Removing empty process `mac_rx.$proc$/eth/rtl/mac_rx.v:34$44'.
+Removing empty process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:50$41'.
+Found and cleaned up 1 empty switch in `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:41$28'.
+Removing empty process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:41$28'.
+Removing empty process `$paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.$proc$/eth/rtl/async_fifo.v:32$26'.
+Removing empty process `toggle_sync.$proc$/eth/rtl/eth_util.v:54$15'.
+Cleaned up 51 empty switches.
+
+24. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_top...
+Checking module crc32_nibble...
+Checking module reset_sync...
+Checking module mdio_master...
+Checking module $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo...
+Checking module mac_tx...
+Checking module sync2...
+Checking module mac_rx...
+Checking module $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo...
+Checking module toggle_sync...
+Found and reported 0 problems.
+
+25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+<suppressed ~23 debug messages>
+Optimizing module crc32_nibble.
+<suppressed ~4 debug messages>
+Optimizing module reset_sync.
+<suppressed ~2 debug messages>
+Optimizing module mdio_master.
+<suppressed ~23 debug messages>
+Optimizing module $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.
+<suppressed ~22 debug messages>
+Optimizing module mac_tx.
+<suppressed ~33 debug messages>
+Optimizing module sync2.
+<suppressed ~2 debug messages>
+Optimizing module mac_rx.
+<suppressed ~67 debug messages>
+Optimizing module $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.
+<suppressed ~22 debug messages>
+Optimizing module toggle_sync.
+<suppressed ~2 debug messages>
+
+26. Executing FLATTEN pass (flatten design).
+Deleting now unused module crc32_nibble.
+Deleting now unused module reset_sync.
+Deleting now unused module mdio_master.
+Deleting now unused module $paramod$f05d4eb61ddc24b1c810e9fda59df1de704e8bda\async_fifo.
+Deleting now unused module mac_tx.
+Deleting now unused module sync2.
+Deleting now unused module mac_rx.
+Deleting now unused module $paramod$57c7cff248a3fcd66e438b240dedf7c7b1fc7def\async_fifo.
+Deleting now unused module toggle_sync.
+<suppressed ~17 debug messages>
+
+27. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 118 unused cells and 526 unused wires.
+<suppressed ~121 debug messages>
+
+29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+30. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 559 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 467 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~276 debug messages>
+Removed a total of 92 cells.
+
+31. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u_mdio.$procmux$368: \u_mdio.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_mdio.$procmux$366: \u_mdio.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_mdio.$procmux$371: \u_mdio.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_tx.$procmux$426: \u_tx.drain -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_tx.$procmux$424: \u_tx.drain -> 1'1
+      Replacing known input bits on port B of cell $flatten\u_tx.$procmux$476: \u_tx.phase -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\u_rx.$procmux$824.
+    dead port 1/2 on $mux $flatten\u_rx.$procmux$827.
+    dead port 1/2 on $mux $flatten\u_rx.$procmux$833.
+    dead port 1/2 on $mux $flatten\u_rx.$procmux$836.
+    dead port 1/2 on $mux $flatten\u_rx.$procmux$842.
+    dead port 1/2 on $mux $flatten\u_rx.$procmux$848.
+    dead port 2/2 on $mux $flatten\u_rx.$procmux$855.
+    dead port 2/2 on $mux $flatten\u_rx.$procmux$857.
+    dead port 2/2 on $mux $flatten\u_rx.$procmux$864.
+    dead port 2/2 on $mux $flatten\u_rx.$procmux$866.
+    dead port 2/2 on $mux $flatten\u_rx.$procmux$872.
+    dead port 2/2 on $mux $flatten\u_rx.$procmux$878.
+Removed 12 multiplexer ports.
+<suppressed ~285 debug messages>
+
+32. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+    Consolidated identical input bits for $mux cell $flatten\u_rxfifo.$procmux$897:
+      Old ports: A=10'0000000000, B=10'1111111111, Y=$flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31
+      New ports: A=1'0, B=1'1, Y=$flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0]
+      New connections: $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [9:1] = { $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] $flatten\u_rxfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$18_EN[9:0]$31 [0] }
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$442: { $flatten\u_tx.$procmux$428_CMP $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:36$111_Y $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:31$108_Y $flatten\u_tx.$procmux$432_CMP $auto$opt_reduce.cc:137:opt_pmux$1306 }
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$525: { $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:36$111_Y $auto$opt_reduce.cc:137:opt_pmux$1308 }
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$536: { $flatten\u_tx.$procmux$460_CMP $auto$opt_reduce.cc:137:opt_pmux$1310 }
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$541: { $flatten\u_tx.$procmux$460_CMP $flatten\u_tx.$procmux$418_CMP $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:36$111_Y $flatten\u_tx.$procmux$432_CMP $auto$opt_reduce.cc:137:opt_pmux$1312 }
+    Consolidated identical input bits for $mux cell $flatten\u_txfifo.$procmux$397:
+      Old ports: A=9'000000000, B=9'111111111, Y=$flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153
+      New ports: A=1'0, B=1'1, Y=$flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0]
+      New connections: $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [8:1] = { $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0] $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0] $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0] $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0] $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0] $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0] $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0] $flatten\u_txfifo.$0$memwr$\mem$/eth/rtl/async_fifo.v:42$140_EN[8:0]$153 [0] }
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 6 changes.
+
+33. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 459 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 457 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+34. Executing OPT_DFF pass (perform DFF optimizations).
+
+35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 0 unused cells and 106 unused wires.
+<suppressed ~1 debug messages>
+
+36. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+37. Rerunning OPT passes. (Maybe there is more to do…)
+
+38. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~272 debug messages>
+
+39. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+40. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 457 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+41. Executing OPT_DFF pass (perform DFF optimizations).
+
+42. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+43. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+44. Executing FSM pass (extract and optimize FSM).
+
+44.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register eth_mac_top.u_rx.state.
+Found FSM state register eth_mac_top.u_tx.state.
+
+44.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\u_rx.state' from module `\eth_mac_top'.
+  found $adff cell for state register: $flatten\u_rx.$procdff$1122
+  root of input selection tree: $flatten\u_rx.$0\state[2:0]
+  found reset state: 3'000 (from async reset)
+  found ctrl input: $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:87$81_Y
+  found ctrl input: $flatten\u_rx.$procmux$769_CMP
+  found ctrl input: $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:51$46_Y
+  found ctrl input: $flatten\u_rx.$procmux$582_CMP
+  found ctrl input: $flatten\u_rx.$procmux$791_CMP
+  found ctrl input: \u_rxfifo.wfull
+  found ctrl input: \u_rx.dv_r
+  found state code: 3'011
+  found ctrl input: \u_rx.deliver
+  found state code: 3'100
+  found ctrl input: $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:110$91_Y
+  found ctrl input: $flatten\u_rx.$ne$/eth/rtl/mac_rx.v:111$92_Y
+  found state code: 3'010
+  found ctrl input: $flatten\u_rx.$logic_and$/eth/rtl/mac_rx.v:103$88_Y
+  found state code: 3'001
+  found ctrl output: $flatten\u_rx.$procmux$791_CMP
+  found ctrl output: $flatten\u_rx.$procmux$769_CMP
+  found ctrl output: $flatten\u_rx.$procmux$582_CMP
+  found ctrl output: $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:87$81_Y
+  found ctrl output: $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:51$46_Y
+  ctrl inputs: { \u_rxfifo.wfull \u_rx.dv_r \u_rx.deliver $flatten\u_rx.$logic_and$/eth/rtl/mac_rx.v:103$88_Y $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:110$91_Y $flatten\u_rx.$ne$/eth/rtl/mac_rx.v:111$92_Y }
+  ctrl outputs: { $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:51$46_Y $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:87$81_Y $flatten\u_rx.$0\state[2:0] $flatten\u_rx.$procmux$582_CMP $flatten\u_rx.$procmux$769_CMP $flatten\u_rx.$procmux$791_CMP }
+  transition:      3'000 6'-0---- ->      3'000 8'00000001
+  transition:      3'000 6'-1-0-- ->      3'011 8'00011001
+  transition:      3'000 6'-1-1-- ->      3'001 8'00001001
+  transition:      3'100 6'00---- ->      3'000 8'01000000
+  transition:      3'100 6'01---- ->      3'011 8'01011000
+  transition:      3'100 6'1----- ->      3'100 8'01100000
+  transition:      3'010 6'-00--- ->      3'000 8'10000000
+  transition:      3'010 6'001--- ->      3'000 8'10000000
+  transition:      3'010 6'101--- ->      3'100 8'10100000
+  transition:      3'010 6'-1---- ->      3'010 8'10010000
+  transition:      3'001 6'-0---- ->      3'000 8'00000100
+  transition:      3'001 6'-1--00 ->      3'001 8'00001100
+  transition:      3'001 6'-1--01 ->      3'011 8'00011100
+  transition:      3'001 6'-1--1- ->      3'010 8'00010100
+  transition:      3'011 6'-0---- ->      3'000 8'00000010
+  transition:      3'011 6'-1---- ->      3'011 8'00011010
+Extracting FSM `\u_tx.state' from module `\eth_mac_top'.
+  found $adff cell for state register: $flatten\u_tx.$procdff$1077
+  root of input selection tree: $flatten\u_tx.$0\state[2:0]
+  found reset state: 3'000 (from async reset)
+  found ctrl input: $flatten\u_tx.$procmux$422_CMP
+  found ctrl input: $flatten\u_tx.$procmux$444_CMP
+  found ctrl input: $flatten\u_tx.$procmux$432_CMP
+  found ctrl input: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:31$108_Y
+  found ctrl input: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:36$111_Y
+  found ctrl input: $flatten\u_tx.$procmux$418_CMP
+  found ctrl input: $flatten\u_tx.$procmux$460_CMP
+  found ctrl input: $flatten\u_tx.$procmux$428_CMP
+  found ctrl input: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:97$139_Y
+  found ctrl input: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:93$137_Y
+  found ctrl input: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:86$134_Y
+  found state code: 3'110
+  found ctrl input: \u_tx.phase
+  found ctrl input: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:81$131_Y
+  found state code: 3'101
+  found ctrl input: \u_txfifo.rempty
+  found state code: 3'111
+  found ctrl input: \u_tx.fifo_rdata [8]
+  found ctrl input: $flatten\u_tx.$lt$/eth/rtl/mac_tx.v:74$127_Y
+  found state code: 3'100
+  found state code: 3'011
+  found ctrl input: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:57$123_Y
+  found state code: 3'010
+  found ctrl input: \u_tx.drain
+  found ctrl input: $flatten\u_tx.$logic_and$/eth/rtl/mac_tx.v:51$121_Y
+  found state code: 3'001
+  found ctrl input: $flatten\u_tx.$logic_and$/eth/rtl/mac_tx.v:48$119_Y
+  found ctrl output: $flatten\u_tx.$procmux$460_CMP
+  found ctrl output: $flatten\u_tx.$procmux$444_CMP
+  found ctrl output: $flatten\u_tx.$procmux$432_CMP
+  found ctrl output: $flatten\u_tx.$procmux$428_CMP
+  found ctrl output: $flatten\u_tx.$procmux$422_CMP
+  found ctrl output: $flatten\u_tx.$procmux$418_CMP
+  found ctrl output: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:36$111_Y
+  found ctrl output: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:31$108_Y
+  ctrl inputs: { \u_tx.fifo_rdata [8] \u_tx.drain \u_tx.phase $flatten\u_tx.$logic_and$/eth/rtl/mac_tx.v:48$119_Y $flatten\u_tx.$logic_and$/eth/rtl/mac_tx.v:51$121_Y $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:57$123_Y $flatten\u_tx.$lt$/eth/rtl/mac_tx.v:74$127_Y $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:81$131_Y $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:86$134_Y $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:93$137_Y $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:97$139_Y \u_txfifo.rempty }
+  ctrl outputs: { $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:31$108_Y $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:36$111_Y $flatten\u_tx.$0\state[2:0] $flatten\u_tx.$procmux$418_CMP $flatten\u_tx.$procmux$422_CMP $flatten\u_tx.$procmux$428_CMP $flatten\u_tx.$procmux$432_CMP $flatten\u_tx.$procmux$444_CMP $flatten\u_tx.$procmux$460_CMP }
+  transition:      3'000 12'-0--0------- ->      3'000 11'00000001000
+  transition:      3'000 12'-0--1------- ->      3'001 11'00001001000
+  transition:      3'000 12'-1-0-------- ->      3'000 11'00000001000
+  transition:      3'000 12'-1-1-------- ->      3'110 11'00110001000
+  transition:      3'100 12'--0--------- ->      3'100 11'10100000000
+  transition:      3'100 12'--1----0---- ->      3'100 11'10100000000
+  transition:      3'100 12'--1----1---- ->      3'101 11'10101000000
+  transition:      3'010 12'------------ ->      3'011 11'00011100000
+  transition:      3'110 12'---------0-- ->      3'110 11'00110000010
+  transition:      3'110 12'---------1-- ->      3'000 11'00000000010
+  transition:      3'001 12'-----0------ ->      3'001 11'00001000001
+  transition:      3'001 12'-----1------ ->      3'010 11'00010000001
+  transition:      3'101 12'--------0--- ->      3'101 11'00101000100
+  transition:      3'101 12'--------1--- ->      3'110 11'00110000100
+  transition:      3'011 12'--0--------0 ->      3'011 11'01011000000
+  transition:      3'011 12'--0--------1 ->      3'111 11'01111000000
+  transition:      3'011 12'0-1--------- ->      3'011 11'01011000000
+  transition:      3'011 12'1-1---0----- ->      3'101 11'01101000000
+  transition:      3'011 12'1-1---1----- ->      3'100 11'01100000000
+  transition:      3'111 12'----------0- ->      3'111 11'00111010000
+  transition:      3'111 12'----------1- ->      3'000 11'00000010000
+
+44.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_tx.state$1320' from module `\eth_mac_top'.
+Optimizing FSM `$fsm$\u_rx.state$1313' from module `\eth_mac_top'.
+
+44.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 41 unused cells and 41 unused wires.
+<suppressed ~42 debug messages>
+
+44.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_rx.state$1313' from module `\eth_mac_top'.
+  Removing unused output signal $flatten\u_rx.$procmux$791_CMP.
+  Removing unused output signal $flatten\u_rx.$procmux$769_CMP.
+  Removing unused output signal $flatten\u_rx.$0\state[2:0] [0].
+  Removing unused output signal $flatten\u_rx.$0\state[2:0] [1].
+  Removing unused output signal $flatten\u_rx.$0\state[2:0] [2].
+Optimizing FSM `$fsm$\u_tx.state$1320' from module `\eth_mac_top'.
+  Removing unused output signal $flatten\u_tx.$0\state[2:0] [0].
+  Removing unused output signal $flatten\u_tx.$0\state[2:0] [1].
+  Removing unused output signal $flatten\u_tx.$0\state[2:0] [2].
+
+44.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\u_rx.state$1313' from module `\eth_mac_top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ----1
+  100 -> ---1-
+  010 -> --1--
+  001 -> -1---
+  011 -> 1----
+Recoding FSM `$fsm$\u_tx.state$1320' from module `\eth_mac_top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> -------1
+  100 -> ------1-
+  010 -> -----1--
+  110 -> ----1---
+  001 -> ---1----
+  101 -> --1-----
+  011 -> -1------
+  111 -> 1-------
+
+44.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\u_rx.state$1313' from module `eth_mac_top':
+-------------------------------------
+
+  Information on FSM $fsm$\u_rx.state$1313 (\u_rx.state):
+
+  Number of input signals:    6
+  Number of output signals:   3
+  Number of state bits:       5
+
+  Input signals:
+    0: $flatten\u_rx.$ne$/eth/rtl/mac_rx.v:111$92_Y
+    1: $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:110$91_Y
+    2: $flatten\u_rx.$logic_and$/eth/rtl/mac_rx.v:103$88_Y
+    3: \u_rx.deliver
+    4: \u_rx.dv_r
+    5: \u_rxfifo.wfull
+
+  Output signals:
+    0: $flatten\u_rx.$procmux$582_CMP
+    1: $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:87$81_Y
+    2: $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:51$46_Y
+
+  State encoding:
+    0:    5'----1  <RESET STATE>
+    1:    5'---1-
+    2:    5'--1--
+    3:    5'-1---
+    4:    5'1----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'-0----   ->     0 3'000
+      1:     0 6'-1-1--   ->     3 3'000
+      2:     0 6'-1-0--   ->     4 3'000
+      3:     1 6'00----   ->     0 3'010
+      4:     1 6'1-----   ->     1 3'010
+      5:     1 6'01----   ->     4 3'010
+      6:     2 6'-00---   ->     0 3'100
+      7:     2 6'001---   ->     0 3'100
+      8:     2 6'101---   ->     1 3'100
+      9:     2 6'-1----   ->     2 3'100
+     10:     3 6'-0----   ->     0 3'001
+     11:     3 6'-1--1-   ->     2 3'001
+     12:     3 6'-1--00   ->     3 3'001
+     13:     3 6'-1--01   ->     4 3'001
+     14:     4 6'-0----   ->     0 3'000
+     15:     4 6'-1----   ->     4 3'000
+
+-------------------------------------
+
+FSM `$fsm$\u_tx.state$1320' from module `eth_mac_top':
+-------------------------------------
+
+  Information on FSM $fsm$\u_tx.state$1320 (\u_tx.state):
+
+  Number of input signals:   12
+  Number of output signals:   8
+  Number of state bits:       8
+
+  Input signals:
+    0: \u_txfifo.rempty
+    1: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:97$139_Y
+    2: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:93$137_Y
+    3: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:86$134_Y
+    4: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:81$131_Y
+    5: $flatten\u_tx.$lt$/eth/rtl/mac_tx.v:74$127_Y
+    6: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:57$123_Y
+    7: $flatten\u_tx.$logic_and$/eth/rtl/mac_tx.v:51$121_Y
+    8: $flatten\u_tx.$logic_and$/eth/rtl/mac_tx.v:48$119_Y
+    9: \u_tx.phase
+   10: \u_tx.drain
+   11: \u_tx.fifo_rdata [8]
+
+  Output signals:
+    0: $flatten\u_tx.$procmux$460_CMP
+    1: $flatten\u_tx.$procmux$444_CMP
+    2: $flatten\u_tx.$procmux$432_CMP
+    3: $flatten\u_tx.$procmux$428_CMP
+    4: $flatten\u_tx.$procmux$422_CMP
+    5: $flatten\u_tx.$procmux$418_CMP
+    6: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:36$111_Y
+    7: $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:31$108_Y
+
+  State encoding:
+    0: 8'-------1  <RESET STATE>
+    1: 8'------1-
+    2: 8'-----1--
+    3: 8'----1---
+    4: 8'---1----
+    5: 8'--1-----
+    6: 8'-1------
+    7: 8'1-------
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 12'-0--0-------   ->     0 8'00001000
+      1:     0 12'-1-0--------   ->     0 8'00001000
+      2:     0 12'-1-1--------   ->     3 8'00001000
+      3:     0 12'-0--1-------   ->     4 8'00001000
+      4:     1 12'--1----0----   ->     1 8'10000000
+      5:     1 12'--0---------   ->     1 8'10000000
+      6:     1 12'--1----1----   ->     5 8'10000000
+      7:     2 12'------------   ->     6 8'00100000
+      8:     3 12'---------1--   ->     0 8'00000010
+      9:     3 12'---------0--   ->     3 8'00000010
+     10:     4 12'-----1------   ->     2 8'00000001
+     11:     4 12'-----0------   ->     4 8'00000001
+     12:     5 12'--------1---   ->     3 8'00000100
+     13:     5 12'--------0---   ->     5 8'00000100
+     14:     6 12'1-1---1-----   ->     1 8'01000000
+     15:     6 12'1-1---0-----   ->     5 8'01000000
+     16:     6 12'--0--------0   ->     6 8'01000000
+     17:     6 12'0-1---------   ->     6 8'01000000
+     18:     6 12'--0--------1   ->     7 8'01000000
+     19:     7 12'----------1-   ->     0 8'00010000
+     20:     7 12'----------0-   ->     7 8'00010000
+
+-------------------------------------
+
+44.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\u_rx.state$1313' from module `\eth_mac_top'.
+Mapping FSM `$fsm$\u_tx.state$1320' from module `\eth_mac_top'.
+
+45. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+<suppressed ~17 debug messages>
+
+46. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 491 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 488 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+47. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~244 debug messages>
+
+48. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+49. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 488 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+50. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$954 ($adff) from module eth_mac_top (D = $add$/eth/rtl/eth_mac_top.v:99$7_Y, Q = \cnt_err).
+Adding EN signal on $procdff$949 ($adff) from module eth_mac_top (D = $add$/eth/rtl/eth_mac_top.v:98$6_Y, Q = \cnt_ok).
+Adding EN signal on $procdff$934 ($adff) from module eth_mac_top (D = \cfg_wdata, Q = \md_wdata [15:8]).
+Adding EN signal on $procdff$934 ($adff) from module eth_mac_top (D = \cfg_wdata, Q = \md_wdata [7:0]).
+Adding EN signal on $procdff$929 ($adff) from module eth_mac_top (D = \cfg_wdata [4:0], Q = \md_reg).
+Adding EN signal on $procdff$924 ($adff) from module eth_mac_top (D = \cfg_wdata [4:0], Q = \md_phy).
+Adding EN signal on $procdff$919 ($adff) from module eth_mac_top (D = \cfg_wdata [3:0], Q = \ctrl).
+Adding EN signal on $procdff$914 ($adff) from module eth_mac_top (D = \cfg_wdata, Q = \mac_addr [7:0]).
+Adding EN signal on $procdff$914 ($adff) from module eth_mac_top (D = \cfg_wdata, Q = \mac_addr [15:8]).
+Adding EN signal on $procdff$914 ($adff) from module eth_mac_top (D = \cfg_wdata, Q = \mac_addr [23:16]).
+Adding EN signal on $procdff$914 ($adff) from module eth_mac_top (D = \cfg_wdata, Q = \mac_addr [31:24]).
+Adding EN signal on $procdff$914 ($adff) from module eth_mac_top (D = \cfg_wdata, Q = \mac_addr [39:32]).
+Adding EN signal on $procdff$914 ($adff) from module eth_mac_top (D = \cfg_wdata, Q = \mac_addr [47:40]).
+Adding EN signal on $flatten\u_tx.$procdff$1102 ($adff) from module eth_mac_top (D = $flatten\u_tx.$0\bcnt[5:0], Q = \u_tx.bcnt).
+Adding EN signal on $flatten\u_tx.$procdff$1097 ($adff) from module eth_mac_top (D = $flatten\u_tx.$0\drain[0:0], Q = \u_tx.drain).
+Adding EN signal on $flatten\u_tx.$procdff$1092 ($adff) from module eth_mac_top (D = $flatten\u_tx.$0\crc[31:0], Q = \u_tx.crc).
+Adding EN signal on $flatten\u_tx.$procdff$1087 ($adff) from module eth_mac_top (D = $flatten\u_tx.$0\cnt[4:0], Q = \u_tx.cnt).
+Adding EN signal on $flatten\u_tx.$procdff$1082 ($adff) from module eth_mac_top (D = $flatten\u_tx.$0\phase[0:0], Q = \u_tx.phase).
+Adding EN signal on $flatten\u_tx.$procdff$1067 ($adff) from module eth_mac_top (D = $flatten\u_tx.$0\mii_tx_er[0:0], Q = \u_tx.mii_tx_er).
+Adding EN signal on $flatten\u_tx.$procdff$1062 ($adff) from module eth_mac_top (D = $flatten\u_tx.$0\mii_tx_en[0:0], Q = \u_tx.mii_tx_en).
+Adding EN signal on $flatten\u_tx.$procdff$1057 ($adff) from module eth_mac_top (D = $flatten\u_tx.$0\mii_txd[3:0], Q = \u_tx.mii_txd).
+Adding EN signal on $flatten\u_rx.$procdff$1207 ($adff) from module eth_mac_top (D = \u_rx.frame_err, Q = \u_rx.term_err).
+Adding EN signal on $flatten\u_rx.$procdff$1202 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\accept[0:0], Q = \u_rx.accept).
+Adding EN signal on $flatten\u_rx.$procdff$1197 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\m_mc[0:0], Q = \u_rx.m_mc).
+Adding EN signal on $flatten\u_rx.$procdff$1192 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\m_bc[0:0], Q = \u_rx.m_bc).
+Adding EN signal on $flatten\u_rx.$procdff$1187 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\m_uni[0:0], Q = \u_rx.m_uni).
+Adding EN signal on $flatten\u_rx.$procdff$1182 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\f_long[0:0], Q = \u_rx.f_long).
+Adding EN signal on $flatten\u_rx.$procdff$1177 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\f_ovf[0:0], Q = \u_rx.f_ovf).
+Adding EN signal on $flatten\u_rx.$procdff$1172 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\f_er[0:0], Q = \u_rx.f_er).
+Adding EN signal on $flatten\u_rx.$procdff$1167 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\crc[31:0], Q = \u_rx.crc).
+Adding EN signal on $flatten\u_rx.$procdff$1162 ($adff) from module eth_mac_top (D = \u_rx.sr3, Q = \u_rx.sr4).
+Adding EN signal on $flatten\u_rx.$procdff$1157 ($adff) from module eth_mac_top (D = \u_rx.sr2, Q = \u_rx.sr3).
+Adding EN signal on $flatten\u_rx.$procdff$1152 ($adff) from module eth_mac_top (D = \u_rx.sr1, Q = \u_rx.sr2).
+Adding EN signal on $flatten\u_rx.$procdff$1147 ($adff) from module eth_mac_top (D = \u_rx.sr0, Q = \u_rx.sr1).
+Adding EN signal on $flatten\u_rx.$procdff$1142 ($adff) from module eth_mac_top (D = { \u_rx.rxd_r \u_rx.lo }, Q = \u_rx.sr0).
+Adding EN signal on $flatten\u_rx.$procdff$1137 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\cnt[10:0], Q = \u_rx.cnt).
+Adding EN signal on $flatten\u_rx.$procdff$1132 ($adff) from module eth_mac_top (D = \u_rx.rxd_r, Q = \u_rx.lo).
+Adding EN signal on $flatten\u_rx.$procdff$1127 ($adff) from module eth_mac_top (D = $flatten\u_rx.$0\phase[0:0], Q = \u_rx.phase).
+Adding EN signal on $flatten\u_rx.$procdff$1117 ($adff) from module eth_mac_top (D = $flatten\u_rx.$not$/eth/rtl/mac_rx.v:130$101_Y, Q = \u_rx.err_tgl).
+Adding EN signal on $flatten\u_rx.$procdff$1112 ($adff) from module eth_mac_top (D = $flatten\u_rx.$not$/eth/rtl/mac_rx.v:131$102_Y, Q = \u_rx.ok_tgl).
+Adding EN signal on $flatten\u_mdio.$procdff$999 ($adff) from module eth_mac_top (D = \md_start_rd, Q = \u_mdio.is_rd).
+Adding EN signal on $flatten\u_mdio.$procdff$994 ($adff) from module eth_mac_top (D = $flatten\u_mdio.$0\bitcnt[6:0], Q = \u_mdio.bitcnt).
+Adding EN signal on $flatten\u_mdio.$procdff$989 ($adff) from module eth_mac_top (D = $flatten\u_mdio.$0\sh[63:0], Q = \u_mdio.sh).
+Adding EN signal on $flatten\u_mdio.$procdff$974 ($adff) from module eth_mac_top (D = { \u_mdio.rdata [14:0] \u_mdio.u_sync.ff [1] }, Q = \u_mdio.rdata).
+Adding EN signal on $flatten\u_mdio.$procdff$969 ($adff) from module eth_mac_top (D = $flatten\u_mdio.$0\mdio_oe[0:0], Q = \u_mdio.mdio_oe).
+Adding EN signal on $flatten\u_mdio.$procdff$964 ($adff) from module eth_mac_top (D = \u_mdio.sh [63], Q = \u_mdio.mdio_o).
+
+51. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 61 unused cells and 84 unused wires.
+<suppressed ~62 debug messages>
+
+52. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+<suppressed ~20 debug messages>
+
+53. Rerunning OPT passes. (Maybe there is more to do…)
+
+54. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+55. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+56. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 543 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 503 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 500 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~129 debug messages>
+Removed a total of 43 cells.
+
+57. Executing OPT_DFF pass (perform DFF optimizations).
+
+58. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 0 unused cells and 43 unused wires.
+<suppressed ~1 debug messages>
+
+59. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+60. Rerunning OPT passes. (Maybe there is more to do…)
+
+61. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+62. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+63. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 500 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+64. Executing OPT_DFF pass (perform DFF optimizations).
+
+65. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+66. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+67. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell eth_mac_top.$auto$opt_dff.cc:235:make_patterns_logic$1656 ($ne).
+Removed top 1 bits (of 2) from port B of cell eth_mac_top.$auto$opt_dff.cc:235:make_patterns_logic$1594 ($ne).
+Removed top 1 bits (of 2) from port B of cell eth_mac_top.$auto$fsm_map.cc:77:implement_pattern_cache$1478 ($eq).
+Removed top 1 bits (of 2) from port B of cell eth_mac_top.$auto$fsm_map.cc:77:implement_pattern_cache$1473 ($eq).
+Removed top 1 bits (of 2) from port B of cell eth_mac_top.$auto$fsm_map.cc:77:implement_pattern_cache$1451 ($eq).
+Removed top 1 bits (of 2) from port B of cell eth_mac_top.$auto$fsm_map.cc:77:implement_pattern_cache$1387 ($eq).
+Removed top 2 bits (of 3) from port B of cell eth_mac_top.$auto$fsm_map.cc:77:implement_pattern_cache$1339 ($eq).
+Removed top 7 bits (of 8) from port B of cell eth_mac_top.$add$/eth/rtl/eth_mac_top.v:98$6 ($add).
+Removed top 7 bits (of 8) from port B of cell eth_mac_top.$add$/eth/rtl/eth_mac_top.v:99$7 ($add).
+Removed top 1 bits (of 4) from port B of cell eth_mac_top.$procmux$210_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell eth_mac_top.$procmux$211_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell eth_mac_top.$procmux$212_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell eth_mac_top.$procmux$213_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell eth_mac_top.$procmux$214_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell eth_mac_top.$procmux$215_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell eth_mac_top.$procmux$216_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell eth_mac_top.$flatten\u_mdio.$gt$/eth/rtl/mdio_master.v:59$180 ($gt).
+Removed top 6 bits (of 7) from port B of cell eth_mac_top.$flatten\u_mdio.$add$/eth/rtl/mdio_master.v:56$178 ($add).
+Removed top 1 bits (of 7) from port B of cell eth_mac_top.$flatten\u_mdio.$lt$/eth/rtl/mdio_master.v:55$176 ($lt).
+Removed top 4 bits (of 5) from port B of cell eth_mac_top.$flatten\u_mdio.$add$/eth/rtl/mdio_master.v:38$170 ($add).
+Removed top 1 bits (of 5) from port B of cell eth_mac_top.$flatten\u_mdio.$eq$/eth/rtl/mdio_master.v:31$167 ($eq).
+Removed top 1 bits (of 5) from port A of cell eth_mac_top.$flatten\u_txfifo.$xor$/eth/rtl/async_fifo.v:47$161 ($xor).
+Removed top 4 bits (of 5) from port B of cell eth_mac_top.$flatten\u_txfifo.$add$/eth/rtl/async_fifo.v:46$159 ($add).
+Removed top 1 bits (of 5) from port A of cell eth_mac_top.$flatten\u_txfifo.$xor$/eth/rtl/async_fifo.v:29$145 ($xor).
+Removed top 4 bits (of 5) from port B of cell eth_mac_top.$flatten\u_txfifo.$add$/eth/rtl/async_fifo.v:28$143 ($add).
+Removed top 1 bits (of 32) from port A of cell eth_mac_top.$flatten\u_tx.\u_crc.$xor$/eth/rtl/eth_util.v:15$188 ($xor).
+Removed top 1 bits (of 32) from port A of cell eth_mac_top.$flatten\u_tx.\u_crc.$xor$/eth/rtl/eth_util.v:15$192 ($xor).
+Removed top 1 bits (of 32) from port A of cell eth_mac_top.$flatten\u_tx.\u_crc.$xor$/eth/rtl/eth_util.v:15$196 ($xor).
+Removed top 4 bits (of 5) from port B of cell eth_mac_top.$flatten\u_tx.$eq$/eth/rtl/mac_tx.v:97$139 ($eq).
+Removed top 2 bits (of 5) from port B of cell eth_mac_top.$flatten\u_tx.$eq$/eth/rtl/mac_tx.v:86$134 ($eq).
+Removed top 5 bits (of 6) from port B of cell eth_mac_top.$flatten\u_tx.$add$/eth/rtl/mac_tx.v:72$126 ($add).
+Removed top 1 bits (of 5) from port B of cell eth_mac_top.$flatten\u_tx.$eq$/eth/rtl/mac_tx.v:57$123 ($eq).
+Removed top 4 bits (of 5) from port B of cell eth_mac_top.$flatten\u_tx.$add$/eth/rtl/mac_tx.v:56$122 ($add).
+Removed top 1 bits (of 32) from port A of cell eth_mac_top.$flatten\u_tx.\u_crc.$xor$/eth/rtl/eth_util.v:15$200 ($xor).
+Removed top 1 bits (of 32) from port A of cell eth_mac_top.$flatten\u_rx.\u_crc.$xor$/eth/rtl/eth_util.v:15$188 ($xor).
+Removed top 1 bits (of 32) from port A of cell eth_mac_top.$flatten\u_rx.\u_crc.$xor$/eth/rtl/eth_util.v:15$192 ($xor).
+Removed top 1 bits (of 32) from port A of cell eth_mac_top.$flatten\u_rx.\u_crc.$xor$/eth/rtl/eth_util.v:15$196 ($xor).
+Removed top 2 bits (of 3) from port B of cell eth_mac_top.$flatten\u_rx.$procmux$894_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell eth_mac_top.$flatten\u_rx.$procmux$893_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell eth_mac_top.$flatten\u_rx.$procmux$892_CMP0 ($eq).
+Removed top 8 bits (of 11) from port B of cell eth_mac_top.$flatten\u_rx.$eq$/eth/rtl/mac_rx.v:125$100 ($eq).
+Removed top 8 bits (of 11) from port B of cell eth_mac_top.$flatten\u_rx.$le$/eth/rtl/mac_rx.v:124$99 ($le).
+Removed top 10 bits (of 11) from port B of cell eth_mac_top.$flatten\u_rx.$add$/eth/rtl/mac_rx.v:121$96 ($add).
+Removed top 1 bits (of 4) from port B of cell eth_mac_top.$flatten\u_rx.$ne$/eth/rtl/mac_rx.v:111$92 ($ne).
+Removed top 1 bits (of 4) from port B of cell eth_mac_top.$flatten\u_rx.$eq$/eth/rtl/mac_rx.v:103$87 ($eq).
+Removed top 8 bits (of 11) from port B of cell eth_mac_top.$flatten\u_rx.$ge$/eth/rtl/mac_rx.v:79$73 ($ge).
+Removed top 8 bits (of 11) from port B of cell eth_mac_top.$flatten\u_rx.$ge$/eth/rtl/mac_rx.v:71$70 ($ge).
+Removed top 4 bits (of 11) from port B of cell eth_mac_top.$flatten\u_rx.$lt$/eth/rtl/mac_rx.v:70$68 ($lt).
+Removed top 1 bits (of 32) from port A of cell eth_mac_top.$flatten\u_rx.\u_crc.$xor$/eth/rtl/eth_util.v:15$200 ($xor).
+Removed top 1 bits (of 5) from port A of cell eth_mac_top.$flatten\u_rxfifo.$xor$/eth/rtl/async_fifo.v:47$39 ($xor).
+Removed top 4 bits (of 5) from port B of cell eth_mac_top.$flatten\u_rxfifo.$add$/eth/rtl/async_fifo.v:46$37 ($add).
+Removed top 1 bits (of 5) from port A of cell eth_mac_top.$flatten\u_rxfifo.$xor$/eth/rtl/async_fifo.v:29$23 ($xor).
+Removed top 4 bits (of 5) from port B of cell eth_mac_top.$flatten\u_rxfifo.$add$/eth/rtl/async_fifo.v:28$21 ($add).
+Removed top 1 bits (of 32) from wire eth_mac_top.$flatten\u_rx.\u_crc.$shr$/eth/rtl/eth_util.v:15$189_Y.
+Removed top 1 bits (of 32) from wire eth_mac_top.$flatten\u_rx.\u_crc.$shr$/eth/rtl/eth_util.v:15$193_Y.
+Removed top 1 bits (of 32) from wire eth_mac_top.$flatten\u_rx.\u_crc.$shr$/eth/rtl/eth_util.v:15$197_Y.
+Removed top 1 bits (of 32) from wire eth_mac_top.$flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$195_Y.
+Removed top 31 bits (of 32) from wire eth_mac_top.$flatten\u_rx.\u_crc.$xor$/eth/rtl/eth_util.v:15$188_Y.
+Removed top 1 bits (of 32) from wire eth_mac_top.$flatten\u_tx.\u_crc.$shr$/eth/rtl/eth_util.v:15$189_Y.
+Removed top 1 bits (of 32) from wire eth_mac_top.$flatten\u_tx.\u_crc.$shr$/eth/rtl/eth_util.v:15$193_Y.
+Removed top 1 bits (of 32) from wire eth_mac_top.$flatten\u_tx.\u_crc.$shr$/eth/rtl/eth_util.v:15$197_Y.
+Removed top 8 bits (of 32) from wire eth_mac_top.$flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y.
+Removed top 10 bits (of 32) from wire eth_mac_top.$flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$195_Y.
+
+68. Executing PEEPOPT pass (run peephole optimizers).
+
+69. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+70. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module eth_mac_top:
+  creating $macc model for $add$/eth/rtl/eth_mac_top.v:98$6 ($add).
+  creating $macc model for $add$/eth/rtl/eth_mac_top.v:99$7 ($add).
+  creating $macc model for $flatten\u_mdio.$add$/eth/rtl/mdio_master.v:38$170 ($add).
+  creating $macc model for $flatten\u_mdio.$add$/eth/rtl/mdio_master.v:56$178 ($add).
+  creating $macc model for $flatten\u_rx.$add$/eth/rtl/mac_rx.v:121$96 ($add).
+  creating $macc model for $flatten\u_rxfifo.$add$/eth/rtl/async_fifo.v:28$21 ($add).
+  creating $macc model for $flatten\u_rxfifo.$add$/eth/rtl/async_fifo.v:46$37 ($add).
+  creating $macc model for $flatten\u_tx.$add$/eth/rtl/mac_tx.v:56$122 ($add).
+  creating $macc model for $flatten\u_tx.$add$/eth/rtl/mac_tx.v:72$126 ($add).
+  creating $macc model for $flatten\u_txfifo.$add$/eth/rtl/async_fifo.v:28$143 ($add).
+  creating $macc model for $flatten\u_txfifo.$add$/eth/rtl/async_fifo.v:46$159 ($add).
+  creating $alu model for $macc $flatten\u_txfifo.$add$/eth/rtl/async_fifo.v:46$159.
+  creating $alu model for $macc $flatten\u_txfifo.$add$/eth/rtl/async_fifo.v:28$143.
+  creating $alu model for $macc $flatten\u_tx.$add$/eth/rtl/mac_tx.v:72$126.
+  creating $alu model for $macc $flatten\u_tx.$add$/eth/rtl/mac_tx.v:56$122.
+  creating $alu model for $macc $flatten\u_rxfifo.$add$/eth/rtl/async_fifo.v:46$37.
+  creating $alu model for $macc $flatten\u_rxfifo.$add$/eth/rtl/async_fifo.v:28$21.
+  creating $alu model for $macc $flatten\u_rx.$add$/eth/rtl/mac_rx.v:121$96.
+  creating $alu model for $macc $flatten\u_mdio.$add$/eth/rtl/mdio_master.v:56$178.
+  creating $alu model for $macc $flatten\u_mdio.$add$/eth/rtl/mdio_master.v:38$170.
+  creating $alu model for $macc $add$/eth/rtl/eth_mac_top.v:99$7.
+  creating $alu model for $macc $add$/eth/rtl/eth_mac_top.v:98$6.
+  creating $alu model for $flatten\u_mdio.$gt$/eth/rtl/mdio_master.v:59$180 ($gt): new $alu
+  creating $alu model for $flatten\u_mdio.$lt$/eth/rtl/mdio_master.v:55$176 ($lt): new $alu
+  creating $alu model for $flatten\u_rx.$ge$/eth/rtl/mac_rx.v:122$97 ($ge): new $alu
+  creating $alu model for $flatten\u_rx.$ge$/eth/rtl/mac_rx.v:71$70 ($ge): new $alu
+  creating $alu model for $flatten\u_rx.$ge$/eth/rtl/mac_rx.v:79$73 ($ge): new $alu
+  creating $alu model for $flatten\u_rx.$le$/eth/rtl/mac_rx.v:124$99 ($le): merged with $flatten\u_rx.$ge$/eth/rtl/mac_rx.v:79$73.
+  creating $alu model for $flatten\u_rx.$lt$/eth/rtl/mac_rx.v:70$68 ($lt): new $alu
+  creating $alu model for $flatten\u_tx.$lt$/eth/rtl/mac_tx.v:74$127 ($lt): new $alu
+  creating $alu model for $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:125$100 ($eq): merged with $flatten\u_rx.$ge$/eth/rtl/mac_rx.v:79$73.
+  creating $alu model for $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:81$131 ($eq): merged with $flatten\u_tx.$lt$/eth/rtl/mac_tx.v:74$127.
+  creating $alu cell for $flatten\u_tx.$lt$/eth/rtl/mac_tx.v:74$127, $flatten\u_tx.$eq$/eth/rtl/mac_tx.v:81$131: $auto$alumacc.cc:512:replace_alu$1769
+  creating $alu cell for $flatten\u_rx.$lt$/eth/rtl/mac_rx.v:70$68: $auto$alumacc.cc:512:replace_alu$1776
+  creating $alu cell for $flatten\u_rx.$ge$/eth/rtl/mac_rx.v:79$73, $flatten\u_rx.$le$/eth/rtl/mac_rx.v:124$99, $flatten\u_rx.$eq$/eth/rtl/mac_rx.v:125$100: $auto$alumacc.cc:512:replace_alu$1781
+  creating $alu cell for $flatten\u_rx.$ge$/eth/rtl/mac_rx.v:71$70: $auto$alumacc.cc:512:replace_alu$1796
+  creating $alu cell for $flatten\u_rx.$ge$/eth/rtl/mac_rx.v:122$97: $auto$alumacc.cc:512:replace_alu$1809
+  creating $alu cell for $flatten\u_mdio.$lt$/eth/rtl/mdio_master.v:55$176: $auto$alumacc.cc:512:replace_alu$1822
+  creating $alu cell for $flatten\u_mdio.$gt$/eth/rtl/mdio_master.v:59$180: $auto$alumacc.cc:512:replace_alu$1827
+  creating $alu cell for $add$/eth/rtl/eth_mac_top.v:98$6: $auto$alumacc.cc:512:replace_alu$1838
+  creating $alu cell for $add$/eth/rtl/eth_mac_top.v:99$7: $auto$alumacc.cc:512:replace_alu$1841
+  creating $alu cell for $flatten\u_mdio.$add$/eth/rtl/mdio_master.v:38$170: $auto$alumacc.cc:512:replace_alu$1844
+  creating $alu cell for $flatten\u_mdio.$add$/eth/rtl/mdio_master.v:56$178: $auto$alumacc.cc:512:replace_alu$1847
+  creating $alu cell for $flatten\u_rx.$add$/eth/rtl/mac_rx.v:121$96: $auto$alumacc.cc:512:replace_alu$1850
+  creating $alu cell for $flatten\u_rxfifo.$add$/eth/rtl/async_fifo.v:28$21: $auto$alumacc.cc:512:replace_alu$1853
+  creating $alu cell for $flatten\u_rxfifo.$add$/eth/rtl/async_fifo.v:46$37: $auto$alumacc.cc:512:replace_alu$1856
+  creating $alu cell for $flatten\u_tx.$add$/eth/rtl/mac_tx.v:56$122: $auto$alumacc.cc:512:replace_alu$1859
+  creating $alu cell for $flatten\u_tx.$add$/eth/rtl/mac_tx.v:72$126: $auto$alumacc.cc:512:replace_alu$1862
+  creating $alu cell for $flatten\u_txfifo.$add$/eth/rtl/async_fifo.v:28$143: $auto$alumacc.cc:512:replace_alu$1865
+  creating $alu cell for $flatten\u_txfifo.$add$/eth/rtl/async_fifo.v:46$159: $auto$alumacc.cc:512:replace_alu$1868
+  created 18 $alu and 0 $macc cells.
+
+71. Executing SHARE pass (SAT-based resource sharing).
+
+72. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+73. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 521 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+74. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+75. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+76. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 521 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+77. Executing OPT_DFF pass (perform DFF optimizations).
+
+78. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+79. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+80. Rerunning OPT passes. (Maybe there is more to do…)
+
+81. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+82. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+83. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 521 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+84. Executing OPT_DFF pass (perform DFF optimizations).
+
+85. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+86. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+87. Executing MEMORY pass.
+
+87.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+87.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+87.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing eth_mac_top.u_rxfifo.mem write port 0.
+  Analyzing eth_mac_top.u_txfifo.mem write port 0.
+
+87.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+87.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\u_rxfifo.mem'[0] in module `\eth_mac_top': no output FF found.
+Checking read port `\u_txfifo.mem'[0] in module `\eth_mac_top': no output FF found.
+Checking read port address `\u_rxfifo.mem'[0] in module `\eth_mac_top': address FF has async set and/or reset, not supported.
+Checking read port address `\u_txfifo.mem'[0] in module `\eth_mac_top': address FF has async set and/or reset, not supported.
+
+87.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+87.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+87.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+87.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+87.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+88. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+89. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+<suppressed ~163 debug messages>
+
+90. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 473 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 467 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+91. Executing OPT_DFF pass (perform DFF optimizations).
+
+92. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 5 unused cells and 99 unused wires.
+<suppressed ~6 debug messages>
+
+93. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \u_rxfifo.mem in module \eth_mac_top:
+  created 16 $dff cells and 0 static cells of width 10.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+Mapping memory \u_txfifo.mem in module \eth_mac_top:
+  created 16 $dff cells and 0 static cells of width 9.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+94. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+<suppressed ~18 debug messages>
+
+95. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 642 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 641 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+96. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~206 debug messages>
+
+97. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+    Consolidated identical input bits for $mux cell $flatten\u_rx.$procmux$830:
+      Old ports: A={ 2'00 \u_rx.sr4 }, B={ \u_rx.term_err 1'1 \u_rx.sr4 }, Y=$flatten\u_rx.$3\fifo_wdata[9:0]
+      New ports: A=2'00, B={ \u_rx.term_err 1'1 }, Y=$flatten\u_rx.$3\fifo_wdata[9:0] [9:8]
+      New connections: $flatten\u_rx.$3\fifo_wdata[9:0] [7:0] = \u_rx.sr4
+    Consolidated identical input bits for $mux cell $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187:
+      Old ports: A=0, B=32'11101101101110001000001100100000, Y={ $auto$opt_expr.cc:205:group_cell_inputs$1921 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [30:0] }
+      New ports: A=1'0, B=1'1, Y=$flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5]
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$1921 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [30:6] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [4:0] } = { $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] 3'000 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] 5'00000 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187_Y [5] 7'0000000 }
+    Consolidated identical input bits for $mux cell $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191:
+      Old ports: A=0, B=32'11101101101110001000001100100000, Y={ $auto$opt_expr.cc:205:group_cell_inputs$1924 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [30:0] }
+      New ports: A=1'0, B=1'1, Y=$flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5]
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$1924 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [30:6] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [4:0] } = { $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 3'000 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 5'00000 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 7'0000000 }
+    Consolidated identical input bits for $mux cell $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$195:
+      Old ports: A=0, B=32'11101101101110001000001100100000, Y={ $auto$opt_expr.cc:205:group_cell_inputs$1927 $auto$wreduce.cc:514:run$1755 [30:0] }
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$1755 [5]
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$1927 $auto$wreduce.cc:514:run$1755 [30:6] $auto$wreduce.cc:514:run$1755 [4:0] } = { $auto$wreduce.cc:514:run$1755 [5] $auto$wreduce.cc:514:run$1755 [5] $auto$wreduce.cc:514:run$1755 [5] 1'0 $auto$wreduce.cc:514:run$1755 [5] $auto$wreduce.cc:514:run$1755 [5] 1'0 $auto$wreduce.cc:514:run$1755 [5] $auto$wreduce.cc:514:run$1755 [5] 1'0 $auto$wreduce.cc:514:run$1755 [5] $auto$wreduce.cc:514:run$1755 [5] $auto$wreduce.cc:514:run$1755 [5] 3'000 $auto$wreduce.cc:514:run$1755 [5] 5'00000 $auto$wreduce.cc:514:run$1755 [5] $auto$wreduce.cc:514:run$1755 [5] 7'0000000 }
+    Consolidated identical input bits for $mux cell $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199:
+      Old ports: A=0, B=32'11101101101110001000001100100000, Y={ \u_rx.crc_n [31] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [30:0] }
+      New ports: A=1'0, B=1'1, Y=$flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5]
+      New connections: { \u_rx.crc_n [31] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [30:6] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [4:0] } = { $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 1'0 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 3'000 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 5'00000 $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_rx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 7'0000000 }
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$410: $auto$opt_reduce.cc:137:opt_pmux$2348
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$431: { $auto$opt_reduce.cc:137:opt_pmux$2350 \u_tx.state [5] }
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$442: { \u_tx.state [5] $auto$opt_reduce.cc:137:opt_pmux$1306 }
+    Consolidated identical input bits for $mux cell $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$187:
+      Old ports: A=0, B=32'11101101101110001000001100100000, Y={ $auto$opt_expr.cc:205:group_cell_inputs$1909 $auto$wreduce.cc:514:run$1760 [30:0] }
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$1760 [5]
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$1909 $auto$wreduce.cc:514:run$1760 [30:6] $auto$wreduce.cc:514:run$1760 [4:0] } = { $auto$wreduce.cc:514:run$1760 [5] $auto$wreduce.cc:514:run$1760 [5] $auto$wreduce.cc:514:run$1760 [5] 1'0 $auto$wreduce.cc:514:run$1760 [5] $auto$wreduce.cc:514:run$1760 [5] 1'0 $auto$wreduce.cc:514:run$1760 [5] $auto$wreduce.cc:514:run$1760 [5] 1'0 $auto$wreduce.cc:514:run$1760 [5] $auto$wreduce.cc:514:run$1760 [5] $auto$wreduce.cc:514:run$1760 [5] 3'000 $auto$wreduce.cc:514:run$1760 [5] 5'00000 $auto$wreduce.cc:514:run$1760 [5] $auto$wreduce.cc:514:run$1760 [5] 7'0000000 }
+    Consolidated identical input bits for $mux cell $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191:
+      Old ports: A=0, B=32'11101101101110001000001100100000, Y={ $auto$opt_expr.cc:205:group_cell_inputs$1912 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [30:0] }
+      New ports: A=1'0, B=1'1, Y=$flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5]
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$1912 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [30:6] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [4:0] } = { $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 1'0 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 1'0 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 1'0 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 3'000 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 5'00000 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$191_Y [5] 7'0000000 }
+    Consolidated identical input bits for $mux cell $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$195:
+      Old ports: A=0, B=32'11101101101110001000001100100000, Y={ $auto$opt_expr.cc:205:group_cell_inputs$1915 $auto$wreduce.cc:514:run$1761 [30:0] }
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$1761 [5]
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$1915 $auto$wreduce.cc:514:run$1761 [30:6] $auto$wreduce.cc:514:run$1761 [4:0] } = { $auto$wreduce.cc:514:run$1761 [5] $auto$wreduce.cc:514:run$1761 [5] $auto$wreduce.cc:514:run$1761 [5] 1'0 $auto$wreduce.cc:514:run$1761 [5] $auto$wreduce.cc:514:run$1761 [5] 1'0 $auto$wreduce.cc:514:run$1761 [5] $auto$wreduce.cc:514:run$1761 [5] 1'0 $auto$wreduce.cc:514:run$1761 [5] $auto$wreduce.cc:514:run$1761 [5] $auto$wreduce.cc:514:run$1761 [5] 3'000 $auto$wreduce.cc:514:run$1761 [5] 5'00000 $auto$wreduce.cc:514:run$1761 [5] $auto$wreduce.cc:514:run$1761 [5] 7'0000000 }
+    Consolidated identical input bits for $mux cell $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199:
+      Old ports: A=0, B=32'11101101101110001000001100100000, Y={ \u_tx.crc_n [31] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [30:0] }
+      New ports: A=1'0, B=1'1, Y=$flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5]
+      New connections: { \u_tx.crc_n [31] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [30:6] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [4:0] } = { $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 1'0 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 1'0 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 1'0 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 3'000 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 5'00000 $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] $flatten\u_tx.\u_crc.$ternary$/eth/rtl/eth_util.v:15$199_Y [5] 7'0000000 }
+  Optimizing cells in module \eth_mac_top.
+    Consolidated identical input bits for $mux cell $flatten\u_rx.$procmux$845:
+      Old ports: A=$flatten\u_rx.$3\fifo_wdata[9:0], B={ \u_rx.frame_err 1'1 \u_rx.sr4 }, Y=$flatten\u_rx.$2\fifo_wdata[9:0]
+      New ports: A=$flatten\u_rx.$3\fifo_wdata[9:0] [9:8], B={ \u_rx.frame_err 1'1 }, Y=$flatten\u_rx.$2\fifo_wdata[9:0] [9:8]
+      New connections: $flatten\u_rx.$2\fifo_wdata[9:0] [7:0] = \u_rx.sr4
+  Optimizing cells in module \eth_mac_top.
+    Consolidated identical input bits for $mux cell $flatten\u_rx.$procmux$887:
+      Old ports: A=$flatten\u_rx.$2\fifo_wdata[9:0], B={ 2'00 \u_rx.sr4 }, Y=\u_rxfifo.wdata
+      New ports: A=$flatten\u_rx.$2\fifo_wdata[9:0] [9:8], B=2'00, Y=\u_rxfifo.wdata [9:8]
+      New connections: \u_rxfifo.wdata [7:0] = \u_rx.sr4
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 14 changes.
+
+98. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 643 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 642 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+99. Executing OPT_SHARE pass.
+
+100. Executing OPT_DFF pass (perform DFF optimizations).
+
+101. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 0 unused cells and 82 unused wires.
+<suppressed ~1 debug messages>
+
+102. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+<suppressed ~48 debug messages>
+
+103. Rerunning OPT passes. (Maybe there is more to do…)
+
+104. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~190 debug messages>
+
+105. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+106. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 634 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+107. Executing OPT_SHARE pass.
+
+108. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\u_txfifo.mem[9]$2160 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[9]).
+Adding EN signal on $memory\u_txfifo.mem[8]$2158 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[8]).
+Adding EN signal on $memory\u_txfifo.mem[7]$2156 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[7]).
+Adding EN signal on $memory\u_txfifo.mem[6]$2154 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[6]).
+Adding EN signal on $memory\u_txfifo.mem[5]$2152 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[5]).
+Adding EN signal on $memory\u_txfifo.mem[4]$2150 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[4]).
+Adding EN signal on $memory\u_txfifo.mem[3]$2148 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[3]).
+Adding EN signal on $memory\u_txfifo.mem[2]$2146 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[2]).
+Adding EN signal on $memory\u_txfifo.mem[1]$2144 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[1]).
+Adding EN signal on $memory\u_txfifo.mem[15]$2172 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[15]).
+Adding EN signal on $memory\u_txfifo.mem[14]$2170 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[14]).
+Adding EN signal on $memory\u_txfifo.mem[13]$2168 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[13]).
+Adding EN signal on $memory\u_txfifo.mem[12]$2166 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[12]).
+Adding EN signal on $memory\u_txfifo.mem[11]$2164 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[11]).
+Adding EN signal on $memory\u_txfifo.mem[10]$2162 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[10]).
+Adding EN signal on $memory\u_txfifo.mem[0]$2142 ($dff) from module eth_mac_top (D = { \tx_last \tx_data }, Q = \u_txfifo.mem[0]).
+Adding EN signal on $memory\u_rxfifo.mem[9]$1955 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[9]).
+Adding EN signal on $memory\u_rxfifo.mem[8]$1953 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[8]).
+Adding EN signal on $memory\u_rxfifo.mem[7]$1951 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[7]).
+Adding EN signal on $memory\u_rxfifo.mem[6]$1949 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[6]).
+Adding EN signal on $memory\u_rxfifo.mem[5]$1947 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[5]).
+Adding EN signal on $memory\u_rxfifo.mem[4]$1945 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[4]).
+Adding EN signal on $memory\u_rxfifo.mem[3]$1943 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[3]).
+Adding EN signal on $memory\u_rxfifo.mem[2]$1941 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[2]).
+Adding EN signal on $memory\u_rxfifo.mem[1]$1939 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[1]).
+Adding EN signal on $memory\u_rxfifo.mem[15]$1967 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[15]).
+Adding EN signal on $memory\u_rxfifo.mem[14]$1965 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[14]).
+Adding EN signal on $memory\u_rxfifo.mem[13]$1963 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[13]).
+Adding EN signal on $memory\u_rxfifo.mem[12]$1961 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[12]).
+Adding EN signal on $memory\u_rxfifo.mem[11]$1959 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[11]).
+Adding EN signal on $memory\u_rxfifo.mem[10]$1957 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[10]).
+Adding EN signal on $memory\u_rxfifo.mem[0]$1937 ($dff) from module eth_mac_top (D = { \u_rxfifo.wdata [9:8] \u_rx.sr4 }, Q = \u_rxfifo.mem[0]).
+
+109. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 32 unused cells and 56 unused wires.
+<suppressed ~33 debug messages>
+
+110. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+111. Rerunning OPT passes. (Maybe there is more to do…)
+
+112. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~78 debug messages>
+
+113. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+114. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 602 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+115. Executing OPT_SHARE pass.
+
+116. Executing OPT_DFF pass (perform DFF optimizations).
+
+117. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+118. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+119. Executing TECHMAP pass (map to technology primitives).
+
+119.1. Executing Verilog-2005 frontend: /nix/store/4mjds051vd8w85hclkghhb9avl38l2k0-yosys-0.62/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/4mjds051vd8w85hclkghhb9avl38l2k0-yosys-0.62/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+119.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$2f5fb04daf2da94d981bf9455fa4454c6ec8b705\_90_alu for cells of type $alu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$2116a631f856d4d4902c2618dca73dafa3b8c9c0\_90_alu for cells of type $alu.
+Using template $paramod$a40b3a69ab2154dca9743e30e1e84efb03b892b4\_90_alu for cells of type $alu.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod$f6be9c44ab2ca5376bc6f0f45697cdb0ad470520\_90_alu for cells of type $alu.
+Using template $paramod$74c0b78f37a8029d496185424d955550e2da46d9\_90_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$75a16668b548c3bac59647e2f0c7dad55b2b94b9\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$20d3ee62d72123142eb855d7ddafd835e31ba009\_90_pmux for cells of type $pmux.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$70d30c21ff772b34d0d1da2801fbd781dc3c70e4\_90_pmux for cells of type $pmux.
+Using template $paramod$8fabc56b80a569262acfc42757a02ca0b8e91278\_90_pmux for cells of type $pmux.
+Using template $paramod$f42569e367821ad1b7d52f2d157a44ce80c766dc\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2531 debug messages>
+
+120. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+<suppressed ~1304 debug messages>
+
+121. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 3102 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 2886 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 2849 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 2844 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 2843 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~777 debug messages>
+Removed a total of 259 cells.
+
+122. Executing OPT_DFF pass (perform DFF optimizations).
+
+123. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 119 unused cells and 1566 unused wires.
+<suppressed ~120 debug messages>
+
+124. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+125. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 2724 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+126. Executing OPT_DFF pass (perform DFF optimizations).
+
+127. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+128. Executing ABC pass (technology mapping using ABC).
+
+128.1. Extracting gate netlist of module `\eth_mac_top' to `<abc-temp-dir>/input.blif'..
+
+128.1.1. Executed ABC.
+Extracted 1932 gates and 2611 wires to a netlist network with 677 inputs and 343 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library /tmp/yosys-abc-lRhOrl/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+128.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       86
+ABC RESULTS:            ANDNOT cells:      450
+ABC RESULTS:               MUX cells:      343
+ABC RESULTS:              NAND cells:       78
+ABC RESULTS:               NOR cells:       36
+ABC RESULTS:               NOT cells:       78
+ABC RESULTS:                OR cells:      391
+ABC RESULTS:             ORNOT cells:       98
+ABC RESULTS:              XNOR cells:       53
+ABC RESULTS:               XOR cells:      166
+ABC RESULTS:        internal signals:     1591
+ABC RESULTS:           input signals:      677
+ABC RESULTS:          output signals:      343
+Removing temp directory.
+Removing global temp directory.
+
+129. Executing OPT pass (performing simple optimizations).
+
+129.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+<suppressed ~141 debug messages>
+
+129.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 2571 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Computing hashes of 2567 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+129.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+129.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 0 unused cells and 1552 unused wires.
+<suppressed ~27 debug messages>
+
+129.5. Finished fast OPT passes.
+
+130. Executing HIERARCHY pass (managing design hierarchy).
+
+130.1. Analyzing design hierarchy..
+Top module:  \eth_mac_top
+
+130.2. Analyzing design hierarchy..
+Top module:  \eth_mac_top
+Removed 0 unused modules.
+
+131. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_top...
+Found and reported 0 problems.
+
+132. Printing statistics.
+
+=== eth_mac_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1915 wires
+     3123 wire bits
+      257 public wires
+     1384 public wire bits
+       27 ports
+       64 port bits
+     2567 cells
+      450   $_ANDNOT_
+       86   $_AND_
+      266   $_DFFE_PN0P_
+       67   $_DFFE_PN1P_
+      304   $_DFFE_PP_
+      134   $_DFF_PN0_
+        4   $_DFF_PN1_
+      343   $_MUX_
+       78   $_NAND_
+       33   $_NOR_
+       78   $_NOT_
+       98   $_ORNOT_
+      390   $_OR_
+       53   $_XNOR_
+      166   $_XOR_
+       17   $scopeinfo
+
+133. Executing OPT pass (performing simple optimizations).
+
+133.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+133.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 2567 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+133.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+133.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_top.
+Performed a total of 0 changes.
+
+133.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_top'.
+Computing hashes of 2567 cells of `\eth_mac_top'.
+Finding duplicate cells in `\eth_mac_top'.
+Removed a total of 0 cells.
+
+133.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+133.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+
+133.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_top.
+
+133.9. Finished fast OPT passes. (There is nothing left to do.)
+
+134. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 17 unused cells and 98 unused wires.
+<suppressed ~115 debug messages>
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /eth/flow/runs/run1/tmp/e2cf722514fd422596328d6e6e01b3d0.lib ",
+   "modules": {
+      "\\eth_mac_top": {
+         "num_wires":         1817,
+         "num_wire_bits":     2623,
+         "num_pub_wires":     159,
+         "num_pub_wire_bits": 884,
+         "num_ports":         27,
+         "num_port_bits":     64,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2550,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 450,
+            "$_AND_": 86,
+            "$_DFFE_PN0P_": 266,
+            "$_DFFE_PN1P_": 67,
+            "$_DFFE_PP_": 304,
+            "$_DFF_PN0_": 134,
+            "$_DFF_PN1_": 4,
+            "$_MUX_": 343,
+            "$_NAND_": 78,
+            "$_NOR_": 33,
+            "$_NOT_": 78,
+            "$_ORNOT_": 98,
+            "$_OR_": 390,
+            "$_XNOR_": 53,
+            "$_XOR_": 166
+         }
+      }
+   },
+      "design": {
+         "num_wires":         1817,
+         "num_wire_bits":     2623,
+         "num_pub_wires":     159,
+         "num_pub_wire_bits": 884,
+         "num_ports":         27,
+         "num_port_bits":     64,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2550,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 450,
+            "$_AND_": 86,
+            "$_DFFE_PN0P_": 266,
+            "$_DFFE_PN1P_": 67,
+            "$_DFFE_PP_": 304,
+            "$_DFF_PN0_": 134,
+            "$_DFF_PN1_": 4,
+            "$_MUX_": 343,
+            "$_NAND_": 78,
+            "$_NOR_": 33,
+            "$_NOT_": 78,
+            "$_ORNOT_": 98,
+            "$_OR_": 390,
+            "$_XNOR_": 53,
+            "$_XOR_": 166
+         }
+      }
+}
+
+135. Printing statistics.
+
+=== eth_mac_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1817 wires
+     2623 wire bits
+      159 public wires
+      884 public wire bits
+       27 ports
+       64 port bits
+     2550 cells
+      450   $_ANDNOT_
+       86   $_AND_
+      266   $_DFFE_PN0P_
+       67   $_DFFE_PN1P_
+      304   $_DFFE_PP_
+      134   $_DFF_PN0_
+        4   $_DFF_PN1_
+      343   $_MUX_
+       78   $_NAND_
+       33   $_NOR_
+       78   $_NOT_
+       98   $_ORNOT_
+      390   $_OR_
+       53   $_XNOR_
+      166   $_XOR_
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_DFFE_PN0P_ is unknown!
+   Area for cell type $_DFFE_PN1P_ is unknown!
+   Area for cell type $_DFFE_PP_ is unknown!
+   Area for cell type $_DFF_PN0_ is unknown!
+   Area for cell type $_DFF_PN1_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
+[INFO] Applying tri-state buffer mapping from '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v'…
+
+136. Executing TECHMAP pass (map to technology primitives).
+
+136.1. Executing Verilog-2005 frontend: /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v
+Parsing Verilog input from `/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v' to AST representation.
+Generating RTLIL representation for module `$_TBUF_'.
+Successfully finished Verilog frontend.
+
+136.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+137. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+[INFO] Applying latch mapping from '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v'…
+
+138. Executing TECHMAP pass (map to technology primitives).
+
+138.1. Executing Verilog-2005 frontend: /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v
+Parsing Verilog input from `/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Successfully finished Verilog frontend.
+
+138.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+139. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+140. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_2 (noninv, pins=3, area=21.27) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for cell type $_DFFSR_NNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    unmapped dff cell: $_DFFSR_PNN_
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+140.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\eth_mac_top':
+  mapped 400 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_2 cells.
+  mapped 71 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_2 cells.
+  mapped 304 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_2 cells.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /eth/flow/runs/run1/tmp/e2cf722514fd422596328d6e6e01b3d0.lib ",
+   "modules": {
+      "\\eth_mac_top": {
+         "num_wires":         2454,
+         "num_wire_bits":     3260,
+         "num_pub_wires":     159,
+         "num_pub_wire_bits": 884,
+         "num_ports":         27,
+         "num_port_bits":     64,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3187,
+         "num_submodules":       0,
+         "area":              18841.820800,
+         "sequential_area":    18841.820800,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 450,
+            "$_AND_": 86,
+            "$_MUX_": 980,
+            "$_NAND_": 78,
+            "$_NOR_": 33,
+            "$_NOT_": 78,
+            "$_ORNOT_": 98,
+            "$_OR_": 390,
+            "$_XNOR_": 53,
+            "$_XOR_": 166,
+            "sky130_fd_sc_hd__dfrtp_2": 400,
+            "sky130_fd_sc_hd__dfstp_2": 71,
+            "sky130_fd_sc_hd__dfxtp_2": 304
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2454,
+         "num_wire_bits":     3260,
+         "num_pub_wires":     159,
+         "num_pub_wire_bits": 884,
+         "num_ports":         27,
+         "num_port_bits":     64,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3187,
+         "num_submodules":       0,
+         "area":              18841.820800,
+         "sequential_area":    18841.820800,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 450,
+            "$_AND_": 86,
+            "$_MUX_": 980,
+            "$_NAND_": 78,
+            "$_NOR_": 33,
+            "$_NOT_": 78,
+            "$_ORNOT_": 98,
+            "$_OR_": 390,
+            "$_XNOR_": 53,
+            "$_XOR_": 166,
+            "sky130_fd_sc_hd__dfrtp_2": 400,
+            "sky130_fd_sc_hd__dfstp_2": 71,
+            "sky130_fd_sc_hd__dfxtp_2": 304
+         }
+      }
+}
+
+141. Printing statistics.
+
+=== eth_mac_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2454        - wires
+     3260        - wire bits
+      159        - public wires
+      884        - public wire bits
+       27        - ports
+       64        - port bits
+     3187 1.88E+04 cells
+      450        -   $_ANDNOT_
+       86        -   $_AND_
+      980        -   $_MUX_
+       78        -   $_NAND_
+       33        -   $_NOR_
+       78        -   $_NOT_
+       98        -   $_ORNOT_
+      390        -   $_OR_
+       53        -   $_XNOR_
+      166        -   $_XOR_
+      400 1.05E+04   sky130_fd_sc_hd__dfrtp_2
+       71 1.87E+03   sky130_fd_sc_hd__dfstp_2
+      304 6.47E+03   sky130_fd_sc_hd__dfxtp_2
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
+   Chip area for module '\eth_mac_top': 18841.820800
+     of which used for sequential elements: 18841.820800 (100.00%)
+
+[INFO] Using generated ABC script '/eth/flow/runs/run1/06-yosys-synthesis/AREA_0.abc'…
+
+142. Executing ABC pass (technology mapping using ABC).
+
+142.1. Extracting gate netlist of module `\eth_mac_top' to `/tmp/yosys-abc-VPjuit/input.blif'..
+
+142.1.1. Executed ABC.
+Extracted 2412 gates and 3154 wires to a netlist network with 742 inputs and 718 outputs.
+Running ABC script: /tmp/yosys-abc-VPjuit/abc.script
+ABC: ======== ABC command line "source /tmp/yosys-abc-VPjuit/abc.script"
+ABC: + read_blif /tmp/yosys-abc-VPjuit/input.blif 
+ABC: + read_lib -w /eth/flow/runs/run1/tmp/e2cf722514fd422596328d6e6e01b3d0.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.04 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/eth/flow/runs/run1/tmp/e2cf722514fd422596328d6e6e01b3d0.lib" has 175 cells (17 skipped: 14 seq; 3 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.06 sec
+ABC: Memory =    9.54 MB. Time =     0.06 sec
+ABC: Warning: Detected 2 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v /eth/flow/runs/run1/06-yosys-synthesis/synthesis.abc.sdc 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__inv_2".
+ABC: Setting output load to be 33.442001.
+ABC: + source /eth/flow/runs/run1/06-yosys-synthesis/AREA_0.abc 
+ABC: Error: The network is combinational.
+ABC: WireLoad = "none"  Gates =   1516 (  3.1 %)   Cap = 16.5 ff ( 11.9 %)   Area =    16256.84 ( 56.5 %)   Delay =  4026.99 ps  (  6.3 %)               
+ABC: Path  0 --     103 : 0   39 pi                       A =   0.00  Df = 663.2 -352.3 ps  S = 971.2 ps  Cin =  0.0 ff  Cout = 215.2 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --    2650 : 6    1 sky130_fd_sc_hd__mux4_2  A =  22.52  Df =1275.5 -390.4 ps  S =  75.9 ps  Cin =  2.6 ff  Cout =   2.0 ff  Cmax = 301.2 ff  G =   71  
+ABC: Path  2 --    2651 : 3    1 sky130_fd_sc_hd__mux2_1  A =  11.26  Df =1413.4 -216.5 ps  S =  66.4 ps  Cin =  2.3 ff  Cout =   5.1 ff  Cmax = 173.0 ff  G =  211  
+ABC: Path  3 --    2652 : 3    1 sky130_fd_sc_hd__a21oi_2 A =   8.76  Df =1463.2 -139.1 ps  S =  77.6 ps  Cin =  4.6 ff  Cout =   2.5 ff  Cmax = 128.2 ff  G =   51  
+ABC: Path  4 --    2661 : 5    2 sky130_fd_sc_hd__a221o_2 A =  11.26  Df =1888.3 -373.8 ps  S =  85.6 ps  Cin =  2.3 ff  Cout =  13.1 ff  Cmax = 299.4 ff  G =  546  
+ABC: Path  5 --    2731 : 2   14 sky130_fd_sc_hd__xnor2_2 A =  16.27  Df =2821.3 -890.2 ps  S =1225.0 ps  Cin =  8.5 ff  Cout = 100.6 ff  Cmax = 121.8 ff  G = 1144  
+ABC: Path  6 --    2794 : 2    1 sky130_fd_sc_hd__xor2_2  A =  16.27  Df =3287.7-1075.2 ps  S = 258.6 ps  Cin =  8.6 ff  Cout =   8.4 ff  Cmax = 130.0 ff  G =   96  
+ABC: Path  7 --    2795 : 2    1 sky130_fd_sc_hd__xnor2_2 A =  16.27  Df =3487.1-1143.3 ps  S = 101.1 ps  Cin =  8.5 ff  Cout =   2.5 ff  Cmax = 121.8 ff  G =   27  
+ABC: Path  8 --    2796 : 5    1 sky130_fd_sc_hd__a221o_2 A =  11.26  Df =3842.9-1354.3 ps  S =  50.9 ps  Cin =  2.3 ff  Cout =   2.5 ff  Cmax = 299.4 ff  G =  103  
+ABC: Path  9 --    2797 : 3    1 sky130_fd_sc_hd__o21a_2  A =   8.76  Df =4027.0-1306.7 ps  S = 182.3 ps  Cin =  2.4 ff  Cout =  33.4 ff  Cmax = 294.8 ff  G = 1403  
+ABC: Start-point = pi102 (\u_txfifo.rbin [0]).  End-point = po606 ($auto$rtlil.cc:3583:MuxGate$10979).
+ABC: netlist                       : i/o =  742/  718  lat =    0  nd =  1516  edge =   4765  area =16257.78  delay =12.00  lev = 12
+ABC: + write_blif /tmp/yosys-abc-VPjuit/output.blif 
+
+142.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a211o_2 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21o_2 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_2 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__a221o_2 cells:       48
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a22o_2 cells:       56
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2o_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:       15
+ABC RESULTS:   sky130_fd_sc_hd__a32o_2 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__a41o_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_2 cells:       31
+ABC RESULTS:   sky130_fd_sc_hd__and2b_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__and3_2 cells:       31
+ABC RESULTS:   sky130_fd_sc_hd__and3b_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__and4_2 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__and4b_2 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__and4bb_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:       47
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:      528
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:       76
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:       58
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand4_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:      105
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o2111a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o211a_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21a_2 cells:       46
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o22a_2 cells:       83
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2a_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__o31a_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o32a_2 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__or3_2 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__or4_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__or4b_2 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__or4bb_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_2 cells:       61
+ABC RESULTS:   sky130_fd_sc_hd__xor2_2 cells:       45
+ABC RESULTS:        internal signals:     1694
+ABC RESULTS:           input signals:      742
+ABC RESULTS:          output signals:      718
+Removing temp directory.
+Removing global temp directory.
+
+143. Executing SETUNDEF pass (replace undef values with defined constants).
+
+144. Executing HILOMAP pass (mapping to constant drivers).
+
+145. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+146. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_top..
+Removed 0 unused cells and 3192 unused wires.
+<suppressed ~23 debug messages>
+
+147. Executing INSBUF pass (insert buffer cells for connected wires).
+
+148. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_top...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /eth/flow/runs/run1/tmp/e2cf722514fd422596328d6e6e01b3d0.lib ",
+   "modules": {
+      "\\eth_mac_top": {
+         "num_wires":         2292,
+         "num_wire_bits":     2329,
+         "num_pub_wires":     825,
+         "num_pub_wire_bits": 862,
+         "num_ports":         27,
+         "num_port_bits":     64,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2294,
+         "num_submodules":       0,
+         "area":              35109.923200,
+         "sequential_area":    18841.820800,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a2111o_2": 6,
+            "sky130_fd_sc_hd__a211o_2": 7,
+            "sky130_fd_sc_hd__a21bo_2": 1,
+            "sky130_fd_sc_hd__a21boi_2": 1,
+            "sky130_fd_sc_hd__a21o_2": 36,
+            "sky130_fd_sc_hd__a21oi_2": 25,
+            "sky130_fd_sc_hd__a221o_2": 48,
+            "sky130_fd_sc_hd__a221oi_2": 2,
+            "sky130_fd_sc_hd__a22o_2": 56,
+            "sky130_fd_sc_hd__a2bb2o_2": 4,
+            "sky130_fd_sc_hd__a311oi_2": 1,
+            "sky130_fd_sc_hd__a31o_2": 15,
+            "sky130_fd_sc_hd__a32o_2": 18,
+            "sky130_fd_sc_hd__a41o_2": 5,
+            "sky130_fd_sc_hd__a41oi_2": 1,
+            "sky130_fd_sc_hd__and2_2": 31,
+            "sky130_fd_sc_hd__and2b_2": 5,
+            "sky130_fd_sc_hd__and3_2": 31,
+            "sky130_fd_sc_hd__and3b_2": 3,
+            "sky130_fd_sc_hd__and4_2": 7,
+            "sky130_fd_sc_hd__and4b_2": 16,
+            "sky130_fd_sc_hd__and4bb_2": 1,
+            "sky130_fd_sc_hd__conb_1": 3,
+            "sky130_fd_sc_hd__dfrtp_2": 400,
+            "sky130_fd_sc_hd__dfstp_2": 71,
+            "sky130_fd_sc_hd__dfxtp_2": 304,
+            "sky130_fd_sc_hd__inv_2": 47,
+            "sky130_fd_sc_hd__mux2_1": 528,
+            "sky130_fd_sc_hd__mux4_2": 76,
+            "sky130_fd_sc_hd__nand2_2": 58,
+            "sky130_fd_sc_hd__nand2b_2": 9,
+            "sky130_fd_sc_hd__nand3_2": 1,
+            "sky130_fd_sc_hd__nand3b_2": 2,
+            "sky130_fd_sc_hd__nand4_2": 1,
+            "sky130_fd_sc_hd__nand4b_2": 1,
+            "sky130_fd_sc_hd__nor2_2": 105,
+            "sky130_fd_sc_hd__nor3_2": 11,
+            "sky130_fd_sc_hd__nor3b_2": 2,
+            "sky130_fd_sc_hd__o2111a_2": 2,
+            "sky130_fd_sc_hd__o211a_2": 3,
+            "sky130_fd_sc_hd__o211ai_2": 1,
+            "sky130_fd_sc_hd__o21a_2": 46,
+            "sky130_fd_sc_hd__o21ai_2": 8,
+            "sky130_fd_sc_hd__o21ba_2": 1,
+            "sky130_fd_sc_hd__o221a_2": 4,
+            "sky130_fd_sc_hd__o22a_2": 83,
+            "sky130_fd_sc_hd__o22ai_2": 3,
+            "sky130_fd_sc_hd__o2bb2a_2": 6,
+            "sky130_fd_sc_hd__o31a_2": 4,
+            "sky130_fd_sc_hd__o32a_2": 14,
+            "sky130_fd_sc_hd__o32ai_2": 1,
+            "sky130_fd_sc_hd__or2_2": 32,
+            "sky130_fd_sc_hd__or3_2": 10,
+            "sky130_fd_sc_hd__or3b_2": 14,
+            "sky130_fd_sc_hd__or4_2": 9,
+            "sky130_fd_sc_hd__or4b_2": 7,
+            "sky130_fd_sc_hd__or4bb_2": 1,
+            "sky130_fd_sc_hd__xnor2_2": 61,
+            "sky130_fd_sc_hd__xor2_2": 45
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2292,
+         "num_wire_bits":     2329,
+         "num_pub_wires":     825,
+         "num_pub_wire_bits": 862,
+         "num_ports":         27,
+         "num_port_bits":     64,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2294,
+         "num_submodules":       0,
+         "area":              35109.923200,
+         "sequential_area":    18841.820800,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a2111o_2": 6,
+            "sky130_fd_sc_hd__a211o_2": 7,
+            "sky130_fd_sc_hd__a21bo_2": 1,
+            "sky130_fd_sc_hd__a21boi_2": 1,
+            "sky130_fd_sc_hd__a21o_2": 36,
+            "sky130_fd_sc_hd__a21oi_2": 25,
+            "sky130_fd_sc_hd__a221o_2": 48,
+            "sky130_fd_sc_hd__a221oi_2": 2,
+            "sky130_fd_sc_hd__a22o_2": 56,
+            "sky130_fd_sc_hd__a2bb2o_2": 4,
+            "sky130_fd_sc_hd__a311oi_2": 1,
+            "sky130_fd_sc_hd__a31o_2": 15,
+            "sky130_fd_sc_hd__a32o_2": 18,
+            "sky130_fd_sc_hd__a41o_2": 5,
+            "sky130_fd_sc_hd__a41oi_2": 1,
+            "sky130_fd_sc_hd__and2_2": 31,
+            "sky130_fd_sc_hd__and2b_2": 5,
+            "sky130_fd_sc_hd__and3_2": 31,
+            "sky130_fd_sc_hd__and3b_2": 3,
+            "sky130_fd_sc_hd__and4_2": 7,
+            "sky130_fd_sc_hd__and4b_2": 16,
+            "sky130_fd_sc_hd__and4bb_2": 1,
+            "sky130_fd_sc_hd__conb_1": 3,
+            "sky130_fd_sc_hd__dfrtp_2": 400,
+            "sky130_fd_sc_hd__dfstp_2": 71,
+            "sky130_fd_sc_hd__dfxtp_2": 304,
+            "sky130_fd_sc_hd__inv_2": 47,
+            "sky130_fd_sc_hd__mux2_1": 528,
+            "sky130_fd_sc_hd__mux4_2": 76,
+            "sky130_fd_sc_hd__nand2_2": 58,
+            "sky130_fd_sc_hd__nand2b_2": 9,
+            "sky130_fd_sc_hd__nand3_2": 1,
+            "sky130_fd_sc_hd__nand3b_2": 2,
+            "sky130_fd_sc_hd__nand4_2": 1,
+            "sky130_fd_sc_hd__nand4b_2": 1,
+            "sky130_fd_sc_hd__nor2_2": 105,
+            "sky130_fd_sc_hd__nor3_2": 11,
+            "sky130_fd_sc_hd__nor3b_2": 2,
+            "sky130_fd_sc_hd__o2111a_2": 2,
+            "sky130_fd_sc_hd__o211a_2": 3,
+            "sky130_fd_sc_hd__o211ai_2": 1,
+            "sky130_fd_sc_hd__o21a_2": 46,
+            "sky130_fd_sc_hd__o21ai_2": 8,
+            "sky130_fd_sc_hd__o21ba_2": 1,
+            "sky130_fd_sc_hd__o221a_2": 4,
+            "sky130_fd_sc_hd__o22a_2": 83,
+            "sky130_fd_sc_hd__o22ai_2": 3,
+            "sky130_fd_sc_hd__o2bb2a_2": 6,
+            "sky130_fd_sc_hd__o31a_2": 4,
+            "sky130_fd_sc_hd__o32a_2": 14,
+            "sky130_fd_sc_hd__o32ai_2": 1,
+            "sky130_fd_sc_hd__or2_2": 32,
+            "sky130_fd_sc_hd__or3_2": 10,
+            "sky130_fd_sc_hd__or3b_2": 14,
+            "sky130_fd_sc_hd__or4_2": 9,
+            "sky130_fd_sc_hd__or4b_2": 7,
+            "sky130_fd_sc_hd__or4bb_2": 1,
+            "sky130_fd_sc_hd__xnor2_2": 61,
+            "sky130_fd_sc_hd__xor2_2": 45
+         }
+      }
+}
+
+149. Printing statistics.
+
+=== eth_mac_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2292        - wires
+     2329        - wire bits
+      825        - public wires
+      862        - public wire bits
+       27        - ports
+       64        - port bits
+     2294 3.51E+04 cells
+        6   75.072   sky130_fd_sc_hd__a2111o_2
+        7   70.067   sky130_fd_sc_hd__a211o_2
+        1    10.01   sky130_fd_sc_hd__a21bo_2
+        1   11.261   sky130_fd_sc_hd__a21boi_2
+       36  315.302   sky130_fd_sc_hd__a21o_2
+       25   218.96   sky130_fd_sc_hd__a21oi_2
+       48  540.518   sky130_fd_sc_hd__a221o_2
+        2   30.029   sky130_fd_sc_hd__a221oi_2
+       56  560.538   sky130_fd_sc_hd__a22o_2
+        4   45.043   sky130_fd_sc_hd__a2bb2o_2
+        1   15.014   sky130_fd_sc_hd__a311oi_2
+       15  131.376   sky130_fd_sc_hd__a31o_2
+       18  202.694   sky130_fd_sc_hd__a32o_2
+        5   56.304   sky130_fd_sc_hd__a41o_2
+        1   16.266   sky130_fd_sc_hd__a41oi_2
+       31  232.723   sky130_fd_sc_hd__and2_2
+        5   43.792   sky130_fd_sc_hd__and2b_2
+       31  232.723   sky130_fd_sc_hd__and3_2
+        3   30.029   sky130_fd_sc_hd__and3b_2
+        7   70.067   sky130_fd_sc_hd__and4_2
+       16  180.173   sky130_fd_sc_hd__and4b_2
+        1   12.512   sky130_fd_sc_hd__and4bb_2
+        3   11.261   sky130_fd_sc_hd__conb_1
+      400 1.05E+04   sky130_fd_sc_hd__dfrtp_2
+       71 1.87E+03   sky130_fd_sc_hd__dfstp_2
+      304 6.47E+03   sky130_fd_sc_hd__dfxtp_2
+       47  176.419   sky130_fd_sc_hd__inv_2
+      528 5.95E+03   sky130_fd_sc_hd__mux2_1
+       76 1.71E+03   sky130_fd_sc_hd__mux4_2
+       58  362.848   sky130_fd_sc_hd__nand2_2
+        9   78.826   sky130_fd_sc_hd__nand2b_2
+        1    10.01   sky130_fd_sc_hd__nand3_2
+        2   22.522   sky130_fd_sc_hd__nand3b_2
+        1   12.512   sky130_fd_sc_hd__nand4_2
+        1   15.014   sky130_fd_sc_hd__nand4b_2
+      105   656.88   sky130_fd_sc_hd__nor2_2
+       11  110.106   sky130_fd_sc_hd__nor3_2
+        2   25.024   sky130_fd_sc_hd__nor3b_2
+        2   25.024   sky130_fd_sc_hd__o2111a_2
+        3   30.029   sky130_fd_sc_hd__o211a_2
+        1   12.512   sky130_fd_sc_hd__o211ai_2
+       46  402.886   sky130_fd_sc_hd__o21a_2
+        8   70.067   sky130_fd_sc_hd__o21ai_2
+        1    10.01   sky130_fd_sc_hd__o21ba_2
+        4   45.043   sky130_fd_sc_hd__o221a_2
+       83  830.797   sky130_fd_sc_hd__o22a_2
+        3   37.536   sky130_fd_sc_hd__o22ai_2
+        6   67.565   sky130_fd_sc_hd__o2bb2a_2
+        4   40.038   sky130_fd_sc_hd__o31a_2
+       14  157.651   sky130_fd_sc_hd__o32a_2
+        1   16.266   sky130_fd_sc_hd__o32ai_2
+       32  200.192   sky130_fd_sc_hd__or2_2
+       10   75.072   sky130_fd_sc_hd__or3_2
+       14  122.618   sky130_fd_sc_hd__or3b_2
+        9   78.826   sky130_fd_sc_hd__or4_2
+        7   70.067   sky130_fd_sc_hd__or4b_2
+        1   12.512   sky130_fd_sc_hd__or4bb_2
+       61  992.202   sky130_fd_sc_hd__xnor2_2
+       45  731.952   sky130_fd_sc_hd__xor2_2
+
+   Chip area for module '\eth_mac_top': 35109.923200
+     of which used for sequential elements: 18841.820800 (53.67%)
+
+150. Executing Verilog backend.
+Dumping module `\eth_mac_top'.
+
+151. Executing JSON backend.

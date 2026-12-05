@@ -1,0 +1,313 @@
+Reading timing models for corner max_tt_025C_1v80…
+Reading timing library for the 'max_tt_025C_1v80' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading timing models for corner min_ss_100C_1v60…
+Reading timing library for the 'min_ss_100C_1v60' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner max_ff_n40C_1v95…
+Reading timing library for the 'max_ff_n40C_1v95' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+Reading timing models for corner nom_ff_n40C_1v95…
+Reading timing library for the 'nom_ff_n40C_1v95' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading timing models for corner max_ss_100C_1v60…
+Reading timing library for the 'max_ss_100C_1v60' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_tt_025C_1v80…
+Reading timing library for the 'min_tt_025C_1v80' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner nom_ss_100C_1v60…
+Reading timing library for the 'nom_ss_100C_1v60' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_ff_n40C_1v95…
+Reading timing library for the 'min_ff_n40C_1v95' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading OpenROAD database at '/eth/flow/runs/run1/28-openroad-globalplacement/eth_mac_top.odb'…
+Reading design constraints file at '/eth/flow/eth.sdc'…
+[INFO RSZ-0027] Inserted 32 sky130_fd_sc_hd__clkdlybuf4s25_1 input buffers.
+[INFO RSZ-0028] Inserted 29 sky130_fd_sc_hd__clkdlybuf4s25_1 output buffers.
++ repair_design -verbose -max_wire_length 0.0 -slew_margin 50.0 -cap_margin 40.0
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      2393
+       10 |     +0.0% |       0 |       0 |             0 |      2383
+       20 |     +0.0% |       0 |       0 |             0 |      2373
+       30 |     +0.0% |       0 |       0 |             0 |      2363
+       40 |     +0.0% |       0 |       0 |             0 |      2353
+       50 |     +0.0% |       0 |       0 |             0 |      2343
+       60 |     +0.0% |       0 |       0 |             0 |      2333
+       70 |     +0.0% |       0 |       0 |             0 |      2323
+       80 |     +0.0% |       0 |       0 |             0 |      2313
+       90 |     +0.0% |       0 |       1 |             1 |      2303
+      100 |     +0.0% |       0 |       2 |             2 |      2293
+      110 |     +0.0% |       0 |       2 |             2 |      2283
+      120 |     +0.1% |       0 |       3 |             3 |      2273
+      130 |     +0.1% |       0 |       4 |             4 |      2263
+      140 |     +0.1% |       0 |       5 |             5 |      2253
+      150 |     +0.1% |       0 |       5 |             5 |      2243
+      160 |     +0.1% |       0 |       6 |             6 |      2233
+      170 |     +0.1% |       0 |       7 |             7 |      2223
+      180 |     +0.1% |       0 |       7 |             7 |      2213
+      190 |     +0.1% |       0 |       7 |             7 |      2203
+      200 |     +0.1% |       0 |       7 |             7 |      2193
+      210 |     +0.1% |       0 |       7 |             7 |      2183
+      220 |     +0.1% |       0 |       7 |             7 |      2173
+      230 |     +0.1% |       0 |       7 |             7 |      2163
+      240 |     +0.1% |       0 |       7 |             7 |      2153
+      250 |     +0.1% |       0 |       7 |             7 |      2143
+      260 |     +0.2% |       0 |      10 |            10 |      2133
+      270 |     +0.4% |       0 |      19 |            17 |      2123
+      280 |     +0.4% |       0 |      19 |            17 |      2113
+      290 |     +0.4% |       0 |      19 |            17 |      2103
+      300 |     +0.4% |       0 |      19 |            17 |      2093
+      310 |     +0.4% |       0 |      19 |            17 |      2083
+      320 |     +0.4% |       0 |      19 |            17 |      2073
+      330 |     +0.4% |       0 |      19 |            17 |      2063
+      340 |     +0.4% |       0 |      19 |            17 |      2053
+      350 |     +0.5% |       0 |      24 |            19 |      2043
+      360 |     +0.5% |       0 |      24 |            19 |      2033
+      370 |     +0.6% |       1 |      26 |            21 |      2023
+      380 |     +0.6% |       1 |      26 |            21 |      2013
+      390 |     +0.6% |       2 |      27 |            22 |      2003
+      400 |     +1.0% |       2 |      46 |            25 |      1993
+      410 |     +1.0% |       2 |      46 |            25 |      1983
+      420 |     +1.0% |       2 |      46 |            25 |      1973
+      430 |     +1.0% |       2 |      46 |            25 |      1963
+      440 |     +1.1% |       4 |      50 |            27 |      1953
+      450 |     +1.2% |       4 |      51 |            28 |      1943
+      460 |     +1.2% |       4 |      51 |            28 |      1933
+      470 |     +1.2% |       4 |      51 |            28 |      1923
+      480 |     +1.2% |       4 |      53 |            29 |      1913
+      490 |     +1.4% |       6 |      62 |            31 |      1903
+      500 |     +1.5% |       7 |      65 |            33 |      1893
+      510 |     +1.5% |       7 |      65 |            33 |      1883
+      520 |     +1.5% |       7 |      65 |            33 |      1873
+      530 |     +1.5% |       7 |      65 |            33 |      1863
+      540 |     +1.5% |       7 |      65 |            33 |      1853
+      550 |     +1.5% |       7 |      65 |            33 |      1843
+      560 |     +1.5% |       7 |      65 |            33 |      1833
+      570 |     +1.5% |       7 |      65 |            33 |      1823
+      580 |     +1.5% |       7 |      65 |            33 |      1813
+      590 |     +1.5% |       7 |      65 |            33 |      1803
+      600 |     +1.5% |       7 |      65 |            33 |      1793
+      610 |     +1.5% |       7 |      65 |            33 |      1783
+      620 |     +1.5% |       7 |      65 |            33 |      1773
+      630 |     +1.5% |       7 |      65 |            33 |      1763
+      640 |     +1.5% |       7 |      65 |            33 |      1753
+      650 |     +1.5% |       7 |      65 |            33 |      1743
+      660 |     +1.5% |       7 |      65 |            33 |      1733
+      670 |     +1.5% |       7 |      65 |            33 |      1723
+      680 |     +1.5% |       7 |      65 |            33 |      1713
+      690 |     +1.5% |       7 |      65 |            33 |      1703
+      700 |     +1.5% |       7 |      65 |            33 |      1693
+      710 |     +1.5% |       9 |      65 |            33 |      1683
+      720 |     +1.5% |      10 |      67 |            34 |      1673
+      730 |     +1.5% |      10 |      67 |            34 |      1663
+      740 |     +1.5% |      10 |      67 |            34 |      1653
+      750 |     +1.5% |      10 |      67 |            34 |      1643
+      760 |     +1.5% |      10 |      67 |            34 |      1633
+      770 |     +1.8% |      15 |      76 |            42 |      1623
+      780 |     +2.0% |      22 |      84 |            50 |      1613
+      790 |     +2.0% |      22 |      84 |            50 |      1603
+      800 |     +2.1% |      23 |      85 |            51 |      1593
+      810 |     +2.1% |      23 |      86 |            52 |      1583
+      820 |     +2.1% |      23 |      86 |            52 |      1573
+      830 |     +2.1% |      26 |      86 |            52 |      1563
+      840 |     +2.0% |      31 |      86 |            52 |      1553
+      850 |     +2.0% |      31 |      86 |            52 |      1543
+      860 |     +2.0% |      31 |      86 |            52 |      1533
+      870 |     +2.0% |      31 |      86 |            52 |      1523
+      880 |     +2.0% |      31 |      86 |            52 |      1513
+      890 |     +2.0% |      31 |      86 |            52 |      1503
+      900 |     +2.0% |      31 |      86 |            52 |      1493
+      910 |     +2.0% |      31 |      86 |            52 |      1483
+      920 |     +2.0% |      31 |      86 |            52 |      1473
+      930 |     +2.1% |      31 |      89 |            53 |      1463
+      940 |     +2.1% |      31 |      89 |            53 |      1453
+      950 |     +2.1% |      31 |      89 |            53 |      1443
+      960 |     +2.2% |      31 |      93 |            54 |      1433
+      970 |     +2.2% |      31 |      93 |            54 |      1423
+      980 |     +2.3% |      31 |      97 |            55 |      1413
+      990 |     +2.3% |      31 |      97 |            55 |      1403
+     1000 |     +2.3% |      31 |      98 |            56 |      1393
+     1010 |     +2.3% |      31 |      98 |            56 |      1383
+     1020 |     +2.3% |      31 |      98 |            56 |      1373
+     1030 |     +2.3% |      31 |      98 |            56 |      1363
+     1040 |     +2.3% |      31 |      98 |            56 |      1353
+     1050 |     +2.3% |      31 |      98 |            56 |      1343
+     1060 |     +2.3% |      31 |      99 |            57 |      1333
+     1070 |     +2.3% |      31 |      99 |            58 |      1323
+     1080 |     +2.3% |      31 |      99 |            63 |      1313
+     1090 |     +2.3% |      31 |      99 |            63 |      1303
+     1100 |     +2.3% |      31 |      99 |            63 |      1293
+     1110 |     +2.4% |      32 |      99 |            63 |      1283
+     1120 |     +2.4% |      32 |      99 |            63 |      1273
+     1130 |     +2.5% |      34 |     102 |            65 |      1263
+     1140 |     +2.5% |      34 |     102 |            65 |      1253
+     1150 |     +2.5% |      34 |     102 |            65 |      1243
+     1160 |     +2.5% |      34 |     102 |            65 |      1233
+     1170 |     +2.5% |      34 |     102 |            65 |      1223
+     1180 |     +2.5% |      34 |     104 |            67 |      1213
+     1190 |     +2.5% |      34 |     104 |            67 |      1203
+     1200 |     +2.5% |      34 |     104 |            67 |      1193
+     1210 |     +2.5% |      34 |     104 |            67 |      1183
+     1220 |     +2.5% |      34 |     104 |            67 |      1173
+     1230 |     +2.5% |      34 |     104 |            67 |      1163
+     1240 |     +2.5% |      34 |     104 |            67 |      1153
+     1250 |     +2.5% |      34 |     104 |            67 |      1143
+     1260 |     +2.5% |      34 |     104 |            67 |      1133
+     1270 |     +2.5% |      34 |     104 |            67 |      1123
+     1280 |     +2.5% |      34 |     104 |            68 |      1113
+     1290 |     +2.5% |      34 |     104 |            68 |      1103
+     1300 |     +2.5% |      35 |     104 |            68 |      1093
+     1310 |     +2.5% |      36 |     104 |            68 |      1083
+     1320 |     +2.5% |      36 |     104 |            68 |      1073
+     1330 |     +2.5% |      36 |     104 |            68 |      1063
+     1340 |     +2.5% |      36 |     104 |            68 |      1053
+     1350 |     +2.8% |      39 |     117 |            73 |      1043
+     1360 |     +2.9% |      39 |     124 |            74 |      1033
+     1370 |     +2.9% |      39 |     124 |            74 |      1023
+     1380 |     +2.9% |      39 |     124 |            74 |      1013
+     1390 |     +2.9% |      39 |     124 |            74 |      1003
+     1400 |     +3.0% |      41 |     129 |            78 |       993
+     1410 |     +3.3% |      48 |     139 |            87 |       983
+     1420 |     +3.3% |      49 |     139 |            87 |       973
+     1430 |     +3.3% |      49 |     139 |            87 |       963
+     1440 |     +3.3% |      49 |     139 |            87 |       953
+     1450 |     +3.3% |      49 |     139 |            87 |       943
+     1460 |     +3.3% |      49 |     139 |            87 |       933
+     1470 |     +3.3% |      49 |     139 |            87 |       923
+     1480 |     +3.3% |      49 |     139 |            87 |       913
+     1490 |     +3.7% |      52 |     155 |            92 |       903
+     1500 |     +3.7% |      52 |     155 |            92 |       893
+     1510 |     +3.7% |      52 |     157 |            94 |       883
+     1520 |     +3.8% |      52 |     158 |            95 |       873
+     1530 |     +3.6% |      61 |     158 |            95 |       863
+     1540 |     +3.5% |      69 |     158 |            95 |       853
+     1550 |     +3.6% |      69 |     161 |            97 |       843
+     1560 |     +4.3% |      69 |     197 |           101 |       833
+     1570 |     +4.3% |      69 |     197 |           101 |       823
+     1580 |     +4.3% |      69 |     197 |           101 |       813
+     1590 |     +4.4% |      69 |     201 |           105 |       803
+     1600 |     +4.4% |      69 |     201 |           105 |       793
+     1610 |     +4.8% |      69 |     221 |           109 |       783
+     1620 |     +4.8% |      69 |     221 |           109 |       773
+     1630 |     +4.8% |      69 |     221 |           109 |       763
+     1640 |     +5.0% |      69 |     226 |           110 |       753
+     1650 |     +6.2% |      69 |     286 |           112 |       743
+     1660 |     +7.6% |      69 |     353 |           113 |       733
+     1670 |     +7.6% |      69 |     354 |           114 |       723
+     1680 |     +7.7% |      69 |     358 |           115 |       713
+     1690 |     +7.7% |      69 |     358 |           115 |       703
+     1700 |     +7.7% |      69 |     358 |           115 |       693
+     1710 |     +7.7% |      69 |     358 |           115 |       683
+     1720 |     +7.7% |      69 |     358 |           115 |       673
+     1730 |     +7.7% |      69 |     358 |           115 |       663
+     1740 |     +7.7% |      69 |     358 |           115 |       653
+     1750 |     +7.7% |      69 |     358 |           115 |       643
+     1760 |     +7.7% |      69 |     358 |           115 |       633
+     1770 |     +7.7% |      69 |     358 |           115 |       623
+     1780 |     +7.7% |      69 |     358 |           115 |       613
+     1790 |     +7.7% |      69 |     358 |           115 |       603
+     1800 |     +7.7% |      69 |     358 |           115 |       593
+     1810 |     +7.7% |      69 |     358 |           115 |       583
+     1820 |     +7.7% |      69 |     358 |           115 |       573
+     1830 |     +7.7% |      69 |     358 |           115 |       563
+     1840 |     +7.7% |      69 |     358 |           115 |       553
+     1850 |     +7.7% |      69 |     358 |           115 |       543
+     1860 |     +7.7% |      69 |     358 |           115 |       533
+     1870 |     +8.2% |      69 |     374 |           123 |       523
+     1880 |     +8.2% |      69 |     374 |           123 |       513
+     1890 |     +8.2% |      69 |     374 |           123 |       503
+     1900 |     +8.2% |      69 |     374 |           123 |       493
+     1910 |     +8.2% |      69 |     376 |           124 |       483
+     1920 |     +8.4% |      69 |     380 |           126 |       473
+     1930 |     +8.4% |      69 |     380 |           126 |       463
+     1940 |     +8.4% |      69 |     380 |           126 |       453
+     1950 |     +8.4% |      69 |     380 |           126 |       443
+     1960 |     +8.4% |      69 |     380 |           126 |       433
+     1970 |     +8.4% |      69 |     380 |           126 |       423
+     1980 |     +8.4% |      69 |     380 |           126 |       413
+     1990 |     +8.4% |      69 |     380 |           126 |       403
+     2000 |     +8.4% |      69 |     380 |           126 |       393
+     2010 |     +8.4% |      69 |     380 |           126 |       383
+     2020 |     +8.4% |      69 |     380 |           126 |       373
+     2030 |     +8.4% |      69 |     380 |           126 |       363
+     2040 |     +8.4% |      69 |     380 |           126 |       353
+     2050 |     +8.4% |      69 |     380 |           126 |       343
+     2060 |     +8.4% |      69 |     380 |           126 |       333
+     2070 |     +8.4% |      69 |     380 |           126 |       323
+     2080 |     +8.4% |      69 |     380 |           126 |       313
+     2090 |     +8.4% |      69 |     380 |           126 |       303
+     2100 |     +8.4% |      69 |     380 |           126 |       293
+     2110 |     +8.4% |      69 |     380 |           126 |       283
+     2120 |     +8.4% |      69 |     380 |           126 |       273
+     2130 |     +8.4% |      69 |     380 |           126 |       263
+     2140 |     +8.4% |      69 |     380 |           126 |       253
+     2150 |     +8.4% |      69 |     380 |           126 |       243
+     2160 |     +8.4% |      69 |     380 |           126 |       233
+     2170 |     +8.4% |      69 |     380 |           126 |       223
+     2180 |     +8.4% |      69 |     380 |           126 |       213
+     2190 |     +8.4% |      69 |     380 |           126 |       203
+     2200 |     +8.4% |      69 |     380 |           126 |       193
+     2210 |     +8.4% |      69 |     380 |           126 |       183
+     2220 |     +8.4% |      69 |     380 |           126 |       173
+     2230 |     +8.4% |      69 |     380 |           126 |       163
+     2240 |     +8.4% |      69 |     380 |           126 |       153
+     2250 |     +8.4% |      69 |     380 |           126 |       143
+     2260 |     +8.4% |      69 |     380 |           126 |       133
+     2270 |     +8.4% |      69 |     380 |           126 |       123
+     2280 |     +8.4% |      69 |     380 |           126 |       113
+     2290 |     +8.4% |      69 |     380 |           126 |       103
+     2300 |     +8.4% |      69 |     380 |           126 |        93
+     2310 |     +8.4% |      69 |     380 |           126 |        83
+     2320 |     +8.4% |      69 |     380 |           126 |        73
+     2330 |     +8.6% |      70 |     388 |           132 |        63
+     2340 |     +9.0% |      71 |     403 |           140 |        53
+     2350 |     +9.0% |      73 |     406 |           142 |        43
+     2360 |     +9.0% |      75 |     408 |           144 |        33
+     2370 |     +9.0% |      75 |     408 |           144 |        23
+     2380 |     +9.0% |      75 |     408 |           144 |        13
+     2390 |     +9.0% |      75 |     408 |           144 |         3
+    final |     +9.0% |      75 |     408 |           144 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 136 slew violations.
+[INFO RSZ-0035] Found 63 fanout violations.
+[INFO RSZ-0036] Found 1 capacitance violations.
+[INFO RSZ-0039] Resized 75 instances.
+[INFO RSZ-0038] Inserted 408 buffers in 144 nets.
+[INFO RSZ-0042] Inserted 3 tie sky130_fd_sc_hd__conb_1 instances.
+[WARNING RSZ-0020] found 2 floating nets.
+ VGND
+ VPWR
++ detailed_placement -max_displacement  500 100 
+Placement Analysis
+---------------------------------
+total displacement       8918.4 u
+average displacement        2.1 u
+max displacement           17.6 u
+original HPWL           64186.3 u
+legalized HPWL          72660.7 u
+delta HPWL                   13 %
+
+[INFO DPL-0020] Mirrored 792 instances
+[INFO DPL-0021] HPWL before           72660.7 u
+[INFO DPL-0022] HPWL after            71055.3 u
+[INFO DPL-0023] HPWL delta               -2.2 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 1888 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               216     810.78
+  Tap cell                               1210    1513.95
+  Timing Repair Buffer                    469    3548.40
+  Inverter                                 47     176.42
+  Sequential cell                         775   18841.82
+  Multi-Input combinational cell         1472   16356.94
+  Total                                  4189   41248.31
+Writing OpenROAD database to '/eth/flow/runs/run1/32-openroad-repairdesignpostgpl/eth_mac_top.odb'…
+Writing netlist to '/eth/flow/runs/run1/32-openroad-repairdesignpostgpl/eth_mac_top.nl.v'…
+Writing powered netlist to '/eth/flow/runs/run1/32-openroad-repairdesignpostgpl/eth_mac_top.pnl.v'…
+Writing layout to '/eth/flow/runs/run1/32-openroad-repairdesignpostgpl/eth_mac_top.def'…
+Writing timing constraints to '/eth/flow/runs/run1/32-openroad-repairdesignpostgpl/eth_mac_top.sdc'…

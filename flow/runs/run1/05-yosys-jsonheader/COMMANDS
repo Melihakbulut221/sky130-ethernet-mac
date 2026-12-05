@@ -1,0 +1,1 @@
+yosys -y /nix/store/f5hfihqp8c0ndd7qd4061yhsk0v6yj4n-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/pyosys/json_header.py -- --config-in /eth/flow/runs/run1/05-yosys-jsonheader/config.json --extra-in /eth/flow/runs/run1/05-yosys-jsonheader/extra.json --output /eth/flow/runs/run1/05-yosys-jsonheader/eth_mac_top.h.json

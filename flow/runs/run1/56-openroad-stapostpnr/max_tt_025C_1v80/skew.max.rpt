@@ -1,0 +1,30 @@
+
+===========================================================================
+Clock Skew (Setup)
+============================================================================
+======================= max_tt_025C_1v80 Corner ===================================
+
+Clock clk
+0.802600 source latency _3644_/CLK ^
+-0.566331 target latency _3752_/CLK ^
+0.250000 clock uncertainty
+-0.038447 CRPR
+--------------
+0.447822 setup skew
+
+Clock mii_rx_clk
+0.684430 source latency _3648_/CLK ^
+-0.468786 target latency _3703_/CLK ^
+0.250000 clock uncertainty
+-0.030367 CRPR
+--------------
+0.435277 setup skew
+
+Clock mii_tx_clk
+0.580971 source latency _3646_/CLK ^
+-0.494069 target latency _3502_/CLK ^
+0.250000 clock uncertainty
+-0.034395 CRPR
+--------------
+0.302508 setup skew
+

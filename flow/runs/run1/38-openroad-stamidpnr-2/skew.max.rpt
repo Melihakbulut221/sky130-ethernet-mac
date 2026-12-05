@@ -1,0 +1,31 @@
+
+===========================================================================
+Clock Skew (Setup)
+============================================================================
+Writing metric clock__skew__worst_setup__corner:nom_tt_025C_1v80: 0.4215931056924578
+======================= nom_tt_025C_1v80 Corner ===================================
+
+Clock clk
+0.680306 source latency _3644_/CLK ^
+-0.476461 target latency _3752_/CLK ^
+0.250000 clock uncertainty
+-0.032252 CRPR
+--------------
+0.421593 setup skew
+
+Clock mii_rx_clk
+0.588396 source latency _3648_/CLK ^
+-0.398274 target latency _3703_/CLK ^
+0.250000 clock uncertainty
+-0.025468 CRPR
+--------------
+0.414653 setup skew
+
+Clock mii_tx_clk
+0.492530 source latency _3646_/CLK ^
+-0.427767 target latency _3497_/CLK ^
+0.250000 clock uncertainty
+-0.029750 CRPR
+--------------
+0.285012 setup skew
+

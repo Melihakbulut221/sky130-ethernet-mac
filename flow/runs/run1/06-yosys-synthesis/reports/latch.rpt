@@ -1,0 +1,8 @@
+
+20. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\crc32_nibble.\i' from process `\crc32_nibble.$proc$/eth/rtl/eth_util.v:12$184'.
+No latch inferred for signal `\crc32_nibble.\crc_out' from process `\crc32_nibble.$proc$/eth/rtl/eth_util.v:12$184'.
+No latch inferred for signal `\mac_rx.\fifo_we' from process `\mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+No latch inferred for signal `\mac_rx.\fifo_wdata' from process `\mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+No latch inferred for signal `\mac_rx.\set_ovf' from process `\mac_rx.$proc$/eth/rtl/mac_rx.v:75$72'.
+No latch inferred for signal `\mac_rx.\addr_byte' from process `\mac_rx.$proc$/eth/rtl/mac_rx.v:56$52'.

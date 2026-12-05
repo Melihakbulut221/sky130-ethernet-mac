@@ -1,0 +1,1 @@
+yosys -y /nix/store/f5hfihqp8c0ndd7qd4061yhsk0v6yj4n-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/pyosys/synthesize.py -- --config-in /eth/flow/runs/run1/06-yosys-synthesis/config.json --extra-in /eth/flow/runs/run1/06-yosys-synthesis/extra.json --output /eth/flow/runs/run1/06-yosys-synthesis/eth_mac_top.nl.v

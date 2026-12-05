@@ -1,0 +1,30 @@
+
+===========================================================================
+Clock Skew (Hold)
+============================================================================
+======================= min_ss_100C_1v60 Corner ===================================
+
+Clock clk
+0.897656 source latency _3752_/CLK ^
+-1.277834 target latency _3753_/CLK ^
+-0.250000 clock uncertainty
+-0.060507 CRPR
+--------------
+-0.690685 hold skew
+
+Clock mii_rx_clk
+0.756608 source latency _3703_/CLK ^
+-1.108344 target latency _3704_/CLK ^
+-0.250000 clock uncertainty
+-0.079584 CRPR
+--------------
+-0.681320 hold skew
+
+Clock mii_tx_clk
+0.801161 source latency _3626_/CLK ^
+-0.928092 target latency _3680_/CLK ^
+-0.250000 clock uncertainty
+-0.054894 CRPR
+--------------
+-0.431825 hold skew
+

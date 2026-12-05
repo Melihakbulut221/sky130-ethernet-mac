@@ -1,0 +1,30 @@
+
+===========================================================================
+Clock Skew (Setup)
+============================================================================
+======================= min_ss_100C_1v60 Corner ===================================
+
+Clock clk
+1.282036 source latency _3644_/CLK ^
+-0.897656 target latency _3752_/CLK ^
+0.250000 clock uncertainty
+-0.060507 CRPR
+--------------
+0.573873 setup skew
+
+Clock mii_rx_clk
+1.118268 source latency _3648_/CLK ^
+-0.756608 target latency _3703_/CLK ^
+0.250000 clock uncertainty
+-0.048698 CRPR
+--------------
+0.562961 setup skew
+
+Clock mii_tx_clk
+0.929367 source latency _3646_/CLK ^
+-0.799217 target latency _3506_/CLK ^
+0.250000 clock uncertainty
+-0.054894 CRPR
+--------------
+0.325256 setup skew
+

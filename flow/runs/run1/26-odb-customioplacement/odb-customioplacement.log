@@ -1,0 +1,41 @@
+[WARNING ORD-0039] .openroad ignored with -python
+Top-level design name: eth_mac_top
+Block boundaries: 0 0 307310 318030
+Horizontal Tracks Origin: 340, Count: 467, Step: 680
+Vertical Tracks Origin: 230, Count: 668, Step: 460
+Placement details for the N side
+Virtual pin count:  0
+Actual pin count:  16
+Total pin count:  16
+Tracks count:  668
+Tracks per pin:  41
+Used tracks count:  616
+Unused track count:  52
+Starting track index:  26
+Placement details for the E side
+Virtual pin count:  0
+Actual pin count:  18
+Total pin count:  18
+Tracks count:  234
+Tracks per pin:  13
+Used tracks count:  222
+Unused track count:  12
+Starting track index:  6
+Placement details for the W side
+Virtual pin count:  0
+Actual pin count:  18
+Total pin count:  18
+Tracks count:  234
+Tracks per pin:  13
+Used tracks count:  222
+Unused track count:  12
+Starting track index:  6
+Placement details for the S side
+Virtual pin count:  0
+Actual pin count:  12
+Total pin count:  12
+Tracks count:  668
+Tracks per pin:  55
+Used tracks count:  606
+Unused track count:  62
+Starting track index:  31

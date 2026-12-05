@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "historyId": "3fe197d1-d552-474c-a9f7-bc292ee3b258",
+  "currentRevision": "ccc0d13b-1fa6-4736-a139-621f798cc14e",
+  "pendingChanges": false,
+  "files": {
+    "assets/layout_zoom.png": {
+      "hash": "742ed4c0451f2231f555b037a49b6832c28849ada926b9bb3f0e69c8e940a9d9",
+      "content": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/74/742ed4c0451f2231f555b037a49b6832c28849ada926b9bb3f0e69c8e940a9d9"
+    },
+    "assets/wave_rx_end.png": {
+      "hash": "c0ee4620cbcff645bb1cc1c05298557b8675ace180256b96ed01b1facfe1feb4",
+      "content": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/c0/c0ee4620cbcff645bb1cc1c05298557b8675ace180256b96ed01b1facfe1feb4"
+    },
+    "assets/wave_tx_start.png": {
+      "hash": "3f29de91d9c8f3c0ac07cd34bc614ca023d51b8967856f09ed943a6921064613",
+      "content": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/3f/3f29de91d9c8f3c0ac07cd34bc614ca023d51b8967856f09ed943a6921064613"
+    },
+    "index.html": {
+      "hash": "7a6530ec1bc97c2c55622ce86bb3e30fc70b11f49e1472b0b96b6edce9320a26",
+      "content": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/7a/7a6530ec1bc97c2c55622ce86bb3e30fc70b11f49e1472b0b96b6edce9320a26"
+    },
+    "lib/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "lib/kit.js": {
+      "hash": "5b6e07768aa858a54a56bf34f60e3bd4abccecbd2b61b2c687aead1a6451ce13",
+      "content": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/5b/5b6e07768aa858a54a56bf34f60e3bd4abccecbd2b61b2c687aead1a6451ce13"
+    },
+    "assets/layout_full.png": {
+      "hash": "3e2cc09bee92f756f2094b904fb71a4afe82ea91fdd49748f78ebe89fbdf6415",
+      "content": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/3e/3e2cc09bee92f756f2094b904fb71a4afe82ea91fdd49748f78ebe89fbdf6415"
+    },
+    "assets/narration.wav": {
+      "hash": "4a8a0a94749f88d81308cc86b8a1fb20de1448f927fc4f23e161fa5eadc4b87f",
+      "content": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/4a/4a8a0a94749f88d81308cc86b8a1fb20de1448f927fc4f23e161fa5eadc4b87f"
+    }
+  },
+  "revisions": {
+    "ccc0d13b-1fa6-4736-a139-621f798cc14e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796501615142,
+      "endedAt": 1796501615142,
+      "files": {
+        "index.html": {
+          "before": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/85/850f853bb45a4756498a4ee7c5472f0b3ccb126b6e9725507eab2bf869295231",
+          "after": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/dc_power/hf_tools/cache/history/3fe197d1-d552-474c-a9f7-bc292ee3b258/blobs/7a/7a6530ec1bc97c2c55622ce86bb3e30fc70b11f49e1472b0b96b6edce9320a26"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-11"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-0",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-00-at-1.5s.png",
+        "time": 1.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "f64c1ac9764efea000882ec6b3452f7b269f0bb40bef44d7981e4de8891e750f",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-1",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-01-at-18.8s.png",
+        "time": 18.8,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "5024d70ce74071740d985c12bbbfdd8656777dde94ba909f4113961c5911bd58",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-2",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-02-at-53.5s.png",
+        "time": 53.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "e2dbd97bc91770314c5c549ade07f76f4b1d4504d7d83e5b710d1a50adcc53b2",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-3",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-03-at-80.8s.png",
+        "time": 80.8,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "c9e0ded6c0e0f6ac62f672065694d60dc85843ef50567ec86723ee9322740669",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-4",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-04-at-103.8s.png",
+        "time": 103.8,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "e33400a1cd3088a773c8e919e1fec9e9dc992ec8a47ec746fb9c029054d94e37",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-5",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-05-at-131s.png",
+        "time": 131,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "82e2dd8b571373929b7c6c2fc7fc7e5d40606d5bf92643e0da8f56cdab14f730",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-6",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-06-at-147.5s.png",
+        "time": 147.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "7f35292be5bdef9773b45d2495de9c1bfb0e9c98114504ff8e47249f718c15e8",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-7",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-07-at-174.5s.png",
+        "time": 174.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "20f9534f00820c773057a60fb0aac143b8c886bb3b4ea8e76fd91a2ababa4dbd",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-8",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-08-at-196.2s.png",
+        "time": 196.2,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "957f3a0cfdb00dcaaf8e95358c07876fc0892dbeaa132d7c60af5aacee55f966",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-9",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-09-at-218.4s.png",
+        "time": 218.4,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "b9be6c9d59ad987be9878d381a8d22f78fb4bf51cf17554f1e0d7ebf48fdc65c",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-10",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-10-at-242.2s.png",
+        "time": 242.2,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581425,
+        "contentHash": "e36fed09e774e77d14afb3d248cd6836687d92a4427ff942df0af342b115d459",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "699bf2b5-ba71-4bca-ba80-9c0c755a24ea-11",
+        "image": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/snap/frame-11-at-255s.png",
+        "time": 255,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796501581426,
+        "contentHash": "6209cbdd5433a1b4a97d122af6d26b5d1679ed9b3d05acfcf9493f91ebd3b5ac",
+        "revision": null,
+        "inputFingerprint": "7041948b99910cbee611ecc324508ddb116757b443ef4993da41860617603730",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "3b5092a4-65e2-4389-b0a6-c80e893d4657",
+      "completedAt": 1796501714336,
+      "output": "/Users/hasanmelihakbulut/Desktop/mini-alphachip-hafta-sonu-projesi/ethernet_sky130/video/ethernet_mac_video.mp4",
+      "status": "completed",
+      "revision": "ccc0d13b-1fa6-4736-a139-621f798cc14e"
+    },
+    "retainedRevisions": [
+      "ccc0d13b-1fa6-4736-a139-621f798cc14e"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

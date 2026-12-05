@@ -1,0 +1,13 @@
+
+===========================================================================
+Violator List
+============================================================================
+[hold reg-reg] _3644_/Q -> _3735_/RESET_B : -0.223733
+[hold reg-reg] _3703_/Q -> _3704_/D : -0.041640
+[hold reg-reg] _3752_/Q -> _3753_/D : -0.039063
+Writing metric timing__hold_vio__count__corner:nom_tt_025C_1v80: 3
+Writing metric timing__hold_r2r__ws__corner:nom_tt_025C_1v80: -0.223733
+Writing metric timing__hold_r2r_vio__count__corner:nom_tt_025C_1v80: 3
+Writing metric timing__setup_vio__count__corner:nom_tt_025C_1v80: 0
+Writing metric timing__setup_r2r__ws__corner:nom_tt_025C_1v80: 14.987628
+Writing metric timing__setup_r2r_vio__count__corner:nom_tt_025C_1v80: 0

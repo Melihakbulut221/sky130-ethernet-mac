@@ -1,0 +1,115 @@
+1
+00:00:02,500 --> 00:00:06,097
+An Ethernet chip on an open 130 nm process,
+
+2
+00:00:06,097 --> 00:00:08,582
+from Verilog to a routed layout,
+
+3
+00:00:08,582 --> 00:00:10,195
+with open tools only.
+
+4
+00:00:10,255 --> 00:00:11,452
+And one question.
+
+5
+00:00:11,512 --> 00:00:13,003
+Does Ethernet need SRAM?
+
+6
+00:00:13,663 --> 00:00:15,016
+The protocol does not.
+
+7
+00:00:15,076 --> 00:00:17,174
+A frame is handled in a single pass,
+
+8
+00:00:17,174 --> 00:00:18,846
+so nothing has to be stored.
+
+9
+00:00:18,906 --> 00:00:23,007
+A MAC only needs two small FIFOs to cross between clocks.
+
+10
+00:00:23,067 --> 00:00:26,746
+Here: 304 bits in flip-flops, and no SRAM macro.
+
+11
+00:00:26,806 --> 00:00:28,246
+Switches are another story.
+
+12
+00:00:28,306 --> 00:00:30,669
+Their queues and tables are mostly SRAM.
+
+13
+00:00:31,329 --> 00:00:33,505
+The host sends and receives a byte stream.
+
+14
+00:00:33,565 --> 00:00:37,291
+The MAC adds the preamble, the padding and the CRC,
+
+15
+00:00:37,291 --> 00:00:40,808
+checks incoming frames, and talks MII to the PHY.
+
+16
+00:00:41,468 --> 00:00:45,181
+One testbench checks 14 frames out and 23 frames in,
+
+17
+00:00:45,181 --> 00:00:47,375
+against checksums from Python.
+
+18
+00:00:47,435 --> 00:00:49,696
+I broke the design 8 times on purpose.
+
+19
+00:00:49,756 --> 00:00:50,868
+All 8 were caught.
+
+20
+00:00:51,528 --> 00:00:59,168
+The layout: 4889 standard cells on a die of 307 by 318 microns.
+
+21
+00:00:59,228 --> 00:01:00,693
+A tenth of a square millimeter.
+
+22
+00:01:01,353 --> 00:01:03,848
+Timing is met at all nine corners,
+
+23
+00:01:03,848 --> 00:01:07,031
+with 5.5 ns to spare at the slow one.
+
+24
+00:01:07,691 --> 00:01:09,278
+Zero design rule errors.
+
+25
+00:01:09,338 --> 00:01:10,943
+Layout and schematic match.
+
+26
+00:01:11,003 --> 00:01:14,206
+The gaps: 30 small slew violations at the slowest
+
+27
+00:01:14,206 --> 00:01:17,322
+corner, no PHY, no pads, and not fabricated.
+
+28
+00:01:17,982 --> 00:01:20,836
+So for a MAC like this one, no SRAM needed.
+
+29
+00:01:20,896 --> 00:01:22,389
+Everything is on GitHub.

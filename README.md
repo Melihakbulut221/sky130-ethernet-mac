@@ -146,3 +146,11 @@ python3 scripts/render_layout.py release/eth_mac_top.gds <pdk>/sky130A/libs.tech
 ```
 
 Licence: Apache-2.0.
+
+## Video
+
+`video/` holds an explainer video built with HyperFrames (HTML + GSAP rendered by headless Chrome) and a
+Kokoro narration: `ethernet_mac_video.mp4` (4:17) and `ethernet_mac_short.mp4` (1:25), with subtitles.
+`video/render.sh` rebuilds both; it expects the HyperFrames toolchain and the Kokoro model in sibling folders
+(paths in `video/hf.sh` and `video/narr.py`). `flow/runs/run1` is the complete LibreLane run directory
+(without the OpenROAD databases), `tb/out` the simulation build with the waveform dump.

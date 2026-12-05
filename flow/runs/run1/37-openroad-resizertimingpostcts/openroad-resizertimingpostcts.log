@@ -1,0 +1,138 @@
+Reading timing models for corner max_tt_025C_1v80…
+Reading timing library for the 'max_tt_025C_1v80' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading timing models for corner min_ss_100C_1v60…
+Reading timing library for the 'min_ss_100C_1v60' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner max_ff_n40C_1v95…
+Reading timing library for the 'max_ff_n40C_1v95' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+Reading timing models for corner nom_ff_n40C_1v95…
+Reading timing library for the 'nom_ff_n40C_1v95' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading timing models for corner max_ss_100C_1v60…
+Reading timing library for the 'max_ss_100C_1v60' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_tt_025C_1v80…
+Reading timing library for the 'min_tt_025C_1v80' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner nom_ss_100C_1v60…
+Reading timing library for the 'nom_ss_100C_1v60' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_ff_n40C_1v95…
+Reading timing library for the 'min_ff_n40C_1v95' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading OpenROAD database at '/eth/flow/runs/run1/35-openroad-cts/eth_mac_top.odb'…
+Reading design constraints file at '/eth/flow/eth.sdc'…
++ repair_timing -verbose -setup -setup_margin 0.05000000000000000277555756156289135105907917022705078125 -max_buffer_percent 50.0
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
++ repair_timing -verbose -hold -setup_margin 0.05000000000000000277555756156289135105907917022705078125 -hold_margin 0.1000000000000000055511151231257827021181583404541015625 -max_buffer_percent 50.0
+[INFO RSZ-0046] Found 669 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.226 |  -1.562 | _3735_/RESET_B
+       10 |       0 |       9 |            0 |    +0.2% |  -0.044 |  -0.789 | _3671_/D
+       20 |       0 |      19 |            0 |    +0.5% |  -0.034 |  -0.409 | _3720_/D
+       30 |       0 |      29 |            0 |    +0.7% |  -0.030 |  -0.077 | _3698_/D
+       40 |       0 |      44 |            0 |    +1.1% |   0.013 |   0.000 | _3110_/D
+       50 |       0 |      54 |            0 |    +1.3% |   0.013 |   0.000 | _3071_/D
+       60 |       0 |      64 |            0 |    +1.5% |   0.013 |   0.000 | _3219_/D
+       70 |       0 |      74 |            0 |    +1.8% |   0.014 |   0.000 | _3170_/D
+       80 |       0 |      84 |            0 |    +2.0% |   0.014 |   0.000 | _3239_/D
+       90 |       0 |      94 |            0 |    +2.2% |   0.014 |   0.000 | _3127_/D
+      100 |       0 |     104 |            0 |    +2.5% |   0.014 |   0.000 | _3284_/D
+      110 |       0 |     115 |            0 |    +2.7% |   0.014 |   0.000 | _3194_/D
+      120 |       0 |     125 |            0 |    +3.0% |   0.015 |   0.000 | _2996_/D
+      130 |       0 |     135 |            0 |    +3.2% |   0.015 |   0.000 | _3123_/D
+      140 |       0 |     145 |            0 |    +3.5% |   0.015 |   0.000 | _3159_/D
+      150 |       0 |     155 |            0 |    +3.7% |   0.015 |   0.000 | _3175_/D
+      160 |       0 |     166 |            0 |    +4.0% |   0.015 |   0.000 | _3233_/D
+      170 |       0 |     176 |            0 |    +4.2% |   0.016 |   0.000 | _3046_/D
+      180 |       0 |     186 |            0 |    +4.4% |   0.016 |   0.000 | _3104_/D
+      190 |       0 |     196 |            0 |    +4.7% |   0.016 |   0.000 | _3083_/D
+      200 |       0 |     206 |            0 |    +4.9% |   0.016 |   0.000 | _3367_/D
+      210 |       0 |     217 |            0 |    +5.2% |   0.017 |   0.000 | _3227_/D
+      220 |       0 |     228 |            0 |    +5.4% |   0.017 |   0.000 | _3197_/D
+      230 |       0 |     238 |            0 |    +5.7% |   0.017 |   0.000 | _3419_/D
+      240 |       0 |     249 |            0 |    +5.9% |   0.017 |   0.000 | _3264_/D
+      250 |       0 |     259 |            0 |    +6.2% |   0.017 |   0.000 | _3268_/D
+      260 |       0 |     270 |            0 |    +6.5% |   0.018 |   0.000 | _3013_/D
+      270 |       0 |     280 |            0 |    +6.7% |   0.018 |   0.000 | _2991_/D
+      280 |       0 |     292 |            0 |    +7.0% |   0.018 |   0.000 | _3060_/D
+      290 |       0 |     303 |            0 |    +7.2% |   0.018 |   0.000 | _3228_/D
+      300 |       0 |     314 |            0 |    +7.5% |   0.019 |   0.000 | _3365_/D
+      310 |       0 |     325 |            0 |    +7.8% |   0.019 |   0.000 | _3032_/D
+      320 |       0 |     336 |            0 |    +8.0% |   0.019 |   0.000 | _3133_/D
+      330 |       0 |     346 |            0 |    +8.3% |   0.020 |   0.000 | _3059_/D
+      340 |       0 |     357 |            0 |    +8.5% |   0.020 |   0.000 | _3023_/D
+      350 |       0 |     367 |            0 |    +8.8% |   0.021 |   0.000 | _3100_/D
+      360 |       0 |     377 |            0 |    +9.0% |   0.026 |   0.000 | _3364_/D
+      370 |       0 |     389 |            0 |    +9.3% |   0.028 |   0.000 | _3341_/D
+      380 |       0 |     404 |            0 |    +9.7% |   0.030 |   0.000 | _3355_/D
+      390 |       0 |     417 |            0 |   +10.0% |   0.032 |   0.000 | _3363_/D
+      400 |       0 |     430 |            0 |   +10.3% |   0.036 |   0.000 | _3406_/D
+      410 |       0 |     443 |            0 |   +10.6% |   0.039 |   0.000 | _3327_/D
+      420 |       0 |     454 |            0 |   +10.8% |   0.040 |   0.000 | _3316_/D
+      430 |       0 |     464 |            0 |   +11.1% |   0.041 |   0.000 | _3336_/D
+      440 |       0 |     476 |            0 |   +11.4% |   0.042 |   0.000 | _3426_/D
+      450 |       0 |     488 |            0 |   +11.7% |   0.043 |   0.000 | _3319_/D
+      460 |       0 |     498 |            0 |   +11.9% |   0.045 |   0.000 | _3377_/D
+      470 |       0 |     506 |            0 |   +12.1% |   0.049 |   0.000 | _3637_/D
+      480 |       0 |     516 |            0 |   +12.3% |   0.052 |   0.000 | _3614_/D
+      490 |       0 |     528 |            0 |   +12.6% |   0.054 |   0.000 | _3581_/D
+      500 |       0 |     539 |            0 |   +12.9% |   0.056 |   0.000 | _3568_/D
+      510 |       0 |     550 |            0 |   +13.1% |   0.057 |   0.000 | _3550_/D
+      520 |       0 |     560 |            0 |   +13.4% |   0.058 |   0.000 | _3613_/D
+      530 |       0 |     570 |            0 |   +13.6% |   0.059 |   0.000 | _3586_/D
+      540 |       0 |     581 |            0 |   +13.9% |   0.060 |   0.000 | _3529_/D
+      550 |       0 |     588 |            0 |   +14.0% |   0.062 |   0.000 | _3607_/D
+      560 |       0 |     597 |            0 |   +14.3% |   0.064 |   0.000 | _3502_/D
+      570 |       0 |     606 |            0 |   +14.5% |   0.065 |   0.000 | _3392_/D
+      580 |       0 |     612 |            0 |   +14.6% |   0.068 |   0.000 | _3376_/D
+      590 |       0 |     620 |            0 |   +14.8% |   0.069 |   0.000 | _3569_/D
+      600 |       0 |     630 |            0 |   +15.1% |   0.074 |   0.000 | _3288_/D
+      610 |       0 |     642 |            0 |   +15.3% |   0.077 |   0.000 | _3551_/D
+      620 |       0 |     651 |            0 |   +15.6% |   0.080 |   0.000 | _3496_/D
+      630 |       0 |     660 |            0 |   +15.8% |   0.083 |   0.000 | _3445_/D
+      640 |       0 |     669 |            0 |   +16.0% |   0.088 |   0.000 | _3435_/D
+      650 |       0 |     676 |            0 |   +16.2% |   0.090 |   0.000 | _3388_/D
+      660 |       0 |     683 |            0 |   +16.3% |   0.093 |   0.000 | _3380_/D
+      670 |       0 |     692 |            0 |   +16.5% |   0.081 |   0.000 | _3751_/D
+      670 |       0 |     692 |            0 |   +16.5% |   0.081 |   0.000 | _3751_/D
+    final |       0 |     696 |            0 |   +16.6% |   0.100 |   0.000 | _3488_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 696 hold buffers.
++ detailed_placement -max_displacement  500 100 
+Placement Analysis
+---------------------------------
+total displacement       3719.7 u
+average displacement        0.7 u
+max displacement           10.4 u
+original HPWL           82785.7 u
+legalized HPWL          88308.4 u
+delta HPWL                    7 %
+
+[INFO DPL-0020] Mirrored 1481 instances
+[INFO DPL-0021] HPWL before           88308.4 u
+[INFO DPL-0022] HPWL after            84842.0 u
+[INFO DPL-0023] HPWL delta               -3.9 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 2784 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               216     810.78
+  Tap cell                               1210    1513.95
+  Clock buffer                            193    2620.01
+  Timing Repair Buffer                   1165   10515.08
+  Inverter                                 47     176.42
+  Clock inverter                           22     351.59
+  Sequential cell                         775   18841.82
+  Multi-Input combinational cell         1472   16356.94
+  Total                                  5100   51186.59
+Writing OpenROAD database to '/eth/flow/runs/run1/37-openroad-resizertimingpostcts/eth_mac_top.odb'…
+Writing netlist to '/eth/flow/runs/run1/37-openroad-resizertimingpostcts/eth_mac_top.nl.v'…
+Writing powered netlist to '/eth/flow/runs/run1/37-openroad-resizertimingpostcts/eth_mac_top.pnl.v'…
+Writing layout to '/eth/flow/runs/run1/37-openroad-resizertimingpostcts/eth_mac_top.def'…
+Writing timing constraints to '/eth/flow/runs/run1/37-openroad-resizertimingpostcts/eth_mac_top.sdc'…

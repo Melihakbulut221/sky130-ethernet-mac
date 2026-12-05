@@ -1,0 +1,152 @@
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading OpenROAD database at '/eth/flow/runs/run1/26-odb-customioplacement/eth_mac_top.odb'…
+Reading design constraints file at '/eth/flow/eth.sdc'…
+[INFO] Setting signal min routing layer to: met1 and clock min routing layer to met1. 
+[INFO] Setting signal max routing layer to: met5 and clock max routing layer to met5. 
++ global_placement -density 0.5 -routability_driven -pad_right 0 -pad_left 0 -init_wirelength_coef 0.25
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  5.520 10.880 ) ( 301.760 304.640 ) um
+[INFO GPL-0036] Movable instances area:      35109.923 um^2
+[INFO GPL-0037] Total instances area:        37434.653 um^2
+[INFO GPL-0035] Pin density area adjust:      3471.932 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:              3720
+[INFO GPL-0007] Movable instances:                2294
+[INFO GPL-0008] Fixed instances:                  1426
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   2329
+[INFO GPL-0011] Number of pins:                   9144
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 307.310 318.030 ) um
+[INFO GPL-0013] Core BBox: (  5.520 10.880 ) ( 301.760 304.640 ) um
+[INFO GPL-0016] Core area:                   87023.462 um^2
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                 87023.462 um^2
+[INFO GPL-0017] Fixed instances area:         2324.730 um^2
+[INFO GPL-0018] Movable instances area:      38581.855 um^2
+[INFO GPL-0019] Utilization:                    45.552 %
+[INFO GPL-0020] Standard cells area:         38581.855 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 2294	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00288732 HPWL: 43854260
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00077478 HPWL: 39841701
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00048934 HPWL: 39832448
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00043610 HPWL: 39904648
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00036144 HPWL: 39594119
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00007909 HPWL: 39491473
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00009702 HPWL: 39420358
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00004857 HPWL: 39397500
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00006158 HPWL: 39355890
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00003786 HPWL: 39386457
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00149162 HPWL: 39337172
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00003183 HPWL: 39344713
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00002499 HPWL: 39318748
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00003311 HPWL: 39348212
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00003062 HPWL: 39308676
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00005346 HPWL: 39231967
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00003126 HPWL: 39105387
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00009894 HPWL: 39055171
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00008494 HPWL: 39015393
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00005368 HPWL: 39040712
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.5000
+[INFO GPL-0024] Movable insts average area:     16.819 um^2
+[INFO GPL-0025] Ideal bin area:                 33.637 um^2
+[INFO GPL-0026] Ideal bin count:                  2587
+[INFO GPL-0027] Total bin area:              87023.462 um^2
+[INFO GPL-0028] Bin count (X, Y):          32 ,     32
+[INFO GPL-0029] Bin size (W * H):       9.258 *  9.180 um
+[INFO GPL-0030] Number of bins:                   1024
+[INFO GPL-0007] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9407 |  2.228130e+04 |   +0.00% |  3.77e-15 |      
+       10 |   0.8751 |  3.045589e+04 |  +36.69% |  6.14e-15 |      
+       20 |   0.8423 |  3.104372e+04 |   +1.93% |  1.00e-14 |      
+       30 |   0.8260 |  3.103014e+04 |   -0.04% |  1.63e-14 |      
+       40 |   0.8193 |  3.094240e+04 |   -0.28% |  2.65e-14 |      
+       50 |   0.8228 |  3.084745e+04 |   -0.31% |  4.32e-14 |      
+       60 |   0.8260 |  3.073734e+04 |   -0.36% |  7.04e-14 |      
+       70 |   0.8228 |  3.073312e+04 |   -0.01% |  1.15e-13 |      
+       80 |   0.8232 |  3.076796e+04 |   +0.11% |  1.87e-13 |      
+       90 |   0.8260 |  3.079952e+04 |   +0.10% |  3.04e-13 |      
+      100 |   0.8250 |  3.081942e+04 |   +0.06% |  4.95e-13 |      
+      110 |   0.8244 |  3.085515e+04 |   +0.12% |  8.07e-13 |      
+      120 |   0.8216 |  3.088392e+04 |   +0.09% |  1.31e-12 |      
+      130 |   0.8166 |  3.087461e+04 |   -0.03% |  2.14e-12 |      
+      140 |   0.8167 |  3.084573e+04 |   -0.09% |  3.49e-12 |      
+      150 |   0.8179 |  3.084968e+04 |   +0.01% |  5.68e-12 |      
+      160 |   0.8162 |  3.094049e+04 |   +0.29% |  9.25e-12 |      
+      170 |   0.8091 |  3.115137e+04 |   +0.68% |  1.51e-11 |      
+      180 |   0.8000 |  3.150466e+04 |   +1.13% |  2.46e-11 |      
+      190 |   0.7859 |  3.204600e+04 |   +1.72% |  4.00e-11 |      
+      200 |   0.7715 |  3.287759e+04 |   +2.60% |  6.51e-11 |      
+      210 |   0.7474 |  3.398578e+04 |   +3.37% |  1.06e-10 |      
+      220 |   0.7211 |  3.512366e+04 |   +3.35% |  1.73e-10 |      
+      230 |   0.6950 |  3.643850e+04 |   +3.74% |  2.81e-10 |      
+      240 |   0.6596 |  3.800956e+04 |   +4.31% |  4.58e-10 |      
+      250 |   0.6250 |  3.940313e+04 |   +3.67% |  7.46e-10 |      
+[INFO GPL-0038] Routability snapshot saved at iter = 257
+      256 |   0.5959 |  4.042414e+04 |          |           |      
+      260 |   0.5771 |  4.090710e+04 |   +3.82% |  1.22e-09 |      
+      270 |   0.5417 |  4.220157e+04 |   +3.16% |  1.98e-09 |      
+      280 |   0.4975 |  4.306483e+04 |   +2.05% |  3.22e-09 |      
+      290 |   0.4435 |  4.371423e+04 |   +1.51% |  5.25e-09 |      
+      300 |   0.4009 |  4.457710e+04 |   +1.97% |  8.55e-09 |      
+      310 |   0.3550 |  4.548983e+04 |   +2.05% |  1.39e-08 |      
+      320 |   0.3102 |  4.599923e+04 |   +1.12% |  2.12e-08 |      
+[INFO GPL-0040] Routability iteration: 1
+[INFO GPL-0041] Total routing overflow: 0.0000
+[INFO GPL-0042] Number of overflowed tiles: 0 (0.00%)
+[INFO GPL-0043] Average top 0.5% routing congestion: 0.9172
+[INFO GPL-0044] Average top 1.0% routing congestion: 0.9033
+[INFO GPL-0045] Average top 2.0% routing congestion: 0.8819
+[INFO GPL-0046] Average top 5.0% routing congestion: 0.8338
+[INFO GPL-0047] Routability iteration weighted routing congestion: 0.9103
+[INFO GPL-0050] Weighted routing congestion is lower than target routing congestion(1.0100), end routability optimization.
+[INFO GPL-0090] Routability finished. Target routing congestion achieved succesfully.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      330 |   0.2723 |  4.660300e+04 |   +1.31% |  3.12e-08 |      
+      340 |   0.2396 |  4.711661e+04 |   +1.10% |  4.59e-08 |      
+      350 |   0.2145 |  4.752461e+04 |   +0.87% |  6.76e-08 |      
+      360 |   0.1877 |  4.786189e+04 |   +0.71% |  9.96e-08 |      
+      370 |   0.1619 |  4.821167e+04 |   +0.73% |  1.47e-07 |      
+      380 |   0.1389 |  4.849506e+04 |   +0.59% |  2.16e-07 |      
+      390 |   0.1175 |  4.892233e+04 |   +0.88% |  3.18e-07 |      
+      399 |   0.0993 |  4.913123e+04 |          |  4.69e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 399
+[INFO GPL-1003] Routability mode iteration count: 67
+[INFO GPL-1005] Routability final weighted congestion: 0.8481
+[INFO GPL-1002] Placed Cell Area            38581.8554
+[INFO GPL-1003] Available Free Area         84698.7328
+[INFO GPL-1004] Minimum Feasible Density        0.4600 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.5061
+[INFO GPL-1008]     - For 80% usage of free space: 0.5694
+[INFO GPL-1009]     - For 50% usage of free space: 0.9110
+[INFO GPL-1011] Original area (um^2): 38581.86
+[INFO GPL-1012] Total routability artificial inflation: 0.00 (+0.00%)
+[INFO GPL-1014] Final placement area: 38581.86 (+0.00%)
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               216     810.78
+  Tap cell                               1210    1513.95
+  Inverter                                 47     176.42
+  Sequential cell                         775   18841.82
+  Multi-Input combinational cell         1472   16091.68
+  Total                                  3720   37434.65
+Writing OpenROAD database to '/eth/flow/runs/run1/28-openroad-globalplacement/eth_mac_top.odb'…
+Writing netlist to '/eth/flow/runs/run1/28-openroad-globalplacement/eth_mac_top.nl.v'…
+Writing powered netlist to '/eth/flow/runs/run1/28-openroad-globalplacement/eth_mac_top.pnl.v'…
+Writing layout to '/eth/flow/runs/run1/28-openroad-globalplacement/eth_mac_top.def'…
+Writing timing constraints to '/eth/flow/runs/run1/28-openroad-globalplacement/eth_mac_top.sdc'…

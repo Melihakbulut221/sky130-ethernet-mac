@@ -1,5 +1,2 @@
-tb/out/
-flow/runs/
 __pycache__/
 .DS_Store
-*.vcd

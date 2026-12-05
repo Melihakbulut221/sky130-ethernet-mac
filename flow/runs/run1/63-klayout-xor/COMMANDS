@@ -1,0 +1,1 @@
+ruby /nix/store/f5hfihqp8c0ndd7qd4061yhsk0v6yj4n-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/klayout/xor.drc --output /eth/flow/runs/run1/63-klayout-xor/xor.xml --top eth_mac_top --threads 8 --ignore 81/14 /eth/flow/runs/run1/58-magic-streamout/eth_mac_top.magic.gds /eth/flow/runs/run1/59-klayout-streamout/eth_mac_top.klayout.gds

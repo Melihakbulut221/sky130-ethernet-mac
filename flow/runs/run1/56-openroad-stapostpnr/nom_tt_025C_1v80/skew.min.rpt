@@ -1,0 +1,30 @@
+
+===========================================================================
+Clock Skew (Hold)
+============================================================================
+======================= nom_tt_025C_1v80 Corner ===================================
+
+Clock clk
+0.542679 source latency _3752_/CLK ^
+-0.765740 target latency _3753_/CLK ^
+-0.250000 clock uncertainty
+-0.036985 CRPR
+--------------
+-0.510047 hold skew
+
+Clock mii_rx_clk
+0.454039 source latency _3703_/CLK ^
+-0.657050 target latency _3704_/CLK ^
+-0.250000 clock uncertainty
+-0.047690 CRPR
+--------------
+-0.500701 hold skew
+
+Clock mii_tx_clk
+0.478178 source latency _3626_/CLK ^
+-0.556213 target latency _3680_/CLK ^
+-0.250000 clock uncertainty
+-0.033387 CRPR
+--------------
+-0.361422 hold skew
+
