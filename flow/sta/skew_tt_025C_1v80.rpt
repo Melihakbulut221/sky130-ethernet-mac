@@ -1,0 +1,24 @@
+Clock clk
+ 0.7686 source latency _3644_/CLK ^
+-0.5427 target latency _3752_/CLK ^
+ 0.2500 clock uncertainty
+-0.0370 CRPR
+--------------
+ 0.4390 setup skew
+
+Clock mii_rx_clk
+ 0.6645 source latency _3648_/CLK ^
+-0.4540 target latency _3703_/CLK ^
+ 0.2500 clock uncertainty
+-0.0298 CRPR
+--------------
+ 0.4307 setup skew
+
+Clock mii_tx_clk
+ 0.5579 source latency _3646_/CLK ^
+-0.4771 target latency _3506_/CLK ^
+ 0.2500 clock uncertainty
+-0.0334 CRPR
+--------------
+ 0.2973 setup skew
+

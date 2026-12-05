@@ -1,0 +1,3 @@
+MDIO read and write checked
+TX frames seen on MII: 14, RX frames delivered to host: 23
+RESULT: PASS

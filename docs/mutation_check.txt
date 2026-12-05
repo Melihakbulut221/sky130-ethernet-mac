@@ -1,0 +1,9 @@
+caught  wrong CRC polynomial :: RESULT: FAIL (115 errors)
+caught  inter-frame gap too short :: RESULT: FAIL (12 errors)
+caught  no padding of short frames :: RESULT: FAIL (watchdog, simulation hung)
+caught  runt frames not flagged :: RESULT: FAIL (3 errors)
+caught  RX_ER ignored :: RESULT: FAIL (3 errors)
+caught  broadcast not accepted :: RESULT: FAIL (2041 errors)
+caught  FIFO full flag broken :: RESULT: FAIL (watchdog, simulation hung)
+caught  MDIO read and write opcodes swapped :: RESULT: FAIL (2 errors)
+mutations missed: 0
