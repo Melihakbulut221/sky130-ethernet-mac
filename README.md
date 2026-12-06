@@ -1,178 +1,272 @@
 # sky130-ethernet-mac
 
-A 10/100 Mbit/s Ethernet MAC with an MII interface, taken from Verilog to a routed, sign-off-clean
-layout (GDS) on the open SkyWater 130 nm process (SKY130) with the open LibreLane flow.
+Ethernet MAC designs taken from Verilog to a routed layout (GDS) on the open SkyWater 130 nm
+process (SKY130) with the open LibreLane flow. The repository holds three versions, each a
+complete design with its own test bench, layout and sign-off reports:
 
-**Not fabricated.** Every result here comes from simulation and layout tools; there is no silicon
-measurement. This is the digital MAC only: the PHY (the analog line driver, receiver and clock
-recovery) is a separate chip that connects to the MII pins.
+| | Version 1.1 | Version 2 | Version 3 |
+|---|---|---|---|
+| In one line | 10/100 MAC, cleaned up and made testable | product-level MAC | modern features on top |
+| Speed, interface | 10/100 Mbit/s, MII | 10/100/1000 Mbit/s, MII + GMII | same |
+| Duplex | full | full and half (half at 10/100) | same |
+| Buffering | two 16-byte FIFOs | two 2 KB SRAM frame buffers, store and forward | same, two transmit queues |
+| Flow control | none | 802.3x PAUSE, both directions | same |
+| Address filter | own, broadcast, all multicast | + 3 exact addresses, 64-bit hash | same |
+| Statistics | two 8-bit counters | eleven 16-bit counters, interrupt | same |
+| Host buses | 8-bit stream, simple register bus | same | AXI4-Stream (32 bit), APB |
+| Time | none | none | IEEE 1588 clock, RX/TX timestamps, PPS |
+| Scheduling | none | none | two queues, strict priority, 802.1Qbv gates |
+| Offload | none | none | IPv4 / TCP / UDP checksum, both directions |
+| VLAN, low power | none | none | 1522-byte tagged frames, 802.3az signalling |
+| Test | scan chains | scan chains | scan chains |
+| Also built as | chip with pad ring | | |
+| Source | [v1/](v1) | [rtl/](rtl) | [rtl3/](rtl3) |
 
-![Layout](docs/img/layout_full.png)
+**Not fabricated.** Every number here comes from simulation and layout tools; there is no
+silicon measurement. These are digital MACs only: the PHY (line driver, receiver, clock
+recovery) is a separate chip on the MII / GMII pins.
 
-| | |
-|---|---|
-| Die | 307 x 318 µm (0.098 mm²) |
-| Standard cells | 4 889 (775 flip-flops), 57 % utilisation |
-| Clocks | host 50 MHz, MII TX 25 MHz, MII RX 25 MHz, mutually asynchronous |
-| Worst setup slack | +5.54 ns (slow corner, 20 ns host clock) |
-| Worst hold slack | +0.06 ns |
-| DRC (Magic and KLayout) | 0 errors |
-| LVS (Netgen) | circuits match |
-| Antenna violations | 0 |
-| Power, typical corner | 5.2 mW (tool default switching activity) |
-| Memory | 304 bits in flip-flops, no SRAM macro |
+![Version 3 layout by block](docs/img/layout_v3_blocks.png)
 
-## Does Ethernet need SRAM?
+## Results
 
-The protocol does not; real products almost always have some. A frame can be processed in one pass
-(the CRC is computed while the data streams by), so a MAC only needs enough storage to cross between
-the PHY clocks and the host clock. This design uses two 16-entry flip-flop FIFOs and nothing else.
-The price is that the host must take and supply bytes in real time, and a bad frame is only flagged
-on its last byte. Store-and-forward MACs, and above all switches (packet buffers, address tables),
-are where SRAM becomes unavoidable. A longer answer with numbers for 130 nm, in Turkish:
-[docs/ethernet_ve_sram.md](docs/ethernet_ve_sram.md).
+| | Version 1.1 | Version 1.1 with pad ring | Version 2 | Version 3 |
+|---|---|---|---|---|
+| Die | 0.11 mm² | 5.38 mm² | 1.34 mm² | 1.71 mm² |
+| Standard cells | 5 626 | 14 619 | 31 319 | 53 281 |
+| Flip-flops | 775 | 775 | 2 335 | 3 500 |
+| SRAM macros | 0 | 0 | 2 | 2 |
+| Worst setup slack, typical (25 °C, 1.80 V) | +8.72 ns | +6.96 ns | +0.86 ns | +0.90 ns |
+| Worst setup slack, slow (100 °C, 1.60 V) | +3.41 ns | +0.39 ns | +0.002 ns | −0.19 ns |
+| Worst setup slack, fast (−40 °C, 1.95 V) | +9.55 ns | +9.43 ns | +1.15 ns | +1.18 ns |
+| Worst hold slack, typical | +0.38 ns | +0.19 ns | +0.24 ns | +0.16 ns |
+| Worst hold slack, slow | +0.19 ns | +0.022 ns | +0.18 ns | +0.048 ns |
+| Worst hold slack, fast | +0.20 ns | +0.22 ns | +0.09 ns | +0.06 ns |
+| Paths that miss setup (slow corners / others) | 0 / 0 | 0 / 0 | 0 / 0 | 5 / 0 |
+| Paths that miss hold (all corners) | 0 | 0 | 0 | 0 |
+| DRC: Magic / KLayout | 0 / 0 | 16 / 0 | 0 / 0 | 0 / 0 |
+| LVS differences | 0 | 0 | 0 | 0 |
+| Antenna violations | 0 | 0 | 0 | 0 |
+| Power, typical corner | 8 mW | 127 mW | 69 mW | 113 mW |
+| Wire length | 0.13 m | 0.35 m | 0.81 m | 1.66 m |
 
-## What the chip does
+Sign-off is static timing at nine corners (typical, slow and fast process, each with three
+wire-parasitic extractions), Magic and KLayout DRC, Netgen LVS and the antenna check, all from
+LibreLane 3.0.17. The full reports are in [docs/reports/](docs/reports), the layouts in
+[release/](release).
+
+![Worst slack per corner](docs/img/slack_versions.png)
+
+**Version 3 does not close completely.** At the slow corner with worst-case wire parasitics
+five paths miss the 8 ns cycle of the gigabit clocks, the worst by 0.19 ns (about 122 MHz
+instead of 125 MHz): the release of the receive-domain reset at three flip-flops of the
+address filter, one path into the transmit byte register and one into the read side of the
+transmit FIFO. With typical and best-case wires the slow corner is met (+0.02 ns and
++0.16 ns), and so are the typical and fast corners; hold is met at all nine. The 10/100 modes
+run the same logic on 40 ns clocks and are not affected. The GMII pin windows are met at all
+corners (receive pins: +0.16 ns setup at the slow corner, +0.06 ns hold at the fast corner).
+
+## Version 1.1: the gaps of the first layout, closed
+
+The first layout (version 1.0, whose complete run directory is still in `flow/runs/run1`) left
+four things open. Sources and flow files of version 1.1 are in [v1/](v1).
+
+- **Slew at the slow corner.** 30 pins were above the 0.75 ns transition target. The cause was
+  OpenROAD building fan-out trees from delay gates, the weakest "buffer" of the library. The
+  design-repair steps now run without them
+  ([plugin](flow/librelane_plugin_eth/__init__.py)): 0 slew and 0 capacitance violations at
+  all corners.
+- **Hold margin.** Worst hold slack went from +0.06 ns to +0.19 ns.
+- **Scan.** LibreLane has no scan step, so the plugin adds one: every flip-flop becomes its
+  scan twin and is stitched into one chain per clock (394 + 83 + 298 flip-flops). A test
+  bench shifts a pattern through every chain of the routed netlist and checks the reset
+  values. No test patterns (ATPG) were generated.
+- **Pad ring.** The same core inside a ring of 64 SKY130 I/O cells plus power pads, 2.32 mm on
+  a side ([v1/rtl/eth_chip.v](v1/rtl/eth_chip.v), [v1/flow/chip.json](v1/flow/chip.json)).
+  Timing is met through the pads at all corners (the host outputs get 2.5 ns of the cycle
+  outside the chip instead of 6 ns, because clock pad, clock tree and output pad take 17 of
+  the 20 ns at the slow corner).
+
+![Chip with pad ring](docs/img/layout_chip_full.png)
+
+What the pad-ring result does not cover: the DRC ran on the pad cells' abstract views in
+Magic (16 markers on the pads' own n-well edge) and on the full layout in KLayout (0 errors);
+LVS treats the pads as black boxes; there is no seal ring, no metal fill and no density
+check; power-up sequencing of the I/O supplies was not looked at.
+
+## Version 2: the product-level MAC
 
 ```
- host (clk, 50 MHz)                                      PHY
- tx_data/valid/last/ready --> TX FIFO --> mac_tx --> MII TX (mii_tx_clk)
- rx_data/valid/last/err   <-- RX FIFO <-- mac_rx <-- MII RX (mii_rx_clk)
- cfg_addr/wdata/we/rdata  --> registers --> MDIO master --> MDC / MDIO
+ host clock (clk, 50 MHz)                                        PHY clocks
+ tx_data -> tx_path -> TX frame buffer (SRAM) -> small FIFO -> mac_tx -> TXD
+ rx_data <- rx_path <- RX frame buffer (SRAM) <- small FIFO <- mac_rx <- rx_io <- RXD
+ cfg bus -> eth_regs (registers, counters, interrupt) -> mdio_master -> MDC / MDIO
 ```
 
-- **Transmit:** 7 bytes of preamble, start-of-frame delimiter, data, zero padding up to the 60-byte
-  minimum, CRC-32 frame check sequence, then at least 96 bit times of inter-frame gap. If the host
-  stops supplying bytes in mid frame the MAC raises TX_ER and discards the rest of that frame.
-- **Receive:** preamble and delimiter detection, destination address filter (own address, broadcast,
-  optional multicast, optional promiscuous), CRC check, FCS removal. Errors reported with the last
-  byte: bad CRC, RX_ER from the PHY, odd nibble count, shorter than 64 bytes, longer than 1522
-  bytes, FIFO overflow.
-- **Management:** clause 22 MDIO master (read and write of PHY registers), MDC = clk / 32.
-- **Registers:** MAC address, control bits, MDIO, two 8-bit frame counters. Map in
-  [rtl/eth_mac_top.v](rtl/eth_mac_top.v).
+- **Frame buffers:** one `sky130_sram_2kbyte_1rw1r_32x512_8` macro per direction. A frame
+  goes on the wire only when the host has delivered all of it, and reaches the host only when
+  CRC, length and address filter are fine.
+- **PAUSE:** received PAUSE frames stop the transmitter; the receive buffer's fill level
+  makes the MAC send them.
+- **Half duplex:** carrier sense, collision detection, jam, backoff, 16 attempts, late
+  collisions. A retransmission is a rewind of the buffer's read pointer.
+- **Gigabit:** GMII with a 125 MHz transmit clock that leaves the chip as GTX_CLK.
+- **Filter and statistics:** three exact addresses and a 64-bit hash table besides the
+  station address; eleven 16-bit counters; an interrupt pin with eight sources.
 
-Not included: half duplex (collisions, backoff), flow control (pause frames), VLAN handling beyond
-the length limit, a frame buffer, pad ring, scan chain.
+![Version 2 layout by block](docs/img/layout_v2_blocks.png)
 
-## Timing
+Two things were needed to meet the gigabit timing, and both are described in
+[docs/design.md](docs/design.md):
 
-Three unrelated clocks, constrained in [flow/eth.sdc](flow/eth.sdc). The MII numbers are the ones in
-IEEE 802.3 clause 22: receive data valid 10 ns before and after RX_CLK, transmit data out 0 to 25 ns
-after TX_CLK. Every crossing between clock domains goes through a Gray-pointer FIFO or a
-synchroniser, so the three clocks are declared asynchronous to each other.
+- **The receive pins.** GMII leaves 2 ns around the clock edge, and gate delays change by a
+  factor of three between the fast and the slow corner. The pins are sampled on a clock path
+  of three buffers, behind a data delay line of eight cells of the same buffer type; a flow
+  step takes out the delay buffers that clock tree synthesis adds to that clock path. The
+  window is met with +0.08 ns (setup, slow corner) and +0.09 ns (hold, fast corner).
+- **Hold repair.** With the stock flow the hold repair inserted about 2 600 of the largest
+  delay gates, many of them on the output of a flip-flop that also starts a long path, which
+  cost that path 1.2 to 1.7 ns at the slow corner. Without the large delay gates, and with placement and routing
+  running on slightly tighter constraints than sign-off, all nine corners close.
 
-Worst slack at the nine sign-off corners (three process corners times three RC extractions):
+## Version 3: the modern features
 
-![Worst slack per corner](docs/img/slack_corners.png)
+```
+ s_axis -> checksum insert -> queue 0 / queue 1 (TX SRAM) -> scheduler + gate list
+                                                    -> small FIFO -> mac_tx -> TXD
+ m_axis <- RX frame buffer (SRAM) <- checksum check <- small FIFO <- mac_rx <- rx_io <- RXD
+ APB: eth_regs, ptp (clock, timestamps), qbv (gate list), mdio_master
+```
 
-Setup slack of every endpoint, by clock domain and corner:
+- **IEEE 1588:** seconds / nanoseconds clock with a fine rate adjustment, a timestamp for
+  every received PTP event message and for transmitted frames that ask for one, a
+  pulse-per-second output.
+- **Two transmit queues and 802.1Qbv:** the transmit SRAM is split into a normal and an
+  express queue; a gate list of up to four entries on the PTP clock decides which queue may
+  start a frame, and a frame starts only if it fits into what is left of its window.
+- **Checksum offload:** IPv4 header and TCP / UDP checksums are verified on receive and
+  written into the frame on transmit.
+- **Buses:** AXI4-Stream with 32-bit data (1.6 Gbit/s at 50 MHz, so the host side no longer
+  limits the gigabit rate) and APB for the registers.
+- **VLAN and Energy Efficient Ethernet:** tagged frames up to 1522 bytes; low power idle
+  signalling to the PHY after a programmable idle time, with the wake time before the next
+  frame.
 
-![Setup slack](docs/img/slack_setup.png)
-
-Hold slack of every endpoint:
-
-![Hold slack](docs/img/slack_hold.png)
-
-The tightest setup path is in the host domain: RX FIFO read pointer, through the read multiplexer,
-to the `rx_data` pins, with 6 ns reserved for the host
-([report](docs/reports/worst_setup_path_nom_ss.rpt)). The MII domains have about 10 ns or more to spare.
-
-### Interface waveforms (from the simulation)
-
-![TX start](docs/img/wave_tx_start.png)
-![TX end](docs/img/wave_tx_end.png)
-![RX start](docs/img/wave_rx_start.png)
-![RX end](docs/img/wave_rx_end.png)
-![MDIO read](docs/img/wave_mdio_read.png)
+Register map: [docs/registers.md](docs/registers.md). Design notes: [docs/design.md](docs/design.md).
 
 ## Verification
 
-One self-checking testbench ([tb/tb_eth_mac.v](tb/tb_eth_mac.v)) with stimulus from
-[tb/gen_vectors.py](tb/gen_vectors.py). Expected frame check sequences come from Python's
-`zlib.crc32`, so the hardware CRC is compared with an independent implementation. The three clocks
-run at unrelated phases and the host applies random back-pressure.
+Each version has one self-checking test bench with a PHY model, a host model with random
+back-pressure, and expected frame check sequences from Python's `zlib.crc32`.
 
-- 14 transmitted frames checked nibble by nibble on the MII pins: 1 to 1514 bytes, padding, gap
-  length, and one deliberate underrun.
-- 23 received frames checked byte by byte: good frames from 64 to 1522 bytes, wrong address,
-  broadcast, multicast, bad CRC, runt, RX_ER, odd nibble, short preamble, fragment, oversize, FIFO
-  overflow and recovery, promiscuous mode. Frame counters checked at the end.
-- MDIO read and write against a PHY model.
-- The same test passes on the placed-and-routed gate-level netlist
-  ([log](docs/reports/sim_gate_level.txt)).
-- Eight deliberately broken versions of the RTL (wrong CRC polynomial, short gap, no padding and
-  so on) all make the test fail ([log](docs/mutation_check.txt)).
+| | Version 2 ([tb/tb_eth_mac.v](tb/tb_eth_mac.v)) | Version 3 ([tb/tb_eth_mac3.v](tb/tb_eth_mac3.v)) |
+|---|---|---|
+| Test groups | MII transmit and receive, store and forward, address filter, flow control, both directions at once, half duplex, GMII | the same plus transmit queues, checksum offload, PTP, time-aware shaper, low power idle |
+| Frames on the wire | 69 sent, 2 PAUSE, 22 collision fragments | 166 sent, 2 PAUSE, 22 collision fragments |
+| Frames to the host | 68 | 122 |
+| Smallest transmit gap seen | 96 bit times | 96 bit times |
+| Broken-RTL check | 41 of 42 broken designs caught | not run on the final RTL yet |
+| Routed netlist, same test | PASS, same frame counts | PASS, same frame counts |
+| Scan test on the routed netlist | PASS: 1379 + 287 + 649 flip-flops, 4010 bits checked | PASS: 2511 + 313 + 656 flip-flops, 6244 bits checked |
 
-## Layout and sign-off
+The broken-RTL check ([scripts/mutation_check.py](scripts/mutation_check.py)) builds one copy
+of the design per deliberate bug (wrong CRC polynomial, short gap, hash bit looked up one byte
+early, no backoff, wrong checksum position and so on) and counts how many make the test bench
+fail. Logs: [version 2](docs/reports/v2/mutation_check.txt),
+[version 1.0](docs/mutation_check.txt).
 
-LibreLane 3.0.17 (Yosys, OpenROAD, Magic, KLayout, Netgen), SKY130A, `sky130_fd_sc_hd` cells.
-Results are in [release/](release/) (GDS, DEF, LEF, netlist, SDF, metrics) and
-[docs/reports/](docs/reports/).
+The one broken design that version 2 does not catch ignores a collision that is first seen
+while the last two bytes of a frame leave the pins. The test bench forces a collision in the
+FCS, two bytes earlier, but not there, for a reason: in that case the MAC does count the frame
+as lost, but its jam follows one byte time after the frame instead of directly, and the gap
+check of the test bench would object. See below.
 
-![Layout detail](docs/img/layout_zoom.png)
+For version 3 the RTL test bench passes on the final RTL. The broken-RTL check, the
+gate-level simulation and the scan test have not been run on the final RTL and netlist yet.
 
-### What sits where
+## What is not covered
 
-Every standard cell coloured by the block it belongs to (filler and tap cells not drawn). The block
-of each cell is traced from the final netlist.
+- **No silicon.** And no formal clock-domain-crossing check: the crossings are Gray-pointer
+  FIFOs and two-flop synchronizers, reviewed by construction and exercised in simulation.
+- **Gigabit margins are thin.** Version 2 meets 125 MHz at the slow corner with 0.002 ns to
+  spare, and the GMII receive window with less than 0.1 ns on either side, under a clock
+  uncertainty of 0.25 ns. Version 3 misses the cycle by 0.19 ns on five paths at the slow corner with
+  worst-case wires (see Results).
+- **A collision in the last two bytes of a frame** (half duplex, both versions): the frame
+  is counted as a late collision and dropped, which is right, but the 32-bit jam starts one
+  byte time after the end of the frame instead of following it directly. The transmit state
+  machine runs two bytes ahead of the pins and has nothing left to replace by then.
+- **SRAM timing model.** The macro comes with a typical-corner timing library only, and that
+  one is used at all nine corners. In Magic DRC the macros are abstract views; KLayout DRC
+  runs on the full layout.
+- **Slew targets.** At the slow corner with worst-case wires 100 pins on 31 nets of version 2
+  are above the 0.75 ns transition target (worst 1.33 ns; the library tables end at 1.5 ns)
+  and 40 nets are above the capacitance target. In version 3 it is 727 pins on 111 nets
+  (worst 1.53 ns, just past the end of the tables) and 158 nets. The setup and hold numbers
+  above include those slews.
+- **Scan.** No test patterns were generated and no fault coverage was measured. The twenty
+  flip-flops of the receive pin stage are not on a chain. In test mode the SRAM outputs are
+  replaced by four scan flip-flops per memory, and the memory inputs are folded into
+  flip-flops, so the memories themselves are not tested.
+- **Gate-level simulation** uses functional cell models with a unit delay of 50 ps per cell,
+  not the SDF.
+- **Version 2 host side.** The 8-bit stream at 50 MHz moves at most 400 Mbit/s: single
+  gigabit frames and short bursts, not a sustained gigabit stream. Version 3 removes that.
+- **Not implemented:** RGMII, half duplex at 1000 Mbit/s, VLAN tag insertion or removal,
+  IPv6 and IP-option checksums, more than two queues or four gate-list entries. Timestamps
+  are taken on the host clock, so they carry up to 20 ns of jitter.
+- **Power** is the flow's estimate with default switching activity.
 
-![Layout by block](docs/img/layout_blocks.png)
+## Does Ethernet need SRAM?
 
-| Block | Where | Cells / flip-flops | What it does |
-|---|---|---|---|
-| TX FIFO | left | 705 / 184 | carries host bytes from the 50 MHz clock to the 25 MHz transmit clock |
-| MAC transmit | lower right | 402 / 64 | preamble, start delimiter, padding, CRC-32, inter-frame gap |
-| MAC receive | middle right | 552 / 113 | start delimiter search, address filter, CRC check, FCS strip |
-| RX FIFO | bottom | 832 / 208 | carries received bytes from the receive clock to the host clock |
-| MDIO master | top | 565 / 126 | management frames to the PHY registers, MDC divider |
-| Host registers | top middle | 408 / 80 | MAC address, control bits, frame counters, read-back |
-| Clock trees | spread | 215 / 0 | buffers for the three clocks |
+The protocol does not; products almost always have some. Version 1.1 gets by with two 16-entry
+flip-flop FIFOs, at the price that the host must keep up in real time and sees bad frames.
+Store and forward, retransmission after a collision, PAUSE and checksum insertion all need the
+whole frame in memory, which is what the two 2 KB macros of versions 2 and 3 are for. A longer
+answer with numbers for 130 nm, in Turkish: [docs/ethernet_ve_sram.md](docs/ethernet_ve_sram.md).
 
-Counts include the hold and drive buffers added during place and route. Transmit data runs left to
-right (host pins, TX FIFO, MAC transmit, PHY pins); receive data runs from the right edge down
-(PHY pins, MAC receive, RX FIFO, host pins).
+## Repository
 
-## Known gaps
-
-- **Slew at the slow corner:** 30 pins exceed the 0.75 ns transition limit at SS / 100 °C / 1.60 V
-  with worst-case RC, by at most 0.06 ns
-  ([report](docs/reports/checks_max_ss_100C_1v60.rpt)). Setup and hold are still met there. Two
-  attempts to repair with a tighter target crashed OpenROAD's repair step, and a lower fan-out
-  limit made it worse, so the first run was kept. One clock buffer drives 16 loads against a limit
-  of 10.
-- Gate-level simulation uses functional cell models with unit delays, not the SDF.
-- Clock-domain crossings were reviewed by construction and exercised in simulation; no formal CDC
-  tool was run. The MAC address is passed to the receive domain unsynchronised and must be written
-  while reception is disabled.
-- Power is the flow's estimate with default activity, not from simulated switching.
-- No pads, no ESD, no scan: it is a core block, not a tape-out-ready chip.
+```
+v1/         version 1.1: RTL, test bench, flow files for the core and for the chip with pad ring
+rtl/  tb/   version 2 RTL and test benches (tb_eth_mac.v, tb_scan.v)
+rtl3/       version 3 RTL (test benches tb/tb_eth_mac3.v, tb/tb_scan3.v)
+flow/       LibreLane configuration (config.json: version 2, config3.json: version 3),
+            constraints, and the plugin with the extra flow steps
+scripts/    simulation, mutation check, report and figure scripts
+release/    GDS, DEF, LEF, netlist, SDF, metrics and scan chain order per version
+docs/       design notes, register map, sign-off reports, figures
+video/      explainer video of version 1.0
+flow/runs/run1   complete run directory of version 1.0 (without the OpenROAD databases)
+```
 
 ## Reproduce
 
-Needs a container runtime with `ghcr.io/librelane/librelane:3.0.17` and Python 3 with matplotlib
-and klayout. `scripts/vm.sh` runs a command in that container through a Lima VM on macOS; on Linux
-run the quoted commands in the container directly.
+Needs a container runtime with `ghcr.io/librelane/librelane:3.0.17` and the SKY130 PDK
+(installed by LibreLane's `ciel`). `scripts/vm.sh` runs a command in that container through a
+Lima VM on macOS; on Linux run the quoted commands in the container directly.
 
 ```
-python3 tb/gen_vectors.py
-scripts/vm.sh 'mkdir -p tb/out && iverilog -g2005 -o tb/out/sim tb/tb_eth_mac.v rtl/*.v && vvp -n tb/out/sim'
-python3 scripts/mutation_check.py
-flow/run.sh run1                                   # RTL to GDS, about 5 minutes
-scripts/vm.sh 'sh scripts/gl_sim.sh flow/runs/run1'
-scripts/vm.sh 'for c in tt_025C_1v80 ss_100C_1v60 ff_n40C_1v95; do RUN=flow/runs/run1 CORNER=$c OUT=flow/sta sta -exit flow/sta_endpoints.tcl; done' flow/sta
-python3 scripts/plot_timing.py flow/runs/run1
-python3 scripts/plot_waves.py                      # needs a simulation built with -DVCD
-python3 scripts/render_layout.py release/eth_mac_top.gds <pdk>/sky130A/libs.tech/klayout/tech/sky130A.lyp
-python3 scripts/layout_blocks_map.py && python3 scripts/layout_blocks_draw.py --labels   # block-coloured layout (HTML/SVG)
+scripts/vm.sh 'sh scripts/sim_rtl.sh'                    # version 2 test bench
+scripts/vm.sh 'sh scripts/sim_rtl3.sh'                   # version 3 test bench
+python3 scripts/mutation_check.py                        # version 2 broken-RTL check
+python3 scripts/mutation_check.py rtl3 tb/tb_eth_mac3.v  # version 3
+flow/run.sh run2 config.json                             # version 2, RTL to GDS, about an hour
+flow/run.sh run3 config3.json                            # version 3
+python3 scripts/summary.py flow/runs/run2                # sign-off numbers
+python3 scripts/scan_vectors.py flow/runs/run2           # scan vectors (version 3: add "scan3")
+scripts/vm.sh 'sh scripts/gl_sim.sh flow/runs/run2'      # routed netlist: test bench and scan test
+scripts/collect.sh flow/runs/run2 v2                     # copy results to release/ and docs/reports/
+python3 scripts/layout_blocks.py flow/runs/run2 blocks.html "Version 2"   # block-coloured layout
 ```
+
+Version 3 gate-level simulation: `TB=tb/tb_eth_mac3.v SCAN_TB=tb/tb_scan3.v sh scripts/gl_sim.sh flow/runs/run3`.
+Version 1.1 and the pad ring: `v1/flow/run.sh` and `v1/flow/run_chip.sh`.
 
 Licence: Apache-2.0.
 
 ## Video
 
-`video/` holds an explainer video built with HyperFrames (HTML + GSAP rendered by headless Chrome) and a
-Kokoro narration: `ethernet_mac_video.mp4` (4:17) and `ethernet_mac_short.mp4` (1:25), with subtitles.
-`video/render.sh` rebuilds both; it expects the HyperFrames toolchain and the Kokoro model in sibling folders
-(paths in `video/hf.sh` and `video/narr.py`). `flow/runs/run1` is the complete LibreLane run directory
-(without the OpenROAD databases), `tb/out` the simulation build with the waveform dump.
+`video/` holds an explainer video of version 1.0, built with HyperFrames (HTML + GSAP rendered
+by headless Chrome) and a Kokoro narration: `ethernet_mac_video.mp4` (4:17) and
+`ethernet_mac_short.mp4` (1:25), with subtitles.

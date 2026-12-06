@@ -1,0 +1,564 @@
+{
+    "meta": {
+        "version": 2,
+        "flow": "EthClassic"
+    },
+    "DESIGN_NAME": "eth_mac_top",
+    "VERILOG_FILES": [
+        "dir::../rtl3/eth_mac_top.v",
+        "dir::../rtl3/eth_regs.v",
+        "dir::../rtl3/ptp.v",
+        "dir::../rtl3/qbv.v",
+        "dir::../rtl3/tx_path.v",
+        "dir::../rtl3/rx_path.v",
+        "dir::../rtl3/frame_parse.v",
+        "dir::../rtl3/frame_buf.v",
+        "dir::../rtl3/mac_tx.v",
+        "dir::../rtl3/mac_rx.v",
+        "dir::../rtl3/async_fifo.v",
+        "dir::../rtl3/mdio_master.v",
+        "dir::../rtl3/eth_util.v"
+    ],
+    "CLOCK_PORT": [
+        "clk",
+        "gmii_tx_clk",
+        "clk125",
+        "gmii_rx_clk"
+    ],
+    "CLOCK_PERIOD": 20,
+    "PNR_SDC_FILE": "dir::eth3_pnr.sdc",
+    "SIGNOFF_SDC_FILE": "dir::eth3.sdc",
+    "FP_SIZING": "absolute",
+    "PL_TARGET_DENSITY_PCT": 40,
+    "IO_PIN_ORDER_CFG": "dir::pin_order3.cfg",
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 45,
+    "DESIGN_REPAIR_MAX_CAP_PCT": 30,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 55,
+    "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "CTS_SINK_CLUSTERING_SIZE": 8,
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.2,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.2,
+    "EXTRA_EXCLUDED_CELLS": [
+        "sky130_fd_sc_hd__clkdlybuf4s25_1",
+        "sky130_fd_sc_hd__clkdlybuf4s50_1"
+    ],
+    "RSZ_CORNERS": [
+        "max_ss_100C_1v60",
+        "min_ff_n40C_1v95"
+    ],
+    "DIE_AREA": [
+        0,
+        0,
+        1900,
+        900
+    ],
+    "MACROS": {
+        "sky130_sram_2kbyte_1rw1r_32x512_8": {
+            "gds": [
+                "pdk_dir::libs.ref/sky130_sram_macros/gds/sky130_sram_2kbyte_1rw1r_32x512_8.gds"
+            ],
+            "lef": [
+                "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_2kbyte_1rw1r_32x512_8.lef"
+            ],
+            "lib": {
+                "*": [
+                    "dir::sramlib/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+                ]
+            },
+            "vh": [
+                "dir::sram_bb.v"
+            ],
+            "instances": {
+                "u_sram_tx": {
+                    "location": [
+                        100,
+                        240
+                    ],
+                    "orientation": "N"
+                },
+                "u_sram_rx": {
+                    "location": [
+                        1117,
+                        240
+                    ],
+                    "orientation": "N"
+                }
+            }
+        }
+    },
+    "PDN_MACRO_CONNECTIONS": [
+        "u_sram_.* VPWR VGND vccd1 vssd1"
+    ],
+    "MAGIC_EXT_ABSTRACT_CELLS": [
+        "sky130_sram_.*"
+    ],
+    "MAGIC_DRC_USE_GDS": true,
+    "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout",
+    "ERROR_ON_MAGIC_DRC": false,
+    "ERROR_ON_KLAYOUT_DRC": false,
+    "ERROR_ON_LVS_ERROR": false,
+    "ERROR_ON_XOR_ERROR": false,
+    "FP_MACRO_HORIZONTAL_HALO": 20,
+    "FP_MACRO_VERTICAL_HALO": 20,
+    "SYNTH_CLK_DRIVING_CELL": "sky130_fd_sc_hd__clkbuf_16/X",
+    "MAGIC_DRC_MAGLEFS": [
+        "pdk_dir::libs.ref/sky130_sram_macros/maglef/sky130_sram_2kbyte_1rw1r_32x512_8.mag"
+    ],
+    "SYNTH_STRATEGY": "DELAY 4",
+    "MANUAL_GLOBAL_PLACEMENTS": {
+        "u_tq_buf.u_b0": {
+            "location": [
+                242.67,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b1": {
+            "location": [
+                254.23,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b2": {
+            "location": [
+                266.47,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b3": {
+            "location": [
+                280.07,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b4": {
+            "location": [
+                291.63,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b5": {
+            "location": [
+                304.55,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b6": {
+            "location": [
+                316.79,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b7": {
+            "location": [
+                329.71,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b8": {
+            "location": [
+                341.95,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b9": {
+            "location": [
+                354.87,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b10": {
+            "location": [
+                367.11,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b11": {
+            "location": [
+                380.03,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b12": {
+            "location": [
+                391.59,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b13": {
+            "location": [
+                403.83,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b14": {
+            "location": [
+                417.43,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b15": {
+            "location": [
+                429.67,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b16": {
+            "location": [
+                441.91,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b17": {
+            "location": [
+                454.15,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b18": {
+            "location": [
+                467.07,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b19": {
+            "location": [
+                478.63,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b20": {
+            "location": [
+                492.23,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b21": {
+            "location": [
+                504.47,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b22": {
+            "location": [
+                516.71,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b23": {
+            "location": [
+                528.95,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b24": {
+            "location": [
+                541.19,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b25": {
+            "location": [
+                554.11,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b26": {
+            "location": [
+                567.03,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b27": {
+            "location": [
+                579.27,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b28": {
+            "location": [
+                591.51,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b29": {
+            "location": [
+                604.43,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b30": {
+            "location": [
+                615.99,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_tq_buf.u_b31": {
+            "location": [
+                629.59,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b0": {
+            "location": [
+                1259.67,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b1": {
+            "location": [
+                1271.23,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b2": {
+            "location": [
+                1283.47,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b3": {
+            "location": [
+                1297.07,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b4": {
+            "location": [
+                1308.63,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b5": {
+            "location": [
+                1321.55,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b6": {
+            "location": [
+                1333.79,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b7": {
+            "location": [
+                1346.71,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b8": {
+            "location": [
+                1358.95,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b9": {
+            "location": [
+                1371.87,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b10": {
+            "location": [
+                1384.11,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b11": {
+            "location": [
+                1397.03,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b12": {
+            "location": [
+                1408.59,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b13": {
+            "location": [
+                1420.83,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b14": {
+            "location": [
+                1434.43,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b15": {
+            "location": [
+                1446.67,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b16": {
+            "location": [
+                1458.91,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b17": {
+            "location": [
+                1471.15,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b18": {
+            "location": [
+                1484.07,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b19": {
+            "location": [
+                1495.63,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b20": {
+            "location": [
+                1509.23,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b21": {
+            "location": [
+                1521.47,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b22": {
+            "location": [
+                1533.71,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b23": {
+            "location": [
+                1545.95,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b24": {
+            "location": [
+                1558.19,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b25": {
+            "location": [
+                1571.11,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b26": {
+            "location": [
+                1584.03,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b27": {
+            "location": [
+                1596.27,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b28": {
+            "location": [
+                1608.51,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b29": {
+            "location": [
+                1621.43,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b30": {
+            "location": [
+                1632.99,
+                678.54
+            ],
+            "orientation": "N"
+        },
+        "u_rq_buf.u_b31": {
+            "location": [
+                1646.59,
+                678.54
+            ],
+            "orientation": "N"
+        }
+    },
+    "PL_RESIZER_SETUP_SLACK_MARGIN": 1.6,
+    "GRT_RESIZER_SETUP_SLACK_MARGIN": 1.3,
+    "RUN_POST_GRT_RESIZER_TIMING": true,
+    "GRT_ANTENNA_REPAIR_MARGIN": 20,
+    "DRT_ANTENNA_REPAIR_MARGIN": 20
+}
