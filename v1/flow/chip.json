@@ -1,0 +1,330 @@
+{
+    "meta": {
+        "version": 2,
+        "flow": "EthChip"
+    },
+    "DESIGN_NAME": "eth_chip",
+    "VERILOG_FILES": [
+        "dir::../rtl/eth_chip.v",
+        "dir::../rtl/eth_mac_top.v",
+        "dir::../rtl/mac_tx.v",
+        "dir::../rtl/mac_rx.v",
+        "dir::../rtl/async_fifo.v",
+        "dir::../rtl/mdio_master.v",
+        "dir::../rtl/eth_util.v"
+    ],
+    "CLOCK_PORT": [
+        "clk",
+        "mii_tx_clk",
+        "mii_rx_clk"
+    ],
+    "CLOCK_PERIOD": 20,
+    "PNR_SDC_FILE": "dir::chip.sdc",
+    "SIGNOFF_SDC_FILE": "dir::chip.sdc",
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [
+        0,
+        0,
+        2320,
+        2320
+    ],
+    "CORE_AREA": [
+        740,
+        740,
+        1580,
+        1580
+    ],
+    "PL_TARGET_DENSITY_PCT": 25,
+    "VDD_NETS": [
+        "vccd"
+    ],
+    "GND_NETS": [
+        "vssd"
+    ],
+    "PAD_CFG": "dir::chip_pad.tcl",
+    "PAD_LEFS": [
+        "pdk_dir::libs.ref/sky130_fd_io/lef/sky130_ef_io.lef"
+    ],
+    "PAD_GDS": [
+        "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_fd_io.gds",
+        "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io.gds",
+        "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io__gpiov2_pad_wrapped.gds",
+        "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.gds"
+    ],
+    "PAD_VERILOG_MODELS": [
+        "pdk_dir::libs.ref/sky130_fd_io/verilog/sky130_ef_io.v"
+    ],
+    "PAD_LIBS": {
+        "*_tt_025C_1v80": [
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__gpiov2_pad_wrapped_tt_tt_025C_1v80_3v30.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped_pad_tt_025C_1v80_3v30.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vddio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vdda_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssa_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib"
+        ],
+        "*_ss_100C_1v60": [
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__gpiov2_pad_wrapped_ss_ss_100C_1v60_3v00.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped_pad_ss_100C_1v60_3v00_3v00.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped_pad_ss_100C_1v60_3v00.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vddio_hvc_clamped_pad_ss_100C_1v60_3v00_3v00.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssio_hvc_clamped_pad_ss_100C_1v60_3v00_3v00.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vdda_hvc_clamped_pad_ss_100C_1v60_3v00_3v00.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssa_hvc_clamped_pad_ss_100C_1v60_3v00_3v00.lib"
+        ],
+        "*_ff_n40C_1v95": [
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__gpiov2_pad_wrapped_ff_ff_n40C_1v95_5v50.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped_pad_ff_n40C_1v95_5v50_5v50.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped_pad_ff_n40C_1v95_5v50.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vddio_hvc_clamped_pad_ff_n40C_1v95_5v50_5v50.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssio_hvc_clamped_pad_ff_n40C_1v95_5v50_5v50.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vdda_hvc_clamped_pad_ff_n40C_1v95_5v50_5v50.lib",
+            "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssa_hvc_clamped_pad_ff_n40C_1v95_5v50_5v50.lib"
+        ]
+    },
+    "PAD_FAKE_SITES": {
+        "sky130_io_site": [
+            1,
+            197.965
+        ],
+        "sky130_io_corner_site": [
+            200,
+            204
+        ]
+    },
+    "PAD_SITE_NAME": "sky130_io_site",
+    "PAD_CORNER_SITE_NAME": "sky130_io_corner_site",
+    "PAD_CORNER": [
+        "sky130_ef_io__corner_pad"
+    ],
+    "PAD_FILLERS": [
+        "sky130_ef_io__com_bus_slice_20um",
+        "sky130_ef_io__com_bus_slice_10um",
+        "sky130_ef_io__com_bus_slice_5um",
+        "sky130_ef_io__com_bus_slice_1um"
+    ],
+    "PAD_EDGE_SPACING": 0,
+    "PAD_PLACE_IO_TERMINALS": [
+        "sky130_ef_io__gpiov2_pad_wrapped/PAD",
+        "sky130_ef_io__vccd_lvc_clamped_pad/VCCD_PAD",
+        "sky130_ef_io__vssd_lvc_clamped_pad/VSSD_PAD",
+        "sky130_ef_io__vddio_hvc_clamped_pad/VDDIO_PAD",
+        "sky130_ef_io__vssio_hvc_clamped_pad/VSSIO_PAD",
+        "sky130_ef_io__vdda_hvc_clamped_pad/VDDA_PAD",
+        "sky130_ef_io__vssa_hvc_clamped_pad/VSSA_PAD"
+    ],
+    "PAD_SOUTH": [
+        "pad_scan_en",
+        "pad_test_mode",
+        "pad_vssio_s",
+        "pad_rst_n",
+        "pad_clk",
+        "pad_rx_ready",
+        "pad_vccd_s",
+        "pad_rx_valid",
+        "pad_rx_last",
+        "pad_rx_err",
+        "pad_vssa_s",
+        "pad_rx_data_0",
+        "pad_rx_data_1",
+        "pad_rx_data_2",
+        "pad_vssd_s",
+        "pad_rx_data_3",
+        "pad_rx_data_4",
+        "pad_rx_data_5",
+        "pad_vddio_s",
+        "pad_rx_data_6",
+        "pad_rx_data_7"
+    ],
+    "PAD_EAST": [
+        "pad_mii_rx_clk",
+        "pad_mii_rx_dv",
+        "pad_vssio_e",
+        "pad_mii_rxd_0",
+        "pad_mii_rxd_1",
+        "pad_mii_rxd_2",
+        "pad_vccd_e",
+        "pad_mii_rxd_3",
+        "pad_mii_rx_er",
+        "pad_mdc",
+        "pad_vdda_e",
+        "pad_mdio",
+        "pad_mii_tx_clk",
+        "pad_mii_tx_en",
+        "pad_vssd_e",
+        "pad_mii_txd_0",
+        "pad_mii_txd_1",
+        "pad_mii_txd_2",
+        "pad_vddio_e",
+        "pad_mii_txd_3",
+        "pad_mii_tx_er"
+    ],
+    "PAD_NORTH": [
+        "pad_cfg_wdata_0",
+        "pad_cfg_wdata_1",
+        "pad_vssio_n",
+        "pad_cfg_wdata_2",
+        "pad_cfg_wdata_3",
+        "pad_cfg_wdata_4",
+        "pad_vccd_n",
+        "pad_cfg_wdata_5",
+        "pad_cfg_wdata_6",
+        "pad_cfg_wdata_7",
+        "pad_vdda_n",
+        "pad_cfg_rdata_0",
+        "pad_cfg_rdata_1",
+        "pad_cfg_rdata_2",
+        "pad_vssd_n",
+        "pad_cfg_rdata_3",
+        "pad_cfg_rdata_4",
+        "pad_cfg_rdata_5",
+        "pad_vddio_n",
+        "pad_cfg_rdata_6",
+        "pad_cfg_rdata_7"
+    ],
+    "PAD_WEST": [
+        "pad_tx_data_0",
+        "pad_tx_data_1",
+        "pad_vssio_w",
+        "pad_tx_data_2",
+        "pad_tx_data_3",
+        "pad_tx_data_4",
+        "pad_vccd_w",
+        "pad_tx_data_5",
+        "pad_tx_data_6",
+        "pad_tx_data_7",
+        "pad_vssd_w",
+        "pad_tx_valid",
+        "pad_tx_last",
+        "pad_tx_ready",
+        "pad_vssa_w",
+        "pad_cfg_we",
+        "pad_cfg_addr_0",
+        "pad_cfg_addr_1",
+        "pad_vddio_w",
+        "pad_cfg_addr_2",
+        "pad_cfg_addr_3"
+    ],
+    "PDN_CORE_RING": true,
+    "PDN_CORE_RING_CONNECT_TO_PADS": true,
+    "PDN_CORE_RING_VWIDTH": 6,
+    "PDN_CORE_RING_HWIDTH": 6,
+    "PDN_CORE_RING_VSPACING": 2,
+    "PDN_CORE_RING_HSPACING": 2,
+    "PDN_CORE_RING_VOFFSET": 6,
+    "PDN_CORE_RING_HOFFSET": 6,
+    "PDN_ENABLE_PINS": false,
+    "PDN_CFG": "dir::chip_pdn.tcl",
+    "RSZ_DONT_TOUCH_RX": "^(pad_\\w+_hv[01]|clk|rst_n|scan_en|test_mode|mdc|mdio|(tx|rx|cfg|mii)_\\w+(\\[\\d+\\])?)$",
+    "DESIGN_REPAIR_BUFFER_INPUT_PORTS": false,
+    "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": false,
+    "DESIGN_REPAIR_TIE_FANOUT": false,
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 45,
+    "DESIGN_REPAIR_MAX_CAP_PCT": 30,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 45,
+    "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 30,
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "CTS_SINK_CLUSTERING_SIZE": 8,
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.25,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.2,
+    "EXTRA_EXCLUDED_CELLS": [
+        "sky130_fd_sc_hd__clkdlybuf4s25_1",
+        "sky130_fd_sc_hd__clkdlybuf4s50_1"
+    ],
+    "RSZ_CORNERS": [
+        "max_ss_100C_1v60",
+        "min_ff_n40C_1v95"
+    ],
+    "MAGIC_EXT_ABSTRACT_CELLS": [
+        "sky130_ef_io__.*",
+        "sky130_fd_io__.*"
+    ],
+    "VSRC_LOC_FILES": {
+        "vccd": "dir::chip_vccd.loc",
+        "vssd": "dir::chip_vssd.loc"
+    },
+    "ERROR_ON_MAGIC_DRC": false,
+    "ERROR_ON_KLAYOUT_DRC": false,
+    "ERROR_ON_LVS_ERROR": false,
+    "ERROR_ON_XOR_ERROR": false,
+    "ERROR_ON_ILLEGAL_OVERLAPS": false,
+    "MAGIC_CAPTURE_ERRORS": false,
+    "PDN_OBSTRUCTIONS": [
+        [
+            "met4",
+            0,
+            0,
+            2320,
+            710
+        ],
+        [
+            "met4",
+            0,
+            1610,
+            2320,
+            2320
+        ],
+        [
+            "met4",
+            0,
+            710,
+            710,
+            1610
+        ],
+        [
+            "met4",
+            1610,
+            710,
+            2320,
+            1610
+        ],
+        [
+            "met5",
+            0,
+            0,
+            2320,
+            710
+        ],
+        [
+            "met5",
+            0,
+            1610,
+            2320,
+            2320
+        ],
+        [
+            "met5",
+            0,
+            710,
+            710,
+            1610
+        ],
+        [
+            "met5",
+            1610,
+            710,
+            2320,
+            1610
+        ]
+    ],
+    "RUN_POST_GRT_RESIZER_TIMING": true,
+    "PL_RESIZER_ALLOW_SETUP_VIOS": true,
+    "GRT_RESIZER_ALLOW_SETUP_VIOS": true,
+    "MAGIC_DRC_USE_GDS": true,
+    "MAGIC_DRC_MAGLEFS": [
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__gpiov2_pad_wrapped.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__vccd_lvc_clamped_pad.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__vssd_lvc_clamped_pad.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__vddio_hvc_clamped_pad.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__vssio_hvc_clamped_pad.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__vdda_hvc_clamped_pad.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__vssa_hvc_clamped_pad.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__corner_pad.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__com_bus_slice_20um.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__com_bus_slice_10um.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__com_bus_slice_5um.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__com_bus_slice_1um.mag",
+        "pdk_dir::libs.ref/sky130_fd_io/maglef/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.mag"
+    ]
+}

@@ -1,0 +1,4680 @@
+{
+ "scan_enable_net": "\\u_core.scan_se",
+ "chains": [
+  {
+   "name": "0",
+   "clock_net": "c_clk",
+   "scan_in_net": "u_core.u_scan_si_0.x",
+   "length": 394,
+   "order": [
+    {
+     "name": "_3766_",
+     "q": "c_cfg_rdata[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3767_",
+     "q": "c_cfg_rdata[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3768_",
+     "q": "c_cfg_rdata[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3769_",
+     "q": "c_cfg_rdata[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3770_",
+     "q": "c_cfg_rdata[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3771_",
+     "q": "c_cfg_rdata[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3772_",
+     "q": "c_cfg_rdata[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3773_",
+     "q": "c_cfg_rdata[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3756_",
+     "q": "c_mdc",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3398_",
+     "q": "c_mdio_o",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3399_",
+     "q": "c_mdio_oe",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3390_",
+     "q": "u_core.cnt_err[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3391_",
+     "q": "u_core.cnt_err[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3392_",
+     "q": "u_core.cnt_err[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3393_",
+     "q": "u_core.cnt_err[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3394_",
+     "q": "u_core.cnt_err[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3395_",
+     "q": "u_core.cnt_err[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3396_",
+     "q": "u_core.cnt_err[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3397_",
+     "q": "u_core.cnt_err[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3382_",
+     "q": "u_core.cnt_ok[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3383_",
+     "q": "u_core.cnt_ok[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3384_",
+     "q": "u_core.cnt_ok[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3385_",
+     "q": "u_core.cnt_ok[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3386_",
+     "q": "u_core.cnt_ok[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3387_",
+     "q": "u_core.cnt_ok[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3388_",
+     "q": "u_core.cnt_ok[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3389_",
+     "q": "u_core.cnt_ok[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3304_",
+     "q": "u_core.mac_addr[0]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3305_",
+     "q": "u_core.mac_addr[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3306_",
+     "q": "u_core.mac_addr[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3307_",
+     "q": "u_core.mac_addr[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3308_",
+     "q": "u_core.mac_addr[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3309_",
+     "q": "u_core.mac_addr[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3310_",
+     "q": "u_core.mac_addr[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3311_",
+     "q": "u_core.mac_addr[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3312_",
+     "q": "u_core.mac_addr[8]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3313_",
+     "q": "u_core.mac_addr[9]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3314_",
+     "q": "u_core.mac_addr[10]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3315_",
+     "q": "u_core.mac_addr[11]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3316_",
+     "q": "u_core.mac_addr[12]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3317_",
+     "q": "u_core.mac_addr[13]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3318_",
+     "q": "u_core.mac_addr[14]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3319_",
+     "q": "u_core.mac_addr[15]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3320_",
+     "q": "u_core.mac_addr[16]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3321_",
+     "q": "u_core.mac_addr[17]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3322_",
+     "q": "u_core.mac_addr[18]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3323_",
+     "q": "u_core.mac_addr[19]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3324_",
+     "q": "u_core.mac_addr[20]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3325_",
+     "q": "u_core.mac_addr[21]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3326_",
+     "q": "u_core.mac_addr[22]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3327_",
+     "q": "u_core.mac_addr[23]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3328_",
+     "q": "u_core.mac_addr[24]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3329_",
+     "q": "u_core.mac_addr[25]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3330_",
+     "q": "u_core.mac_addr[26]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3331_",
+     "q": "u_core.mac_addr[27]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3332_",
+     "q": "u_core.mac_addr[28]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3333_",
+     "q": "u_core.mac_addr[29]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3334_",
+     "q": "u_core.mac_addr[30]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3335_",
+     "q": "u_core.mac_addr[31]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3336_",
+     "q": "u_core.mac_addr[32]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3337_",
+     "q": "u_core.mac_addr[33]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3338_",
+     "q": "u_core.mac_addr[34]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3339_",
+     "q": "u_core.mac_addr[35]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3340_",
+     "q": "u_core.mac_addr[36]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3341_",
+     "q": "u_core.mac_addr[37]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3342_",
+     "q": "u_core.mac_addr[38]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3343_",
+     "q": "u_core.mac_addr[39]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3344_",
+     "q": "u_core.mac_addr[40]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3345_",
+     "q": "u_core.mac_addr[41]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3346_",
+     "q": "u_core.mac_addr[42]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3347_",
+     "q": "u_core.mac_addr[43]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3348_",
+     "q": "u_core.mac_addr[44]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3349_",
+     "q": "u_core.mac_addr[45]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3350_",
+     "q": "u_core.mac_addr[46]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3351_",
+     "q": "u_core.mac_addr[47]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3751_",
+     "q": "u_core.md_busy",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3356_",
+     "q": "u_core.md_phy[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3357_",
+     "q": "u_core.md_phy[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3358_",
+     "q": "u_core.md_phy[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3359_",
+     "q": "u_core.md_phy[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3360_",
+     "q": "u_core.md_phy[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3400_",
+     "q": "u_core.md_rdata[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3401_",
+     "q": "u_core.md_rdata[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3402_",
+     "q": "u_core.md_rdata[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3403_",
+     "q": "u_core.md_rdata[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3404_",
+     "q": "u_core.md_rdata[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3405_",
+     "q": "u_core.md_rdata[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3406_",
+     "q": "u_core.md_rdata[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3407_",
+     "q": "u_core.md_rdata[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3408_",
+     "q": "u_core.md_rdata[8]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3409_",
+     "q": "u_core.md_rdata[9]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3410_",
+     "q": "u_core.md_rdata[10]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3411_",
+     "q": "u_core.md_rdata[11]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3412_",
+     "q": "u_core.md_rdata[12]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3413_",
+     "q": "u_core.md_rdata[13]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3414_",
+     "q": "u_core.md_rdata[14]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3415_",
+     "q": "u_core.md_rdata[15]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3361_",
+     "q": "u_core.md_reg[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3362_",
+     "q": "u_core.md_reg[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3363_",
+     "q": "u_core.md_reg[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3364_",
+     "q": "u_core.md_reg[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3365_",
+     "q": "u_core.md_reg[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3774_",
+     "q": "u_core.md_start_rd",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3765_",
+     "q": "u_core.md_start_wr",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3374_",
+     "q": "u_core.md_wdata[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3375_",
+     "q": "u_core.md_wdata[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3376_",
+     "q": "u_core.md_wdata[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3377_",
+     "q": "u_core.md_wdata[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3378_",
+     "q": "u_core.md_wdata[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3379_",
+     "q": "u_core.md_wdata[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3380_",
+     "q": "u_core.md_wdata[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3381_",
+     "q": "u_core.md_wdata[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3366_",
+     "q": "u_core.md_wdata[8]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3367_",
+     "q": "u_core.md_wdata[9]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3368_",
+     "q": "u_core.md_wdata[10]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3369_",
+     "q": "u_core.md_wdata[11]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3370_",
+     "q": "u_core.md_wdata[12]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3371_",
+     "q": "u_core.md_wdata[13]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3372_",
+     "q": "u_core.md_wdata[14]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3373_",
+     "q": "u_core.md_wdata[15]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3661_",
+     "q": "u_core.rxf_empty",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3750_",
+     "q": "u_core.txf_full",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3480_",
+     "q": "u_core.u_mdio.bitcnt[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3481_",
+     "q": "u_core.u_mdio.bitcnt[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3482_",
+     "q": "u_core.u_mdio.bitcnt[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3483_",
+     "q": "u_core.u_mdio.bitcnt[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3484_",
+     "q": "u_core.u_mdio.bitcnt[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3485_",
+     "q": "u_core.u_mdio.bitcnt[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3486_",
+     "q": "u_core.u_mdio.bitcnt[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3752_",
+     "q": "u_core.u_mdio.div[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3753_",
+     "q": "u_core.u_mdio.div[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3754_",
+     "q": "u_core.u_mdio.div[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3755_",
+     "q": "u_core.u_mdio.div[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3487_",
+     "q": "u_core.u_mdio.is_rd",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3758_",
+     "q": "u_core.u_mdio.mdio_s",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3416_",
+     "q": "u_core.u_mdio.sh[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3417_",
+     "q": "u_core.u_mdio.sh[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3418_",
+     "q": "u_core.u_mdio.sh[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3419_",
+     "q": "u_core.u_mdio.sh[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3420_",
+     "q": "u_core.u_mdio.sh[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3421_",
+     "q": "u_core.u_mdio.sh[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3422_",
+     "q": "u_core.u_mdio.sh[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3423_",
+     "q": "u_core.u_mdio.sh[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3424_",
+     "q": "u_core.u_mdio.sh[8]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3425_",
+     "q": "u_core.u_mdio.sh[9]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3426_",
+     "q": "u_core.u_mdio.sh[10]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3427_",
+     "q": "u_core.u_mdio.sh[11]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3428_",
+     "q": "u_core.u_mdio.sh[12]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3429_",
+     "q": "u_core.u_mdio.sh[13]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3430_",
+     "q": "u_core.u_mdio.sh[14]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3431_",
+     "q": "u_core.u_mdio.sh[15]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3432_",
+     "q": "u_core.u_mdio.sh[16]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3433_",
+     "q": "u_core.u_mdio.sh[17]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3434_",
+     "q": "u_core.u_mdio.sh[18]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3435_",
+     "q": "u_core.u_mdio.sh[19]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3436_",
+     "q": "u_core.u_mdio.sh[20]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3437_",
+     "q": "u_core.u_mdio.sh[21]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3438_",
+     "q": "u_core.u_mdio.sh[22]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3439_",
+     "q": "u_core.u_mdio.sh[23]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3440_",
+     "q": "u_core.u_mdio.sh[24]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3441_",
+     "q": "u_core.u_mdio.sh[25]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3442_",
+     "q": "u_core.u_mdio.sh[26]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3443_",
+     "q": "u_core.u_mdio.sh[27]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3444_",
+     "q": "u_core.u_mdio.sh[28]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3445_",
+     "q": "u_core.u_mdio.sh[29]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3446_",
+     "q": "u_core.u_mdio.sh[30]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3447_",
+     "q": "u_core.u_mdio.sh[31]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3448_",
+     "q": "u_core.u_mdio.sh[32]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3449_",
+     "q": "u_core.u_mdio.sh[33]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3450_",
+     "q": "u_core.u_mdio.sh[34]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3451_",
+     "q": "u_core.u_mdio.sh[35]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3452_",
+     "q": "u_core.u_mdio.sh[36]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3453_",
+     "q": "u_core.u_mdio.sh[37]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3454_",
+     "q": "u_core.u_mdio.sh[38]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3455_",
+     "q": "u_core.u_mdio.sh[39]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3456_",
+     "q": "u_core.u_mdio.sh[40]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3457_",
+     "q": "u_core.u_mdio.sh[41]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3458_",
+     "q": "u_core.u_mdio.sh[42]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3459_",
+     "q": "u_core.u_mdio.sh[43]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3460_",
+     "q": "u_core.u_mdio.sh[44]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3461_",
+     "q": "u_core.u_mdio.sh[45]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3462_",
+     "q": "u_core.u_mdio.sh[46]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3463_",
+     "q": "u_core.u_mdio.sh[47]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3464_",
+     "q": "u_core.u_mdio.sh[48]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3465_",
+     "q": "u_core.u_mdio.sh[49]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3466_",
+     "q": "u_core.u_mdio.sh[50]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3467_",
+     "q": "u_core.u_mdio.sh[51]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3468_",
+     "q": "u_core.u_mdio.sh[52]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3469_",
+     "q": "u_core.u_mdio.sh[53]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3470_",
+     "q": "u_core.u_mdio.sh[54]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3471_",
+     "q": "u_core.u_mdio.sh[55]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3472_",
+     "q": "u_core.u_mdio.sh[56]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3473_",
+     "q": "u_core.u_mdio.sh[57]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3474_",
+     "q": "u_core.u_mdio.sh[58]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3475_",
+     "q": "u_core.u_mdio.sh[59]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3476_",
+     "q": "u_core.u_mdio.sh[60]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3477_",
+     "q": "u_core.u_mdio.sh[61]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3478_",
+     "q": "u_core.u_mdio.sh[62]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3479_",
+     "q": "u_core.u_mdio.sh[63]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3757_",
+     "q": "u_core.u_mdio.u_sync.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3763_",
+     "q": "u_core.u_rs_sys.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3764_",
+     "q": "u_core.u_rs_sys.ff[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3662_",
+     "q": "u_core.u_rxfifo.rbin[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3663_",
+     "q": "u_core.u_rxfifo.rbin[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3664_",
+     "q": "u_core.u_rxfifo.rbin[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3665_",
+     "q": "u_core.u_rxfifo.rbin[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3666_",
+     "q": "u_core.u_rxfifo.rbin[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3671_",
+     "q": "u_core.u_rxfifo.rgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3672_",
+     "q": "u_core.u_rxfifo.rgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3673_",
+     "q": "u_core.u_rxfifo.rgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3674_",
+     "q": "u_core.u_rxfifo.rgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3675_",
+     "q": "u_core.u_rxfifo.rq1_wgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3676_",
+     "q": "u_core.u_rxfifo.rq1_wgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3677_",
+     "q": "u_core.u_rxfifo.rq1_wgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3678_",
+     "q": "u_core.u_rxfifo.rq1_wgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3679_",
+     "q": "u_core.u_rxfifo.rq1_wgray[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3685_",
+     "q": "u_core.u_rxfifo.rq2_wgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3686_",
+     "q": "u_core.u_rxfifo.rq2_wgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3687_",
+     "q": "u_core.u_rxfifo.rq2_wgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3688_",
+     "q": "u_core.u_rxfifo.rq2_wgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3689_",
+     "q": "u_core.u_rxfifo.rq2_wgray[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3353_",
+     "q": "u_core.u_s_multi.d",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3352_",
+     "q": "u_core.u_s_prom.d",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3355_",
+     "q": "u_core.u_s_rxen.d",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3354_",
+     "q": "u_core.u_s_txen.d",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3650_",
+     "q": "u_core.u_t_err.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3651_",
+     "q": "u_core.u_t_err.ff[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3652_",
+     "q": "u_core.u_t_err.ff[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3653_",
+     "q": "u_core.u_t_ok.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3654_",
+     "q": "u_core.u_t_ok.ff[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3655_",
+     "q": "u_core.u_t_ok.ff[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3160_",
+     "q": "u_core.u_txfifo.mem[0][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3161_",
+     "q": "u_core.u_txfifo.mem[0][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3162_",
+     "q": "u_core.u_txfifo.mem[0][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3163_",
+     "q": "u_core.u_txfifo.mem[0][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3164_",
+     "q": "u_core.u_txfifo.mem[0][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3165_",
+     "q": "u_core.u_txfifo.mem[0][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3166_",
+     "q": "u_core.u_txfifo.mem[0][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3167_",
+     "q": "u_core.u_txfifo.mem[0][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3168_",
+     "q": "u_core.u_txfifo.mem[0][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3223_",
+     "q": "u_core.u_txfifo.mem[1][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3224_",
+     "q": "u_core.u_txfifo.mem[1][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3225_",
+     "q": "u_core.u_txfifo.mem[1][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3226_",
+     "q": "u_core.u_txfifo.mem[1][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3227_",
+     "q": "u_core.u_txfifo.mem[1][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3228_",
+     "q": "u_core.u_txfifo.mem[1][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3229_",
+     "q": "u_core.u_txfifo.mem[1][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3230_",
+     "q": "u_core.u_txfifo.mem[1][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3231_",
+     "q": "u_core.u_txfifo.mem[1][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3232_",
+     "q": "u_core.u_txfifo.mem[2][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3233_",
+     "q": "u_core.u_txfifo.mem[2][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3234_",
+     "q": "u_core.u_txfifo.mem[2][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3235_",
+     "q": "u_core.u_txfifo.mem[2][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3236_",
+     "q": "u_core.u_txfifo.mem[2][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3237_",
+     "q": "u_core.u_txfifo.mem[2][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3238_",
+     "q": "u_core.u_txfifo.mem[2][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3239_",
+     "q": "u_core.u_txfifo.mem[2][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3240_",
+     "q": "u_core.u_txfifo.mem[2][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3241_",
+     "q": "u_core.u_txfifo.mem[3][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3242_",
+     "q": "u_core.u_txfifo.mem[3][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3243_",
+     "q": "u_core.u_txfifo.mem[3][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3244_",
+     "q": "u_core.u_txfifo.mem[3][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3245_",
+     "q": "u_core.u_txfifo.mem[3][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3246_",
+     "q": "u_core.u_txfifo.mem[3][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3247_",
+     "q": "u_core.u_txfifo.mem[3][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3248_",
+     "q": "u_core.u_txfifo.mem[3][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3249_",
+     "q": "u_core.u_txfifo.mem[3][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3250_",
+     "q": "u_core.u_txfifo.mem[4][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3251_",
+     "q": "u_core.u_txfifo.mem[4][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3252_",
+     "q": "u_core.u_txfifo.mem[4][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3253_",
+     "q": "u_core.u_txfifo.mem[4][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3254_",
+     "q": "u_core.u_txfifo.mem[4][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3255_",
+     "q": "u_core.u_txfifo.mem[4][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3256_",
+     "q": "u_core.u_txfifo.mem[4][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3257_",
+     "q": "u_core.u_txfifo.mem[4][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3258_",
+     "q": "u_core.u_txfifo.mem[4][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3259_",
+     "q": "u_core.u_txfifo.mem[5][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3260_",
+     "q": "u_core.u_txfifo.mem[5][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3261_",
+     "q": "u_core.u_txfifo.mem[5][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3262_",
+     "q": "u_core.u_txfifo.mem[5][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3263_",
+     "q": "u_core.u_txfifo.mem[5][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3264_",
+     "q": "u_core.u_txfifo.mem[5][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3265_",
+     "q": "u_core.u_txfifo.mem[5][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3266_",
+     "q": "u_core.u_txfifo.mem[5][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3267_",
+     "q": "u_core.u_txfifo.mem[5][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3268_",
+     "q": "u_core.u_txfifo.mem[6][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3269_",
+     "q": "u_core.u_txfifo.mem[6][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3270_",
+     "q": "u_core.u_txfifo.mem[6][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3271_",
+     "q": "u_core.u_txfifo.mem[6][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3272_",
+     "q": "u_core.u_txfifo.mem[6][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3273_",
+     "q": "u_core.u_txfifo.mem[6][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3274_",
+     "q": "u_core.u_txfifo.mem[6][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3275_",
+     "q": "u_core.u_txfifo.mem[6][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3276_",
+     "q": "u_core.u_txfifo.mem[6][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3277_",
+     "q": "u_core.u_txfifo.mem[7][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3278_",
+     "q": "u_core.u_txfifo.mem[7][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3279_",
+     "q": "u_core.u_txfifo.mem[7][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3280_",
+     "q": "u_core.u_txfifo.mem[7][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3281_",
+     "q": "u_core.u_txfifo.mem[7][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3282_",
+     "q": "u_core.u_txfifo.mem[7][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3283_",
+     "q": "u_core.u_txfifo.mem[7][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3284_",
+     "q": "u_core.u_txfifo.mem[7][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3285_",
+     "q": "u_core.u_txfifo.mem[7][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3286_",
+     "q": "u_core.u_txfifo.mem[8][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3287_",
+     "q": "u_core.u_txfifo.mem[8][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3288_",
+     "q": "u_core.u_txfifo.mem[8][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3289_",
+     "q": "u_core.u_txfifo.mem[8][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3290_",
+     "q": "u_core.u_txfifo.mem[8][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3291_",
+     "q": "u_core.u_txfifo.mem[8][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3292_",
+     "q": "u_core.u_txfifo.mem[8][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3293_",
+     "q": "u_core.u_txfifo.mem[8][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3294_",
+     "q": "u_core.u_txfifo.mem[8][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3295_",
+     "q": "u_core.u_txfifo.mem[9][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3296_",
+     "q": "u_core.u_txfifo.mem[9][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3297_",
+     "q": "u_core.u_txfifo.mem[9][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3298_",
+     "q": "u_core.u_txfifo.mem[9][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3299_",
+     "q": "u_core.u_txfifo.mem[9][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3300_",
+     "q": "u_core.u_txfifo.mem[9][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3301_",
+     "q": "u_core.u_txfifo.mem[9][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3302_",
+     "q": "u_core.u_txfifo.mem[9][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3303_",
+     "q": "u_core.u_txfifo.mem[9][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3169_",
+     "q": "u_core.u_txfifo.mem[10][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3170_",
+     "q": "u_core.u_txfifo.mem[10][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3171_",
+     "q": "u_core.u_txfifo.mem[10][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3172_",
+     "q": "u_core.u_txfifo.mem[10][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3173_",
+     "q": "u_core.u_txfifo.mem[10][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3174_",
+     "q": "u_core.u_txfifo.mem[10][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3175_",
+     "q": "u_core.u_txfifo.mem[10][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3176_",
+     "q": "u_core.u_txfifo.mem[10][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3177_",
+     "q": "u_core.u_txfifo.mem[10][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3178_",
+     "q": "u_core.u_txfifo.mem[11][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3179_",
+     "q": "u_core.u_txfifo.mem[11][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3180_",
+     "q": "u_core.u_txfifo.mem[11][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3181_",
+     "q": "u_core.u_txfifo.mem[11][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3182_",
+     "q": "u_core.u_txfifo.mem[11][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3183_",
+     "q": "u_core.u_txfifo.mem[11][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3184_",
+     "q": "u_core.u_txfifo.mem[11][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3185_",
+     "q": "u_core.u_txfifo.mem[11][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3186_",
+     "q": "u_core.u_txfifo.mem[11][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3187_",
+     "q": "u_core.u_txfifo.mem[12][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3188_",
+     "q": "u_core.u_txfifo.mem[12][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3189_",
+     "q": "u_core.u_txfifo.mem[12][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3190_",
+     "q": "u_core.u_txfifo.mem[12][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3191_",
+     "q": "u_core.u_txfifo.mem[12][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3192_",
+     "q": "u_core.u_txfifo.mem[12][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3193_",
+     "q": "u_core.u_txfifo.mem[12][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3194_",
+     "q": "u_core.u_txfifo.mem[12][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3195_",
+     "q": "u_core.u_txfifo.mem[12][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3196_",
+     "q": "u_core.u_txfifo.mem[13][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3197_",
+     "q": "u_core.u_txfifo.mem[13][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3198_",
+     "q": "u_core.u_txfifo.mem[13][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3199_",
+     "q": "u_core.u_txfifo.mem[13][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3200_",
+     "q": "u_core.u_txfifo.mem[13][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3201_",
+     "q": "u_core.u_txfifo.mem[13][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3202_",
+     "q": "u_core.u_txfifo.mem[13][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3203_",
+     "q": "u_core.u_txfifo.mem[13][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3204_",
+     "q": "u_core.u_txfifo.mem[13][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3205_",
+     "q": "u_core.u_txfifo.mem[14][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3206_",
+     "q": "u_core.u_txfifo.mem[14][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3207_",
+     "q": "u_core.u_txfifo.mem[14][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3208_",
+     "q": "u_core.u_txfifo.mem[14][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3209_",
+     "q": "u_core.u_txfifo.mem[14][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3210_",
+     "q": "u_core.u_txfifo.mem[14][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3211_",
+     "q": "u_core.u_txfifo.mem[14][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3212_",
+     "q": "u_core.u_txfifo.mem[14][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3213_",
+     "q": "u_core.u_txfifo.mem[14][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3214_",
+     "q": "u_core.u_txfifo.mem[15][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3215_",
+     "q": "u_core.u_txfifo.mem[15][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3216_",
+     "q": "u_core.u_txfifo.mem[15][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3217_",
+     "q": "u_core.u_txfifo.mem[15][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3218_",
+     "q": "u_core.u_txfifo.mem[15][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3219_",
+     "q": "u_core.u_txfifo.mem[15][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3220_",
+     "q": "u_core.u_txfifo.mem[15][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3221_",
+     "q": "u_core.u_txfifo.mem[15][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3222_",
+     "q": "u_core.u_txfifo.mem[15][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3711_",
+     "q": "u_core.u_txfifo.wbin[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3712_",
+     "q": "u_core.u_txfifo.wbin[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3713_",
+     "q": "u_core.u_txfifo.wbin[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3714_",
+     "q": "u_core.u_txfifo.wbin[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3715_",
+     "q": "u_core.u_txfifo.wbin[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3722_",
+     "q": "u_core.u_txfifo.wgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3723_",
+     "q": "u_core.u_txfifo.wgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3724_",
+     "q": "u_core.u_txfifo.wgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3725_",
+     "q": "u_core.u_txfifo.wgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3745_",
+     "q": "u_core.u_txfifo.wq1_rgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3746_",
+     "q": "u_core.u_txfifo.wq1_rgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3747_",
+     "q": "u_core.u_txfifo.wq1_rgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3748_",
+     "q": "u_core.u_txfifo.wq1_rgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3749_",
+     "q": "u_core.u_txfifo.wq1_rgray[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3735_",
+     "q": "u_core.u_txfifo.wq2_rgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3736_",
+     "q": "u_core.u_txfifo.wq2_rgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3737_",
+     "q": "u_core.u_txfifo.wq2_rgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3738_",
+     "q": "u_core.u_txfifo.wq2_rgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3739_",
+     "q": "u_core.u_txfifo.wq2_rgray[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    }
+   ]
+  },
+  {
+   "name": "1",
+   "clock_net": "c_mii_tx_clk",
+   "scan_in_net": "u_core.u_scan_si_1.x",
+   "length": 83,
+   "order": [
+    {
+     "name": "_3590_",
+     "q": "c_mii_tx_en",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3591_",
+     "q": "c_mii_tx_er",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3586_",
+     "q": "c_mii_txd[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3587_",
+     "q": "c_mii_txd[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3588_",
+     "q": "c_mii_txd[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3589_",
+     "q": "c_mii_txd[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3710_",
+     "q": "u_core.tx_en_s",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3716_",
+     "q": "u_core.txf_empty",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3761_",
+     "q": "u_core.u_rs_tx.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3762_",
+     "q": "u_core.u_rs_tx.ff[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3709_",
+     "q": "u_core.u_s_txen.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3631_",
+     "q": "u_core.u_tx.bcnt[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3632_",
+     "q": "u_core.u_tx.bcnt[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3633_",
+     "q": "u_core.u_tx.bcnt[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3634_",
+     "q": "u_core.u_tx.bcnt[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3635_",
+     "q": "u_core.u_tx.bcnt[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3636_",
+     "q": "u_core.u_tx.bcnt[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3593_",
+     "q": "u_core.u_tx.cnt[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3594_",
+     "q": "u_core.u_tx.cnt[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3595_",
+     "q": "u_core.u_tx.cnt[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3596_",
+     "q": "u_core.u_tx.cnt[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3597_",
+     "q": "u_core.u_tx.cnt[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3598_",
+     "q": "u_core.u_tx.crc[0]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3599_",
+     "q": "u_core.u_tx.crc[1]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3600_",
+     "q": "u_core.u_tx.crc[2]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3601_",
+     "q": "u_core.u_tx.crc[3]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3602_",
+     "q": "u_core.u_tx.crc[4]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3603_",
+     "q": "u_core.u_tx.crc[5]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3604_",
+     "q": "u_core.u_tx.crc[6]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3605_",
+     "q": "u_core.u_tx.crc[7]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3606_",
+     "q": "u_core.u_tx.crc[8]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3607_",
+     "q": "u_core.u_tx.crc[9]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3608_",
+     "q": "u_core.u_tx.crc[10]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3609_",
+     "q": "u_core.u_tx.crc[11]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3610_",
+     "q": "u_core.u_tx.crc[12]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3611_",
+     "q": "u_core.u_tx.crc[13]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3612_",
+     "q": "u_core.u_tx.crc[14]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3613_",
+     "q": "u_core.u_tx.crc[15]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3614_",
+     "q": "u_core.u_tx.crc[16]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3615_",
+     "q": "u_core.u_tx.crc[17]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3616_",
+     "q": "u_core.u_tx.crc[18]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3617_",
+     "q": "u_core.u_tx.crc[19]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3618_",
+     "q": "u_core.u_tx.crc[20]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3619_",
+     "q": "u_core.u_tx.crc[21]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3620_",
+     "q": "u_core.u_tx.crc[22]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3621_",
+     "q": "u_core.u_tx.crc[23]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3622_",
+     "q": "u_core.u_tx.crc[24]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3623_",
+     "q": "u_core.u_tx.crc[25]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3624_",
+     "q": "u_core.u_tx.crc[26]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3625_",
+     "q": "u_core.u_tx.crc[27]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3626_",
+     "q": "u_core.u_tx.crc[28]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3627_",
+     "q": "u_core.u_tx.crc[29]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3628_",
+     "q": "u_core.u_tx.crc[30]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3629_",
+     "q": "u_core.u_tx.crc[31]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3630_",
+     "q": "u_core.u_tx.drain",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3592_",
+     "q": "u_core.u_tx.phase",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3637_",
+     "q": "u_core.u_tx.state[0]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3638_",
+     "q": "u_core.u_tx.state[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3639_",
+     "q": "u_core.u_tx.state[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3640_",
+     "q": "u_core.u_tx.state[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3641_",
+     "q": "u_core.u_tx.state[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3642_",
+     "q": "u_core.u_tx.state[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3643_",
+     "q": "u_core.u_tx.state[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3644_",
+     "q": "u_core.u_tx.state[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3717_",
+     "q": "u_core.u_txfifo.rbin[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3718_",
+     "q": "u_core.u_txfifo.rbin[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3719_",
+     "q": "u_core.u_txfifo.rbin[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3720_",
+     "q": "u_core.u_txfifo.rbin[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3721_",
+     "q": "u_core.u_txfifo.rbin[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3726_",
+     "q": "u_core.u_txfifo.rgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3727_",
+     "q": "u_core.u_txfifo.rgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3728_",
+     "q": "u_core.u_txfifo.rgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3729_",
+     "q": "u_core.u_txfifo.rgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3730_",
+     "q": "u_core.u_txfifo.rq1_wgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3731_",
+     "q": "u_core.u_txfifo.rq1_wgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3732_",
+     "q": "u_core.u_txfifo.rq1_wgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3733_",
+     "q": "u_core.u_txfifo.rq1_wgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3734_",
+     "q": "u_core.u_txfifo.rq1_wgray[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3740_",
+     "q": "u_core.u_txfifo.rq2_wgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3741_",
+     "q": "u_core.u_txfifo.rq2_wgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3742_",
+     "q": "u_core.u_txfifo.rq2_wgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3743_",
+     "q": "u_core.u_txfifo.rq2_wgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3744_",
+     "q": "u_core.u_txfifo.rq2_wgray[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    }
+   ]
+  },
+  {
+   "name": "2",
+   "clock_net": "c_mii_rx_clk",
+   "scan_in_net": "u_core.u_scan_si_2.x",
+   "length": 298,
+   "order": [
+    {
+     "name": "_3489_",
+     "q": "u_core.err_tgl",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3704_",
+     "q": "u_core.multi_s",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3488_",
+     "q": "u_core.ok_tgl",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3706_",
+     "q": "u_core.promisc_s",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3708_",
+     "q": "u_core.rx_en_s",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3695_",
+     "q": "u_core.rxf_full",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3538_",
+     "q": "u_core.rxf_wdata[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3539_",
+     "q": "u_core.rxf_wdata[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3540_",
+     "q": "u_core.rxf_wdata[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3541_",
+     "q": "u_core.rxf_wdata[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3542_",
+     "q": "u_core.rxf_wdata[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3543_",
+     "q": "u_core.rxf_wdata[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3544_",
+     "q": "u_core.rxf_wdata[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3545_",
+     "q": "u_core.rxf_wdata[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3759_",
+     "q": "u_core.u_rs_rx.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3760_",
+     "q": "u_core.u_rs_rx.ff[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3584_",
+     "q": "u_core.u_rx.accept",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3491_",
+     "q": "u_core.u_rx.byte_in[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3492_",
+     "q": "u_core.u_rx.byte_in[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3493_",
+     "q": "u_core.u_rx.byte_in[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3494_",
+     "q": "u_core.u_rx.byte_in[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3699_",
+     "q": "u_core.u_rx.byte_in[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3700_",
+     "q": "u_core.u_rx.byte_in[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3701_",
+     "q": "u_core.u_rx.byte_in[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3702_",
+     "q": "u_core.u_rx.byte_in[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3495_",
+     "q": "u_core.u_rx.cnt[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3496_",
+     "q": "u_core.u_rx.cnt[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3497_",
+     "q": "u_core.u_rx.cnt[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3498_",
+     "q": "u_core.u_rx.cnt[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3499_",
+     "q": "u_core.u_rx.cnt[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3500_",
+     "q": "u_core.u_rx.cnt[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3501_",
+     "q": "u_core.u_rx.cnt[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3502_",
+     "q": "u_core.u_rx.cnt[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3503_",
+     "q": "u_core.u_rx.cnt[8]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3504_",
+     "q": "u_core.u_rx.cnt[9]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3505_",
+     "q": "u_core.u_rx.cnt[10]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3546_",
+     "q": "u_core.u_rx.crc[0]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3547_",
+     "q": "u_core.u_rx.crc[1]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3548_",
+     "q": "u_core.u_rx.crc[2]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3549_",
+     "q": "u_core.u_rx.crc[3]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3550_",
+     "q": "u_core.u_rx.crc[4]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3551_",
+     "q": "u_core.u_rx.crc[5]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3552_",
+     "q": "u_core.u_rx.crc[6]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3553_",
+     "q": "u_core.u_rx.crc[7]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3554_",
+     "q": "u_core.u_rx.crc[8]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3555_",
+     "q": "u_core.u_rx.crc[9]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3556_",
+     "q": "u_core.u_rx.crc[10]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3557_",
+     "q": "u_core.u_rx.crc[11]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3558_",
+     "q": "u_core.u_rx.crc[12]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3559_",
+     "q": "u_core.u_rx.crc[13]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3560_",
+     "q": "u_core.u_rx.crc[14]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3561_",
+     "q": "u_core.u_rx.crc[15]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3562_",
+     "q": "u_core.u_rx.crc[16]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3563_",
+     "q": "u_core.u_rx.crc[17]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3564_",
+     "q": "u_core.u_rx.crc[18]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3565_",
+     "q": "u_core.u_rx.crc[19]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3566_",
+     "q": "u_core.u_rx.crc[20]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3567_",
+     "q": "u_core.u_rx.crc[21]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3568_",
+     "q": "u_core.u_rx.crc[22]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3569_",
+     "q": "u_core.u_rx.crc[23]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3570_",
+     "q": "u_core.u_rx.crc[24]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3571_",
+     "q": "u_core.u_rx.crc[25]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3572_",
+     "q": "u_core.u_rx.crc[26]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3573_",
+     "q": "u_core.u_rx.crc[27]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3574_",
+     "q": "u_core.u_rx.crc[28]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3575_",
+     "q": "u_core.u_rx.crc[29]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3576_",
+     "q": "u_core.u_rx.crc[30]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3577_",
+     "q": "u_core.u_rx.crc[31]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3697_",
+     "q": "u_core.u_rx.dv_d",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3696_",
+     "q": "u_core.u_rx.dv_r",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3698_",
+     "q": "u_core.u_rx.er_r",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3578_",
+     "q": "u_core.u_rx.f_er",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3580_",
+     "q": "u_core.u_rx.f_long",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3579_",
+     "q": "u_core.u_rx.f_ovf",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3582_",
+     "q": "u_core.u_rx.m_bc",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3583_",
+     "q": "u_core.u_rx.m_mc",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3581_",
+     "q": "u_core.u_rx.m_uni",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3490_",
+     "q": "u_core.u_rx.phase",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3506_",
+     "q": "u_core.u_rx.sr0[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3507_",
+     "q": "u_core.u_rx.sr0[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3508_",
+     "q": "u_core.u_rx.sr0[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3509_",
+     "q": "u_core.u_rx.sr0[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3510_",
+     "q": "u_core.u_rx.sr0[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3511_",
+     "q": "u_core.u_rx.sr0[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3512_",
+     "q": "u_core.u_rx.sr0[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3513_",
+     "q": "u_core.u_rx.sr0[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3514_",
+     "q": "u_core.u_rx.sr1[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3515_",
+     "q": "u_core.u_rx.sr1[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3516_",
+     "q": "u_core.u_rx.sr1[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3517_",
+     "q": "u_core.u_rx.sr1[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3518_",
+     "q": "u_core.u_rx.sr1[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3519_",
+     "q": "u_core.u_rx.sr1[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3520_",
+     "q": "u_core.u_rx.sr1[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3521_",
+     "q": "u_core.u_rx.sr1[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3522_",
+     "q": "u_core.u_rx.sr2[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3523_",
+     "q": "u_core.u_rx.sr2[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3524_",
+     "q": "u_core.u_rx.sr2[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3525_",
+     "q": "u_core.u_rx.sr2[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3526_",
+     "q": "u_core.u_rx.sr2[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3527_",
+     "q": "u_core.u_rx.sr2[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3528_",
+     "q": "u_core.u_rx.sr2[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3529_",
+     "q": "u_core.u_rx.sr2[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3530_",
+     "q": "u_core.u_rx.sr3[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3531_",
+     "q": "u_core.u_rx.sr3[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3532_",
+     "q": "u_core.u_rx.sr3[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3533_",
+     "q": "u_core.u_rx.sr3[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3534_",
+     "q": "u_core.u_rx.sr3[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3535_",
+     "q": "u_core.u_rx.sr3[5]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3536_",
+     "q": "u_core.u_rx.sr3[6]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3537_",
+     "q": "u_core.u_rx.sr3[7]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3645_",
+     "q": "u_core.u_rx.state[0]",
+     "cell": "dfstp",
+     "reset": "1"
+    },
+    {
+     "name": "_3646_",
+     "q": "u_core.u_rx.state[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3647_",
+     "q": "u_core.u_rx.state[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3648_",
+     "q": "u_core.u_rx.state[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3649_",
+     "q": "u_core.u_rx.state[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3585_",
+     "q": "u_core.u_rx.term_err",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3000_",
+     "q": "u_core.u_rxfifo.mem[0][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3001_",
+     "q": "u_core.u_rxfifo.mem[0][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3002_",
+     "q": "u_core.u_rxfifo.mem[0][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3003_",
+     "q": "u_core.u_rxfifo.mem[0][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3004_",
+     "q": "u_core.u_rxfifo.mem[0][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3005_",
+     "q": "u_core.u_rxfifo.mem[0][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3006_",
+     "q": "u_core.u_rxfifo.mem[0][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3007_",
+     "q": "u_core.u_rxfifo.mem[0][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3008_",
+     "q": "u_core.u_rxfifo.mem[0][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3009_",
+     "q": "u_core.u_rxfifo.mem[0][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3070_",
+     "q": "u_core.u_rxfifo.mem[1][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3071_",
+     "q": "u_core.u_rxfifo.mem[1][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3072_",
+     "q": "u_core.u_rxfifo.mem[1][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3073_",
+     "q": "u_core.u_rxfifo.mem[1][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3074_",
+     "q": "u_core.u_rxfifo.mem[1][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3075_",
+     "q": "u_core.u_rxfifo.mem[1][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3076_",
+     "q": "u_core.u_rxfifo.mem[1][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3077_",
+     "q": "u_core.u_rxfifo.mem[1][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3078_",
+     "q": "u_core.u_rxfifo.mem[1][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3079_",
+     "q": "u_core.u_rxfifo.mem[1][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3080_",
+     "q": "u_core.u_rxfifo.mem[2][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3081_",
+     "q": "u_core.u_rxfifo.mem[2][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3082_",
+     "q": "u_core.u_rxfifo.mem[2][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3083_",
+     "q": "u_core.u_rxfifo.mem[2][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3084_",
+     "q": "u_core.u_rxfifo.mem[2][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3085_",
+     "q": "u_core.u_rxfifo.mem[2][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3086_",
+     "q": "u_core.u_rxfifo.mem[2][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3087_",
+     "q": "u_core.u_rxfifo.mem[2][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3088_",
+     "q": "u_core.u_rxfifo.mem[2][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3089_",
+     "q": "u_core.u_rxfifo.mem[2][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3090_",
+     "q": "u_core.u_rxfifo.mem[3][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3091_",
+     "q": "u_core.u_rxfifo.mem[3][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3092_",
+     "q": "u_core.u_rxfifo.mem[3][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3093_",
+     "q": "u_core.u_rxfifo.mem[3][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3094_",
+     "q": "u_core.u_rxfifo.mem[3][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3095_",
+     "q": "u_core.u_rxfifo.mem[3][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3096_",
+     "q": "u_core.u_rxfifo.mem[3][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3097_",
+     "q": "u_core.u_rxfifo.mem[3][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3098_",
+     "q": "u_core.u_rxfifo.mem[3][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3099_",
+     "q": "u_core.u_rxfifo.mem[3][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3100_",
+     "q": "u_core.u_rxfifo.mem[4][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3101_",
+     "q": "u_core.u_rxfifo.mem[4][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3102_",
+     "q": "u_core.u_rxfifo.mem[4][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3103_",
+     "q": "u_core.u_rxfifo.mem[4][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3104_",
+     "q": "u_core.u_rxfifo.mem[4][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3105_",
+     "q": "u_core.u_rxfifo.mem[4][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3106_",
+     "q": "u_core.u_rxfifo.mem[4][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3107_",
+     "q": "u_core.u_rxfifo.mem[4][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3108_",
+     "q": "u_core.u_rxfifo.mem[4][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3109_",
+     "q": "u_core.u_rxfifo.mem[4][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3110_",
+     "q": "u_core.u_rxfifo.mem[5][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3111_",
+     "q": "u_core.u_rxfifo.mem[5][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3112_",
+     "q": "u_core.u_rxfifo.mem[5][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3113_",
+     "q": "u_core.u_rxfifo.mem[5][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3114_",
+     "q": "u_core.u_rxfifo.mem[5][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3115_",
+     "q": "u_core.u_rxfifo.mem[5][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3116_",
+     "q": "u_core.u_rxfifo.mem[5][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3117_",
+     "q": "u_core.u_rxfifo.mem[5][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3118_",
+     "q": "u_core.u_rxfifo.mem[5][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3119_",
+     "q": "u_core.u_rxfifo.mem[5][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3120_",
+     "q": "u_core.u_rxfifo.mem[6][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3121_",
+     "q": "u_core.u_rxfifo.mem[6][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3122_",
+     "q": "u_core.u_rxfifo.mem[6][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3123_",
+     "q": "u_core.u_rxfifo.mem[6][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3124_",
+     "q": "u_core.u_rxfifo.mem[6][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3125_",
+     "q": "u_core.u_rxfifo.mem[6][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3126_",
+     "q": "u_core.u_rxfifo.mem[6][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3127_",
+     "q": "u_core.u_rxfifo.mem[6][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3128_",
+     "q": "u_core.u_rxfifo.mem[6][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3129_",
+     "q": "u_core.u_rxfifo.mem[6][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3130_",
+     "q": "u_core.u_rxfifo.mem[7][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3131_",
+     "q": "u_core.u_rxfifo.mem[7][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3132_",
+     "q": "u_core.u_rxfifo.mem[7][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3133_",
+     "q": "u_core.u_rxfifo.mem[7][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3134_",
+     "q": "u_core.u_rxfifo.mem[7][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3135_",
+     "q": "u_core.u_rxfifo.mem[7][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3136_",
+     "q": "u_core.u_rxfifo.mem[7][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3137_",
+     "q": "u_core.u_rxfifo.mem[7][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3138_",
+     "q": "u_core.u_rxfifo.mem[7][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3139_",
+     "q": "u_core.u_rxfifo.mem[7][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3140_",
+     "q": "u_core.u_rxfifo.mem[8][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3141_",
+     "q": "u_core.u_rxfifo.mem[8][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3142_",
+     "q": "u_core.u_rxfifo.mem[8][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3143_",
+     "q": "u_core.u_rxfifo.mem[8][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3144_",
+     "q": "u_core.u_rxfifo.mem[8][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3145_",
+     "q": "u_core.u_rxfifo.mem[8][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3146_",
+     "q": "u_core.u_rxfifo.mem[8][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3147_",
+     "q": "u_core.u_rxfifo.mem[8][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3148_",
+     "q": "u_core.u_rxfifo.mem[8][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3149_",
+     "q": "u_core.u_rxfifo.mem[8][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3150_",
+     "q": "u_core.u_rxfifo.mem[9][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3151_",
+     "q": "u_core.u_rxfifo.mem[9][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3152_",
+     "q": "u_core.u_rxfifo.mem[9][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3153_",
+     "q": "u_core.u_rxfifo.mem[9][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3154_",
+     "q": "u_core.u_rxfifo.mem[9][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3155_",
+     "q": "u_core.u_rxfifo.mem[9][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3156_",
+     "q": "u_core.u_rxfifo.mem[9][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3157_",
+     "q": "u_core.u_rxfifo.mem[9][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3158_",
+     "q": "u_core.u_rxfifo.mem[9][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3159_",
+     "q": "u_core.u_rxfifo.mem[9][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3010_",
+     "q": "u_core.u_rxfifo.mem[10][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3011_",
+     "q": "u_core.u_rxfifo.mem[10][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3012_",
+     "q": "u_core.u_rxfifo.mem[10][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3013_",
+     "q": "u_core.u_rxfifo.mem[10][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3014_",
+     "q": "u_core.u_rxfifo.mem[10][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3015_",
+     "q": "u_core.u_rxfifo.mem[10][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3016_",
+     "q": "u_core.u_rxfifo.mem[10][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3017_",
+     "q": "u_core.u_rxfifo.mem[10][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3018_",
+     "q": "u_core.u_rxfifo.mem[10][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3019_",
+     "q": "u_core.u_rxfifo.mem[10][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3020_",
+     "q": "u_core.u_rxfifo.mem[11][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3021_",
+     "q": "u_core.u_rxfifo.mem[11][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3022_",
+     "q": "u_core.u_rxfifo.mem[11][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3023_",
+     "q": "u_core.u_rxfifo.mem[11][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3024_",
+     "q": "u_core.u_rxfifo.mem[11][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3025_",
+     "q": "u_core.u_rxfifo.mem[11][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3026_",
+     "q": "u_core.u_rxfifo.mem[11][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3027_",
+     "q": "u_core.u_rxfifo.mem[11][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3028_",
+     "q": "u_core.u_rxfifo.mem[11][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3029_",
+     "q": "u_core.u_rxfifo.mem[11][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3030_",
+     "q": "u_core.u_rxfifo.mem[12][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3031_",
+     "q": "u_core.u_rxfifo.mem[12][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3032_",
+     "q": "u_core.u_rxfifo.mem[12][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3033_",
+     "q": "u_core.u_rxfifo.mem[12][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3034_",
+     "q": "u_core.u_rxfifo.mem[12][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3035_",
+     "q": "u_core.u_rxfifo.mem[12][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3036_",
+     "q": "u_core.u_rxfifo.mem[12][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3037_",
+     "q": "u_core.u_rxfifo.mem[12][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3038_",
+     "q": "u_core.u_rxfifo.mem[12][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3039_",
+     "q": "u_core.u_rxfifo.mem[12][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3040_",
+     "q": "u_core.u_rxfifo.mem[13][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3041_",
+     "q": "u_core.u_rxfifo.mem[13][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3042_",
+     "q": "u_core.u_rxfifo.mem[13][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3043_",
+     "q": "u_core.u_rxfifo.mem[13][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3044_",
+     "q": "u_core.u_rxfifo.mem[13][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3045_",
+     "q": "u_core.u_rxfifo.mem[13][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3046_",
+     "q": "u_core.u_rxfifo.mem[13][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3047_",
+     "q": "u_core.u_rxfifo.mem[13][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3048_",
+     "q": "u_core.u_rxfifo.mem[13][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3049_",
+     "q": "u_core.u_rxfifo.mem[13][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3050_",
+     "q": "u_core.u_rxfifo.mem[14][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3051_",
+     "q": "u_core.u_rxfifo.mem[14][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3052_",
+     "q": "u_core.u_rxfifo.mem[14][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3053_",
+     "q": "u_core.u_rxfifo.mem[14][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3054_",
+     "q": "u_core.u_rxfifo.mem[14][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3055_",
+     "q": "u_core.u_rxfifo.mem[14][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3056_",
+     "q": "u_core.u_rxfifo.mem[14][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3057_",
+     "q": "u_core.u_rxfifo.mem[14][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3058_",
+     "q": "u_core.u_rxfifo.mem[14][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3059_",
+     "q": "u_core.u_rxfifo.mem[14][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3060_",
+     "q": "u_core.u_rxfifo.mem[15][0]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3061_",
+     "q": "u_core.u_rxfifo.mem[15][1]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3062_",
+     "q": "u_core.u_rxfifo.mem[15][2]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3063_",
+     "q": "u_core.u_rxfifo.mem[15][3]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3064_",
+     "q": "u_core.u_rxfifo.mem[15][4]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3065_",
+     "q": "u_core.u_rxfifo.mem[15][5]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3066_",
+     "q": "u_core.u_rxfifo.mem[15][6]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3067_",
+     "q": "u_core.u_rxfifo.mem[15][7]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3068_",
+     "q": "u_core.u_rxfifo.mem[15][8]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3069_",
+     "q": "u_core.u_rxfifo.mem[15][9]",
+     "cell": "dfxtp",
+     "reset": "x"
+    },
+    {
+     "name": "_3656_",
+     "q": "u_core.u_rxfifo.wbin[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3657_",
+     "q": "u_core.u_rxfifo.wbin[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3658_",
+     "q": "u_core.u_rxfifo.wbin[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3659_",
+     "q": "u_core.u_rxfifo.wbin[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3660_",
+     "q": "u_core.u_rxfifo.wbin[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3667_",
+     "q": "u_core.u_rxfifo.wgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3668_",
+     "q": "u_core.u_rxfifo.wgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3669_",
+     "q": "u_core.u_rxfifo.wgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3670_",
+     "q": "u_core.u_rxfifo.wgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3690_",
+     "q": "u_core.u_rxfifo.wq1_rgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3691_",
+     "q": "u_core.u_rxfifo.wq1_rgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3692_",
+     "q": "u_core.u_rxfifo.wq1_rgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3693_",
+     "q": "u_core.u_rxfifo.wq1_rgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3694_",
+     "q": "u_core.u_rxfifo.wq1_rgray[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3680_",
+     "q": "u_core.u_rxfifo.wq2_rgray[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3681_",
+     "q": "u_core.u_rxfifo.wq2_rgray[1]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3682_",
+     "q": "u_core.u_rxfifo.wq2_rgray[2]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3683_",
+     "q": "u_core.u_rxfifo.wq2_rgray[3]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3684_",
+     "q": "u_core.u_rxfifo.wq2_rgray[4]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3703_",
+     "q": "u_core.u_s_multi.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3705_",
+     "q": "u_core.u_s_prom.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    },
+    {
+     "name": "_3707_",
+     "q": "u_core.u_s_rxen.ff[0]",
+     "cell": "dfrtp",
+     "reset": "0"
+    }
+   ]
+  }
+ ],
+ "not_scanned": []
+}

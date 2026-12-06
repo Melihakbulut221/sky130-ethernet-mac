@@ -1,0 +1,10 @@
+max_ss_100C_1v60 max: 2011 paths in the report
+clk          u_core.u_rxfifo.rbin[*]                    -> rx_data[*]                                    0.39  x8
+clk          u_core.u_rxfifo.rbin[*]                    -> rx_last                                       0.91  x1
+nom_tt_025C_1v80 max: 2011 paths in the report
+max_ff_n40C_1v95 min: 2011 paths in the report
+max_ss_100C_1v60 min: 2011 paths in the report
+clk          tx_valid                                   -> u_core.u_txfifo.wbin[*]                       0.02  x4
+clk          rx_ready                                   -> u_core.u_rxfifo.rbin[*]                       0.12  x5
+clk          tx_data[*]                                 -> u_core.u_txfifo.mem[*][*]                     0.16  x114
+clk          cfg_we                                     -> u_core.md_wdata[*]                            0.16  x13

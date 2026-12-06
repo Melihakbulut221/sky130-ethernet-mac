@@ -1,0 +1,771 @@
+VERSION 5.7 ;
+  NOWIREEXTENSIONATPIN ON ;
+  DIVIDERCHAR "/" ;
+  BUSBITCHARS "[]" ;
+MACRO eth_mac_top
+  CLASS BLOCK ;
+  FOREIGN eth_mac_top ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 328.180 BY 338.900 ;
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met4 ;
+        RECT 24.340 10.640 25.940 326.640 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 177.940 10.640 179.540 326.640 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 30.030 322.460 31.630 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 183.210 322.460 184.810 ;
+    END
+  END VGND
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met4 ;
+        RECT 21.040 10.640 22.640 326.640 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 174.640 10.640 176.240 326.640 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 26.730 322.460 28.330 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 179.910 322.460 181.510 ;
+    END
+  END VPWR
+  PIN cfg_addr[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 242.120 0.600 242.720 ;
+    END
+  END cfg_addr[0]
+  PIN cfg_addr[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 258.440 0.600 259.040 ;
+    END
+  END cfg_addr[1]
+  PIN cfg_addr[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 274.760 0.600 275.360 ;
+    END
+  END cfg_addr[2]
+  PIN cfg_addr[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 291.080 0.600 291.680 ;
+    END
+  END cfg_addr[3]
+  PIN cfg_rdata[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 173.970 338.620 174.250 338.900 ;
+    END
+  END cfg_rdata[0]
+  PIN cfg_rdata[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 194.210 338.620 194.490 338.900 ;
+    END
+  END cfg_rdata[1]
+  PIN cfg_rdata[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 214.450 338.620 214.730 338.900 ;
+    END
+  END cfg_rdata[2]
+  PIN cfg_rdata[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 234.690 338.620 234.970 338.900 ;
+    END
+  END cfg_rdata[3]
+  PIN cfg_rdata[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 254.930 338.620 255.210 338.900 ;
+    END
+  END cfg_rdata[4]
+  PIN cfg_rdata[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 275.170 338.620 275.450 338.900 ;
+    END
+  END cfg_rdata[5]
+  PIN cfg_rdata[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 295.410 338.620 295.690 338.900 ;
+    END
+  END cfg_rdata[6]
+  PIN cfg_rdata[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 315.650 338.620 315.930 338.900 ;
+    END
+  END cfg_rdata[7]
+  PIN cfg_wdata[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 12.050 338.620 12.330 338.900 ;
+    END
+  END cfg_wdata[0]
+  PIN cfg_wdata[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met2 ;
+        RECT 32.290 338.620 32.570 338.900 ;
+    END
+  END cfg_wdata[1]
+  PIN cfg_wdata[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met2 ;
+        RECT 52.530 338.620 52.810 338.900 ;
+    END
+  END cfg_wdata[2]
+  PIN cfg_wdata[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met2 ;
+        RECT 72.770 338.620 73.050 338.900 ;
+    END
+  END cfg_wdata[3]
+  PIN cfg_wdata[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 93.010 338.620 93.290 338.900 ;
+    END
+  END cfg_wdata[4]
+  PIN cfg_wdata[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 113.250 338.620 113.530 338.900 ;
+    END
+  END cfg_wdata[5]
+  PIN cfg_wdata[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 133.490 338.620 133.770 338.900 ;
+    END
+  END cfg_wdata[6]
+  PIN cfg_wdata[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 153.730 338.620 154.010 338.900 ;
+    END
+  END cfg_wdata[7]
+  PIN cfg_we
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 225.800 0.600 226.400 ;
+    END
+  END cfg_we
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.852000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 13.640 0.600 14.240 ;
+    END
+  END clk
+  PIN mdc
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 265.240 328.180 265.840 ;
+    END
+  END mdc
+  PIN mdio_i
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 282.920 328.180 283.520 ;
+    END
+  END mdio_i
+  PIN mdio_o
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 300.600 328.180 301.200 ;
+    END
+  END mdio_o
+  PIN mdio_oe
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 318.280 328.180 318.880 ;
+    END
+  END mdio_oe
+  PIN mii_rx_clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.852000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 141.480 328.180 142.080 ;
+    END
+  END mii_rx_clk
+  PIN mii_rx_dv
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 229.880 328.180 230.480 ;
+    END
+  END mii_rx_dv
+  PIN mii_rx_er
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 247.560 328.180 248.160 ;
+    END
+  END mii_rx_er
+  PIN mii_rxd[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 159.160 328.180 159.760 ;
+    END
+  END mii_rxd[0]
+  PIN mii_rxd[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 176.840 328.180 177.440 ;
+    END
+  END mii_rxd[1]
+  PIN mii_rxd[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 194.520 328.180 195.120 ;
+    END
+  END mii_rxd[2]
+  PIN mii_rxd[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 212.200 328.180 212.800 ;
+    END
+  END mii_rxd[3]
+  PIN mii_tx_clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.852000 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 17.720 328.180 18.320 ;
+    END
+  END mii_tx_clk
+  PIN mii_tx_en
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 106.120 328.180 106.720 ;
+    END
+  END mii_tx_en
+  PIN mii_tx_er
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 123.800 328.180 124.400 ;
+    END
+  END mii_tx_er
+  PIN mii_txd[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 35.400 328.180 36.000 ;
+    END
+  END mii_txd[0]
+  PIN mii_txd[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 53.080 328.180 53.680 ;
+    END
+  END mii_txd[1]
+  PIN mii_txd[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 70.760 328.180 71.360 ;
+    END
+  END mii_txd[2]
+  PIN mii_txd[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 327.580 88.440 328.180 89.040 ;
+    END
+  END mii_txd[3]
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.247500 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 29.960 0.600 30.560 ;
+    END
+  END rst_n
+  PIN rx_data[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 14.350 0.000 14.630 0.280 ;
+    END
+  END rx_data[0]
+  PIN rx_data[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 41.490 0.000 41.770 0.280 ;
+    END
+  END rx_data[1]
+  PIN rx_data[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 68.630 0.000 68.910 0.280 ;
+    END
+  END rx_data[2]
+  PIN rx_data[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 95.770 0.000 96.050 0.280 ;
+    END
+  END rx_data[3]
+  PIN rx_data[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 122.910 0.000 123.190 0.280 ;
+    END
+  END rx_data[4]
+  PIN rx_data[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 150.050 0.000 150.330 0.280 ;
+    END
+  END rx_data[5]
+  PIN rx_data[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 177.190 0.000 177.470 0.280 ;
+    END
+  END rx_data[6]
+  PIN rx_data[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 204.330 0.000 204.610 0.280 ;
+    END
+  END rx_data[7]
+  PIN rx_err
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 285.750 0.000 286.030 0.280 ;
+    END
+  END rx_err
+  PIN rx_last
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 258.610 0.000 258.890 0.280 ;
+    END
+  END rx_last
+  PIN rx_ready
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 312.890 0.000 313.170 0.280 ;
+    END
+  END rx_ready
+  PIN rx_valid
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met2 ;
+        RECT 231.470 0.000 231.750 0.280 ;
+    END
+  END rx_valid
+  PIN scan_en
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.159000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 307.400 0.600 308.000 ;
+    END
+  END scan_en
+  PIN test_mode
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.247500 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 323.720 0.600 324.320 ;
+    END
+  END test_mode
+  PIN tx_data[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 46.280 0.600 46.880 ;
+    END
+  END tx_data[0]
+  PIN tx_data[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 62.600 0.600 63.200 ;
+    END
+  END tx_data[1]
+  PIN tx_data[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 78.920 0.600 79.520 ;
+    END
+  END tx_data[2]
+  PIN tx_data[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 95.240 0.600 95.840 ;
+    END
+  END tx_data[3]
+  PIN tx_data[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 111.560 0.600 112.160 ;
+    END
+  END tx_data[4]
+  PIN tx_data[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 127.880 0.600 128.480 ;
+    END
+  END tx_data[5]
+  PIN tx_data[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 144.200 0.600 144.800 ;
+    END
+  END tx_data[6]
+  PIN tx_data[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 160.520 0.600 161.120 ;
+    END
+  END tx_data[7]
+  PIN tx_last
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 193.160 0.600 193.760 ;
+    END
+  END tx_last
+  PIN tx_ready
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.383400 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 209.480 0.600 210.080 ;
+    END
+  END tx_ready
+  PIN tx_valid
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.126000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 176.840 0.600 177.440 ;
+    END
+  END tx_valid
+  OBS
+      LAYER nwell ;
+        RECT 5.330 10.795 322.650 326.485 ;
+      LAYER li1 ;
+        RECT 5.520 10.795 322.460 326.485 ;
+      LAYER met1 ;
+        RECT 0.990 10.640 322.460 327.380 ;
+      LAYER met2 ;
+        RECT 1.010 338.340 11.770 338.620 ;
+        RECT 12.610 338.340 32.010 338.620 ;
+        RECT 32.850 338.340 52.250 338.620 ;
+        RECT 53.090 338.340 72.490 338.620 ;
+        RECT 73.330 338.340 92.730 338.620 ;
+        RECT 93.570 338.340 112.970 338.620 ;
+        RECT 113.810 338.340 133.210 338.620 ;
+        RECT 134.050 338.340 153.450 338.620 ;
+        RECT 154.290 338.340 173.690 338.620 ;
+        RECT 174.530 338.340 193.930 338.620 ;
+        RECT 194.770 338.340 214.170 338.620 ;
+        RECT 215.010 338.340 234.410 338.620 ;
+        RECT 235.250 338.340 254.650 338.620 ;
+        RECT 255.490 338.340 274.890 338.620 ;
+        RECT 275.730 338.340 295.130 338.620 ;
+        RECT 295.970 338.340 315.370 338.620 ;
+        RECT 316.210 338.340 320.990 338.620 ;
+        RECT 1.010 0.560 320.990 338.340 ;
+        RECT 1.010 0.280 14.070 0.560 ;
+        RECT 14.910 0.280 41.210 0.560 ;
+        RECT 42.050 0.280 68.350 0.560 ;
+        RECT 69.190 0.280 95.490 0.560 ;
+        RECT 96.330 0.280 122.630 0.560 ;
+        RECT 123.470 0.280 149.770 0.560 ;
+        RECT 150.610 0.280 176.910 0.560 ;
+        RECT 177.750 0.280 204.050 0.560 ;
+        RECT 204.890 0.280 231.190 0.560 ;
+        RECT 232.030 0.280 258.330 0.560 ;
+        RECT 259.170 0.280 285.470 0.560 ;
+        RECT 286.310 0.280 312.610 0.560 ;
+        RECT 313.450 0.280 320.990 0.560 ;
+      LAYER met3 ;
+        RECT 0.600 324.720 327.580 326.565 ;
+        RECT 1.000 323.320 327.580 324.720 ;
+        RECT 0.600 319.280 327.580 323.320 ;
+        RECT 0.600 317.880 327.180 319.280 ;
+        RECT 0.600 308.400 327.580 317.880 ;
+        RECT 1.000 307.000 327.580 308.400 ;
+        RECT 0.600 301.600 327.580 307.000 ;
+        RECT 0.600 300.200 327.180 301.600 ;
+        RECT 0.600 292.080 327.580 300.200 ;
+        RECT 1.000 290.680 327.580 292.080 ;
+        RECT 0.600 283.920 327.580 290.680 ;
+        RECT 0.600 282.520 327.180 283.920 ;
+        RECT 0.600 275.760 327.580 282.520 ;
+        RECT 1.000 274.360 327.580 275.760 ;
+        RECT 0.600 266.240 327.580 274.360 ;
+        RECT 0.600 264.840 327.180 266.240 ;
+        RECT 0.600 259.440 327.580 264.840 ;
+        RECT 1.000 258.040 327.580 259.440 ;
+        RECT 0.600 248.560 327.580 258.040 ;
+        RECT 0.600 247.160 327.180 248.560 ;
+        RECT 0.600 243.120 327.580 247.160 ;
+        RECT 1.000 241.720 327.580 243.120 ;
+        RECT 0.600 230.880 327.580 241.720 ;
+        RECT 0.600 229.480 327.180 230.880 ;
+        RECT 0.600 226.800 327.580 229.480 ;
+        RECT 1.000 225.400 327.580 226.800 ;
+        RECT 0.600 213.200 327.580 225.400 ;
+        RECT 0.600 211.800 327.180 213.200 ;
+        RECT 0.600 210.480 327.580 211.800 ;
+        RECT 1.000 209.080 327.580 210.480 ;
+        RECT 0.600 195.520 327.580 209.080 ;
+        RECT 0.600 194.160 327.180 195.520 ;
+        RECT 1.000 194.120 327.180 194.160 ;
+        RECT 1.000 192.760 327.580 194.120 ;
+        RECT 0.600 177.840 327.580 192.760 ;
+        RECT 1.000 176.440 327.180 177.840 ;
+        RECT 0.600 161.520 327.580 176.440 ;
+        RECT 1.000 160.160 327.580 161.520 ;
+        RECT 1.000 160.120 327.180 160.160 ;
+        RECT 0.600 158.760 327.180 160.120 ;
+        RECT 0.600 145.200 327.580 158.760 ;
+        RECT 1.000 143.800 327.580 145.200 ;
+        RECT 0.600 142.480 327.580 143.800 ;
+        RECT 0.600 141.080 327.180 142.480 ;
+        RECT 0.600 128.880 327.580 141.080 ;
+        RECT 1.000 127.480 327.580 128.880 ;
+        RECT 0.600 124.800 327.580 127.480 ;
+        RECT 0.600 123.400 327.180 124.800 ;
+        RECT 0.600 112.560 327.580 123.400 ;
+        RECT 1.000 111.160 327.580 112.560 ;
+        RECT 0.600 107.120 327.580 111.160 ;
+        RECT 0.600 105.720 327.180 107.120 ;
+        RECT 0.600 96.240 327.580 105.720 ;
+        RECT 1.000 94.840 327.580 96.240 ;
+        RECT 0.600 89.440 327.580 94.840 ;
+        RECT 0.600 88.040 327.180 89.440 ;
+        RECT 0.600 79.920 327.580 88.040 ;
+        RECT 1.000 78.520 327.580 79.920 ;
+        RECT 0.600 71.760 327.580 78.520 ;
+        RECT 0.600 70.360 327.180 71.760 ;
+        RECT 0.600 63.600 327.580 70.360 ;
+        RECT 1.000 62.200 327.580 63.600 ;
+        RECT 0.600 54.080 327.580 62.200 ;
+        RECT 0.600 52.680 327.180 54.080 ;
+        RECT 0.600 47.280 327.580 52.680 ;
+        RECT 1.000 45.880 327.580 47.280 ;
+        RECT 0.600 36.400 327.580 45.880 ;
+        RECT 0.600 35.000 327.180 36.400 ;
+        RECT 0.600 30.960 327.580 35.000 ;
+        RECT 1.000 29.560 327.580 30.960 ;
+        RECT 0.600 18.720 327.580 29.560 ;
+        RECT 0.600 17.320 327.180 18.720 ;
+        RECT 0.600 14.640 327.580 17.320 ;
+        RECT 1.000 13.240 327.580 14.640 ;
+        RECT 0.600 10.715 327.580 13.240 ;
+      LAYER met4 ;
+        RECT 9.495 62.055 20.640 324.865 ;
+        RECT 23.040 62.055 23.940 324.865 ;
+        RECT 26.340 62.055 174.240 324.865 ;
+        RECT 176.640 62.055 177.540 324.865 ;
+        RECT 179.940 62.055 314.770 324.865 ;
+      LAYER met5 ;
+        RECT 81.540 186.410 314.980 281.300 ;
+        RECT 81.540 140.300 314.980 178.310 ;
+  END
+END eth_mac_top
+END LIBRARY
+
