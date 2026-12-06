@@ -1,2 +1,7 @@
 __pycache__/
 .DS_Store
+tb/out/
+flow/runs/p*/
+flow/runs/c*/
+.stages/
+flow/p*.log

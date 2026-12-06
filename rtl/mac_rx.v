@@ -1,142 +1,235 @@
-// Receive side of the MAC, in the MII receive clock domain.
-// Finds preamble + SFD, assembles nibbles into bytes, filters on the
-// destination address, checks the FCS and strips it. Bytes go to the RX
-// FIFO as {err, last, data}. There is no frame buffer: a frame is handed to
-// the host while it is still arriving, and the verdict (err) comes with the
-// last byte.
+// Receive side of the MAC, in the receive clock domain (RX_CLK from the PHY: 25 MHz with
+// 4-bit MII data, 125 MHz with 8-bit GMII data).
+//
+// Finds the start of frame, assembles bytes, runs the CRC, applies the address filter and
+// recognises PAUSE frames. The frame data goes to the host domain as 32-bit words, followed
+// by one status word; the host domain keeps or drops the frame according to the status.
+// One word is always held back, so that the four FCS bytes never leave this block and a
+// frame rejected by the address filter (decided with the eighth byte) sends no data at all.
+//
+// Words to the host domain: {0, data[31:0]} with the first byte in bits [7:0], then
+// {1, status}:
+//   [10:0] length without FCS   [11] CRC error      [12] shorter than 64 bytes
+//   [13] longer than MAX_LEN    [14] RX_ER seen     [15] words lost (FIFO full)
+//   [16] odd nibble at the end  [17] address filter: not for us
+//   [18] PAUSE frame            [19] broadcast      [20] multicast
 `default_nettype none
-module mac_rx (
-    input  wire        clk,
-    input  wire        rst_n,
+module mac_rx #(
+    parameter [10:0] MAX_LEN = 11'd1518
+) (
+    input  wire         clk,
+    input  wire         rst_n,
 
-    input  wire [3:0]  mii_rxd,
-    input  wire        mii_rx_dv,
-    input  wire        mii_rx_er,
+    input  wire         enable,        // synchronized
+    // static while enabled
+    input  wire         gmii,
+    input  wire         promisc,
+    input  wire         multi_all,
+    input  wire         hash_en,
+    input  wire         fc_rx_en,
+    input  wire [47:0]  mac_addr,      // [47:40] is the first byte on the wire
+    input  wire [143:0] ex_addr,       // three more exact addresses
+    input  wire [2:0]   ex_en,
+    input  wire [63:0]  hash,          // bit index: upper six bits of the CRC-32 of the address
 
-    input  wire        enable,
-    input  wire        promisc,
-    input  wire        multi,
-    input  wire [47:0] mac_addr,      // [47:40] is the first byte on the wire
+    // the pins as sampled by rx_io; they change on the falling edge, so they go
+    // straight into flip-flops here
+    input  wire [7:0]   rxd,
+    input  wire         rx_dv,
+    input  wire         rx_er,
 
-    output reg         fifo_we,
-    output reg  [9:0]  fifo_wdata,    // {err, last, data}
-    input  wire        fifo_full,
+    output reg  [32:0]  fifo_wdata,
+    output reg          fifo_we,
+    input  wire         fifo_full,
 
-    output reg         ok_tgl,        // toggles per good accepted frame
-    output reg         err_tgl        // toggles per bad accepted frame
+    output reg  [15:0]  pq_wdata,      // pause time of a good PAUSE frame
+    output reg          pq_we
 );
-    localparam S_IDLE = 3'd0, S_PRE = 3'd1, S_DATA = 3'd2, S_DROP = 3'd3, S_TERM = 3'd4;
-    localparam [10:0] MAX_LEN = 11'd1522;   // with FCS, one VLAN tag allowed
     localparam [31:0] RESIDUE = 32'hDEBB20E3;
+    localparam S_WAIT = 3'd0, S_IDLE = 3'd1, S_PRE = 3'd2, S_DATA = 3'd3, S_FIN1 = 3'd4, S_FIN2 = 3'd5;
 
-    reg [3:0] rxd_r;
-    reg       dv_r, er_r, dv_d;
-    always @(posedge clk or negedge rst_n)
-        if (!rst_n) begin rxd_r <= 4'h0; dv_r <= 1'b0; er_r <= 1'b0; dv_d <= 1'b0; end
-        else begin rxd_r <= mii_rxd; dv_r <= mii_rx_dv; er_r <= mii_rx_er; dv_d <= dv_r; end
-
+    reg [7:0]  d_rxd;
+    reg        d_dv, d_er;
     reg [2:0]  state;
-    reg        phase;
+    reg        nph;            // MII: the low nibble of a byte is waiting in lo
     reg [3:0]  lo;
-    reg [10:0] cnt;                      // bytes received so far
-    reg [7:0]  sr0, sr1, sr2, sr3, sr4;  // 5-byte delay: 4 FCS bytes + the last data byte
+    reg [10:0] cnt;            // bytes received, saturates
     reg [31:0] crc;
-    reg        f_er, f_ovf, f_long;
-    reg        m_uni, m_bc, m_mc, accept;
-    reg        term_err;
+    reg        m_uni, m_bc, m_pda, mc_bit;   // address matches so far
+    reg [2:0]  m_x;
+    reg [7:0]  a_uni, a_x0, a_x1, a_x2, a_pda;
+    reg        p_chk;
+    reg [7:0]  p_exp;
+    reg [23:0] w;              // bytes of the word being filled
+    reg [31:0] hold;           // last complete word, not yet sent
+    reg        hv;
+    reg        acc;            // data of this frame is passed on
+    reg        filt_ok, pcand, pmatch, is_bc, is_mc;
+    reg        long, er_seen, ovf, dribble;
+    reg [15:0] pq;
+    reg        st_pend;
+    reg [31:0] status;
+
+    wire sym_sfd = gmii ? (d_rxd == 8'hD5) : (d_rxd[3:0] == 4'hD);
+    wire sym_pre = gmii ? (d_rxd == 8'h55) : (d_rxd[3:0] == 4'h5);
+
+    wire       bv = (state == S_DATA) & d_dv & (gmii | nph);
+    wire [7:0] b  = gmii ? d_rxd : {d_rxd[3:0], lo};
 
     wire [31:0] crc_n;
-    crc32_nibble u_crc (.crc_in(crc), .d(rxd_r), .crc_out(crc_n));
+    crc32_byte u_crc (.crc_in(crc), .d(b), .crc_out(crc_n));
 
-    wire       byte_stb = (state == S_DATA) & dv_r & phase;
-    wire [7:0] byte_in  = {rxd_r, lo};
-    wire       eof      = (state == S_DATA) & ~dv_r;
-
-    reg [7:0] addr_byte;
-    always @* case (cnt[2:0])
-        3'd0:    addr_byte = mac_addr[47:40];
-        3'd1:    addr_byte = mac_addr[39:32];
-        3'd2:    addr_byte = mac_addr[31:24];
-        3'd3:    addr_byte = mac_addr[23:16];
-        3'd4:    addr_byte = mac_addr[15:8];
-        default: addr_byte = mac_addr[7:0];
-    endcase
-
-    wire uni_n    = m_uni & (byte_in == addr_byte);
-    wire bc_n     = m_bc  & (byte_in == 8'hFF);
-    wire acc_now  = promisc | uni_n | bc_n | (multi & m_mc);
-    wire acc_w    = (cnt == 11'd5) ? acc_now : accept;
-
-    wire frame_err = f_er | f_ovf | f_long | phase | (crc != RESIDUE) | (cnt < 11'd64);
-    wire deliver   = accept & (cnt >= 11'd6);
-
-    // FIFO write decisions
-    reg set_ovf;
+    // address filter: every address byte is compared as it arrives, so that the verdict
+    // after the sixth byte only has to combine a few flags. The bytes to compare with are
+    // selected one byte ahead (a_uni ... a_pda are registers), and so is the byte of the
+    // PAUSE type and opcode (p_chk, p_exp).
+    reg  [7:0] n_uni, n_x0, n_x1, n_x2, n_pda;   // address bytes at position a_idx
+    wire [2:0] a_idx = (state == S_DATA) ? cnt[2:0] + 3'd1 : 3'd0;
     always @* begin
-        fifo_we    = 1'b0;
-        fifo_wdata = {2'b00, sr4};
-        set_ovf    = 1'b0;
-        if (byte_stb && cnt >= 11'd5 && !f_long) begin
-            if (acc_w && !f_ovf) begin
-                if (fifo_full) set_ovf = 1'b1;
-                else           fifo_we = 1'b1;
-            end
-        end else if (eof && deliver) begin
-            fifo_wdata = {frame_err, 1'b1, sr4};
-            fifo_we    = ~fifo_full;
-        end else if (state == S_TERM) begin
-            fifo_wdata = {term_err, 1'b1, sr4};
-            fifo_we    = ~fifo_full;
-        end
+        case (a_idx)
+            3'd0: begin n_uni = mac_addr[47:40]; n_x0 = ex_addr[47:40]; n_x1 = ex_addr[95:88]; n_x2 = ex_addr[143:136]; n_pda = 8'h01; end
+            3'd1: begin n_uni = mac_addr[39:32]; n_x0 = ex_addr[39:32]; n_x1 = ex_addr[87:80]; n_x2 = ex_addr[135:128]; n_pda = 8'h80; end
+            3'd2: begin n_uni = mac_addr[31:24]; n_x0 = ex_addr[31:24]; n_x1 = ex_addr[79:72]; n_x2 = ex_addr[127:120]; n_pda = 8'hC2; end
+            3'd3: begin n_uni = mac_addr[23:16]; n_x0 = ex_addr[23:16]; n_x1 = ex_addr[71:64]; n_x2 = ex_addr[119:112]; n_pda = 8'h00; end
+            3'd4: begin n_uni = mac_addr[15:8];  n_x0 = ex_addr[15:8];  n_x1 = ex_addr[63:56]; n_x2 = ex_addr[111:104]; n_pda = 8'h00; end
+            default: begin n_uni = mac_addr[7:0]; n_x0 = ex_addr[7:0];  n_x1 = ex_addr[55:48]; n_x2 = ex_addr[103:96]; n_pda = 8'h01; end
+        endcase
+    end
+    wire       m_ex   = (ex_en[0] & m_x[0]) | (ex_en[1] & m_x[1]) | (ex_en[2] & m_x[2]);
+    wire       m_mc   = mc_bit & ~m_bc;
+    wire [5:0] h_idx  = ~crc_n[31:26];
+    reg  [5:0] h_q;            // hash index of the bytes so far, in flip-flops of its own
+    reg        m_hash;         // hash table bit of this address: looked up with the seventh byte,
+                               // used with the eighth, so that the lookup has a cycle of its own
+    wire       f_ok   = promisc | m_uni | m_ex | m_bc | (m_mc & (multi_all | (hash_en & m_hash)));
+
+    // the verdict on a frame is formed in S_FIN2; counter and CRC stand still from the end
+    // of the data on, so these three are registered (valid from S_FIN1 on)
+    reg         crc_ok, runt;
+    reg  [10:0] len;
+    wire        good    = crc_ok & ~runt & ~long & ~er_seen;
+    wire        pause   = pcand & pmatch;
+
+    wire        lost    = fifo_we & fifo_full & ~fifo_wdata[32];   // a data word found the FIFO full
+
+    // The held word leaves in two steps: it is copied to the FIFO data register when the
+    // next word is complete (or the frame ends), and written one clock later if the frame is
+    // accepted. The verdict of the address filter falls together with the first copy.
+    reg         cap;           // copy the held word
+    reg         pp;            // a copied word waits for its write strobe
+    always @* begin
+        cap = 1'b0;
+        if (bv && cnt[1:0] == 2'd3 && hv) cap = 1'b1;
+        if (state == S_FIN1 && cnt[1:0] != 2'd0 && hv) cap = 1'b1;
     end
 
     always @(posedge clk or negedge rst_n)
         if (!rst_n) begin
-            state <= S_IDLE; phase <= 1'b0; lo <= 4'h0; cnt <= 11'd0;
-            sr0 <= 8'h0; sr1 <= 8'h0; sr2 <= 8'h0; sr3 <= 8'h0; sr4 <= 8'h0;
-            crc <= 32'hFFFFFFFF; f_er <= 1'b0; f_ovf <= 1'b0; f_long <= 1'b0;
-            m_uni <= 1'b0; m_bc <= 1'b0; m_mc <= 1'b0; accept <= 1'b0; term_err <= 1'b0;
-            ok_tgl <= 1'b0; err_tgl <= 1'b0;
+            d_rxd <= 8'd0; d_dv <= 1'b0; d_er <= 1'b0;
+            crc_ok <= 1'b0; runt <= 1'b0; len <= 11'd0; m_hash <= 1'b0; pp <= 1'b0;
+            state <= S_WAIT; nph <= 1'b0; lo <= 4'd0; cnt <= 11'd0; crc <= 32'hFFFFFFFF;
+            m_uni <= 1'b0; m_bc <= 1'b0; m_pda <= 1'b0; mc_bit <= 1'b0; m_x <= 3'd0;
+            a_uni <= 8'd0; a_x0 <= 8'd0; a_x1 <= 8'd0; a_x2 <= 8'd0; a_pda <= 8'd0;
+            p_chk <= 1'b0; p_exp <= 8'd0; h_q <= 6'd0;
+            w <= 24'd0; hold <= 32'd0; hv <= 1'b0; acc <= 1'b0;
+            filt_ok <= 1'b0; pcand <= 1'b0; pmatch <= 1'b0; is_bc <= 1'b0; is_mc <= 1'b0;
+            long <= 1'b0; er_seen <= 1'b0; ovf <= 1'b0; dribble <= 1'b0; pq <= 16'd0;
+            st_pend <= 1'b0; status <= 32'd0;
+            fifo_wdata <= 33'd0; fifo_we <= 1'b0; pq_wdata <= 16'd0; pq_we <= 1'b0;
         end else begin
-            case (state)
-            S_IDLE: begin
-                if (dv_r) state <= (!dv_d && enable && rxd_r == 4'h5) ? S_PRE : S_DROP;
+            d_rxd <= rxd; d_dv <= rx_dv; d_er <= rx_er;
+            crc_ok <= (crc == RESIDUE); runt <= (cnt < 11'd64); len <= cnt - 11'd4;
+            pq_we <= 1'b0;
+
+            // one write port into the FIFO: data first, the status word when there is room
+            fifo_we <= 1'b0; pp <= 1'b0;
+            if (cap) begin
+                fifo_wdata <= {1'b0, hold}; pp <= ~long;
             end
-            S_PRE: begin
-                phase <= 1'b0; cnt <= 11'd0; crc <= 32'hFFFFFFFF;
-                f_er <= 1'b0; f_ovf <= 1'b0; f_long <= 1'b0;
-                m_uni <= 1'b1; m_bc <= 1'b1; m_mc <= 1'b0; accept <= 1'b0;
-                if (!dv_r)               state <= S_IDLE;
-                else if (rxd_r == 4'hD)  state <= S_DATA;
-                else if (rxd_r != 4'h5)  state <= S_DROP;
+            if (pp) begin
+                fifo_we <= acc;
+            end else if (!cap && st_pend && !fifo_full && !fifo_we) begin
+                fifo_we <= 1'b1; fifo_wdata <= {1'b1, status}; st_pend <= 1'b0;
+            end
+            if (state != S_DATA || bv) begin
+                a_uni <= n_uni; a_x0 <= n_x0; a_x1 <= n_x1; a_x2 <= n_x2; a_pda <= n_pda;
+            end
+            case (state)
+            S_WAIT: if (!d_dv) state <= S_IDLE;
+            S_IDLE, S_PRE: begin
+                nph <= 1'b0; cnt <= 11'd0; crc <= 32'hFFFFFFFF; hv <= 1'b0; acc <= 1'b0;
+                filt_ok <= 1'b0; pcand <= 1'b0; pmatch <= 1'b1; is_bc <= 1'b0; is_mc <= 1'b0;
+                m_uni <= 1'b1; m_bc <= 1'b1; m_pda <= 1'b1; m_x <= 3'b111;
+                p_chk <= 1'b0;
+                long <= 1'b0; er_seen <= 1'b0; ovf <= 1'b0; dribble <= 1'b0;
+                if (!d_dv)                           state <= S_IDLE;
+                else if (!enable && state == S_IDLE) state <= S_WAIT;
+                else if (sym_sfd)                    state <= S_DATA;
+                else if (sym_pre)                    state <= S_PRE;
+                else                                 state <= S_WAIT;
             end
             S_DATA: begin
-                if (dv_r) begin
-                    crc <= crc_n;
-                    if (er_r) f_er <= 1'b1;
-                    phase <= ~phase;
-                    if (!phase) lo <= rxd_r;
-                    else begin
-                        sr0 <= byte_in; sr1 <= sr0; sr2 <= sr1; sr3 <= sr2; sr4 <= sr3;
-                        if (cnt != 11'h7FF) cnt <= cnt + 11'd1;
-                        if (cnt >= MAX_LEN) f_long <= 1'b1;
-                        if (cnt == 11'd0) m_mc <= byte_in[0];
-                        if (cnt <= 11'd5) begin m_uni <= uni_n; m_bc <= bc_n; end
-                        if (cnt == 11'd5) accept <= acc_now;
-                        if (set_ovf) f_ovf <= 1'b1;
-                    end
+                if (lost) ovf <= 1'b1;
+                if (!d_dv) begin
+                    dribble <= nph; state <= S_FIN1;
                 end else begin
-                    if (deliver) begin
-                        if (frame_err) err_tgl <= ~err_tgl;
-                        else           ok_tgl  <= ~ok_tgl;
-                        if (fifo_full) begin state <= S_TERM; term_err <= frame_err; end
-                        else           state <= S_IDLE;
-                    end else state <= S_IDLE;
+                    if (d_er) er_seen <= 1'b1;
+                    if (!gmii) begin nph <= ~nph; if (!nph) lo <= d_rxd[3:0]; end
+                end
+                if (bv) begin
+                    crc <= crc_n;
+                    if (cnt != 11'h7FF) cnt <= cnt + 11'd1;
+                    if (cnt == MAX_LEN) long <= 1'b1;
+                    if (cnt < 11'd6) begin
+                        if (b != a_uni) m_uni <= 1'b0;
+                        if (b != 8'hFF) m_bc  <= 1'b0;
+                        if (b != a_pda) m_pda <= 1'b0;
+                        if (b != a_x0)  m_x[0] <= 1'b0;
+                        if (b != a_x1)  m_x[1] <= 1'b0;
+                        if (b != a_x2)  m_x[2] <= 1'b0;
+                        if (cnt == 11'd0) mc_bit <= b[0];
+                    end
+                    h_q <= h_idx;
+                    if (cnt == 11'd6) m_hash <= hash[h_q];
+                    if (cnt == 11'd7) begin
+                        filt_ok <= f_ok; is_bc <= m_bc; is_mc <= m_mc;
+                        pcand   <= fc_rx_en & (m_pda | m_uni);
+                        acc     <= f_ok | (fc_rx_en & m_pda);
+                    end
+                    // type 8808h and opcode 0001h in bytes 12 to 15
+                    p_chk <= (cnt >= 11'd11) & (cnt <= 11'd14);
+                    case (cnt[1:0])
+                        2'd3:    p_exp <= 8'h88;
+                        2'd0:    p_exp <= 8'h08;
+                        2'd1:    p_exp <= 8'h00;
+                        default: p_exp <= 8'h01;
+                    endcase
+                    if (p_chk && b != p_exp) pmatch <= 1'b0;
+                    case (cnt)
+                        11'd16: pq[15:8] <= b;
+                        11'd17: pq[7:0]  <= b;
+                        default: ;
+                    endcase
+                    case (cnt[1:0])
+                        2'd0: w[7:0]   <= b;
+                        2'd1: w[15:8]  <= b;
+                        2'd2: w[23:16] <= b;
+                        default: begin hold <= {b, w}; hv <= 1'b1; end
+                    endcase
                 end
             end
-            S_DROP: if (!dv_r) state <= S_IDLE;
-            S_TERM: if (!fifo_full) state <= dv_r ? S_DROP : S_IDLE;
-            default: state <= S_IDLE;
+            S_FIN1: begin
+                if (lost) ovf <= 1'b1;
+                state <= S_FIN2;
+            end
+            S_FIN2: begin
+                status  <= {11'd0, is_mc, is_bc, pause, ~filt_ok, dribble, ovf | lost, er_seen, long, runt,
+                            ~crc_ok, len};
+                st_pend <= 1'b1;
+                if (good && pause) begin pq_we <= 1'b1; pq_wdata <= pq; end
+                state <= d_dv ? S_WAIT : S_IDLE;
+            end
+            default: state <= S_WAIT;
             endcase
         end
 endmodule

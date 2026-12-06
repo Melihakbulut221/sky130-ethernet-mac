@@ -1,5 +1,7 @@
 // Dual-clock FIFO with Gray-coded pointers (Cummings style), flip-flop storage.
 // First-word fall-through: rdata is valid whenever rempty is low.
+// The word at the head is copied into an output register, so the reader sees flip-flop
+// outputs and not the storage multiplexer; the FIFO holds one word more than 2^AW.
 `default_nettype none
 module async_fifo #(
     parameter W  = 9,
@@ -14,7 +16,7 @@ module async_fifo #(
     input  wire         rclk,
     input  wire         rrst_n,
     input  wire         rinc,
-    output wire [W-1:0] rdata,
+    output reg  [W-1:0] rdata,
     output reg          rempty
 );
     reg [W-1:0] mem [0:(1<<AW)-1];
@@ -42,20 +44,22 @@ module async_fifo #(
         if (wr_en) mem[wbin[AW-1:0]] <= wdata;
 
     // ---------------- read side ----------------
-    wire          rd_en    = rinc & ~rempty;
-    wire [AW:0]   rbin_n   = rbin + {{AW{1'b0}}, rd_en};
+    reg           iempty;                      // nothing in the storage for the reader
+    wire          load     = ~iempty & (rempty | rinc);   // move the head word to the output
+    wire [AW:0]   rbin_n   = rbin + {{AW{1'b0}}, load};
     wire [AW:0]   rgray_n  = (rbin_n >> 1) ^ rbin_n;
-    wire          rempty_n = (rgray_n == rq2_wgray);
+    wire          iempty_n = (rgray_n == rq2_wgray);
 
     always @(posedge rclk or negedge rrst_n)
         if (!rrst_n) begin
-            rbin <= 0; rgray <= 0; rempty <= 1'b1;
+            rbin <= 0; rgray <= 0; iempty <= 1'b1; rempty <= 1'b1; rdata <= {W{1'b0}};
             rq1_wgray <= 0; rq2_wgray <= 0;
         end else begin
-            rbin <= rbin_n; rgray <= rgray_n; rempty <= rempty_n;
+            rbin <= rbin_n; rgray <= rgray_n; iempty <= iempty_n;
             rq1_wgray <= wgray; rq2_wgray <= rq1_wgray;
+            if (load) begin
+                rdata <= mem[rbin[AW-1:0]]; rempty <= 1'b0;
+            end else if (rinc) rempty <= 1'b1;
         end
-
-    assign rdata = mem[rbin[AW-1:0]];
 endmodule
 `default_nettype wire

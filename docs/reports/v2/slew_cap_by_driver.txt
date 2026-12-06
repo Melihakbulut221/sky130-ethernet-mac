@@ -1,0 +1,32 @@
+max slew, max_ss_100C_1v60: 100 pins on 31 nets
+  sdfrtp_4           _#_                                pins   26  nets    3  worst 1.089
+  dfrtp_4            _#_                                pins   22  nets   10  worst 1.097
+  clkinv_4           _#_                                pins   13  nets    1  worst 0.787
+  sdfstp_4           _#_                                pins    7  nets    1  worst 1.207
+  mux4_2             _#_                                pins    7  nets    1  worst 0.965
+  port               u_sram_rx/din#[#]                  pins    4  nets    4  worst 1.299
+  nor2_8             _#_                                pins    3  nets    1  worst 1.334
+  mux2_4             u_txclk_mux.u_mux                  pins    3  nets    1  worst 0.877
+  and3b_4            _#_                                pins    3  nets    1  worst 0.861
+  port               u_sram_rx/addr#[#]                 pins    3  nets    3  worst 0.833
+  o211a_2            _#_                                pins    3  nets    1  worst 0.786
+  clkbuf_8           clkbuf_#_#_#_clk                   pins    2  nets    1  worst 0.919
+  port               u_sram_tx/addr#[#]                 pins    2  nets    2  worst 0.868
+  buf_6              _#_                                pins    2  nets    1  worst 0.801
+max capacitance, max_ss_100C_1v60: 40 pins on 40 nets
+  clkbuf_16          clkbuf_#_#__f_clk_regs             pins    7  nets    7  worst 0.307
+  buf_8              load_slew#                         pins    6  nets    6  worst 0.265
+  buf_12             wire#                              pins    5  nets    5  worst 0.278
+  buf_6              wire#                              pins    4  nets    4  worst 0.210
+  buf_8              wire#                              pins    3  nets    3  worst 0.245
+  dfrtp_4            _#_                                pins    3  nets    3  worst 0.232
+  sdfrtp_4           _#_                                pins    2  nets    2  worst 0.253
+  clkbuf_8           clkbuf_#_#_#_clk_regs              pins    2  nets    2  worst 0.236
+  sdfstp_4           _#_                                pins    1  nets    1  worst 0.280
+  buf_8              _#_                                pins    1  nets    1  worst 0.248
+  nor2_8             _#_                                pins    1  nets    1  worst 0.243
+  clkbuf_8           clkbuf_#_#_#_clk                   pins    1  nets    1  worst 0.235
+  buf_6              _#_                                pins    1  nets    1  worst 0.234
+  buf_12             hold#                              pins    1  nets    1  worst 0.230
+  clkinv_4           _#_                                pins    1  nets    1  worst 0.229
+  mux2_8             _#_                                pins    1  nets    1  worst 0.211
