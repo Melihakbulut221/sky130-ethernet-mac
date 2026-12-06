@@ -112,6 +112,27 @@ Results are in [release/](release/) (GDS, DEF, LEF, netlist, SDF, metrics) and
 
 ![Layout detail](docs/img/layout_zoom.png)
 
+### What sits where
+
+Every standard cell coloured by the block it belongs to (filler and tap cells not drawn). The block
+of each cell is traced from the final netlist.
+
+![Layout by block](docs/img/layout_blocks.png)
+
+| Block | Where | Cells / flip-flops | What it does |
+|---|---|---|---|
+| TX FIFO | left | 705 / 184 | carries host bytes from the 50 MHz clock to the 25 MHz transmit clock |
+| MAC transmit | lower right | 402 / 64 | preamble, start delimiter, padding, CRC-32, inter-frame gap |
+| MAC receive | middle right | 552 / 113 | start delimiter search, address filter, CRC check, FCS strip |
+| RX FIFO | bottom | 832 / 208 | carries received bytes from the receive clock to the host clock |
+| MDIO master | top | 565 / 126 | management frames to the PHY registers, MDC divider |
+| Host registers | top middle | 408 / 80 | MAC address, control bits, frame counters, read-back |
+| Clock trees | spread | 215 / 0 | buffers for the three clocks |
+
+Counts include the hold and drive buffers added during place and route. Transmit data runs left to
+right (host pins, TX FIFO, MAC transmit, PHY pins); receive data runs from the right edge down
+(PHY pins, MAC receive, RX FIFO, host pins).
+
 ## Known gaps
 
 - **Slew at the slow corner:** 30 pins exceed the 0.75 ns transition limit at SS / 100 °C / 1.60 V
@@ -143,6 +164,7 @@ scripts/vm.sh 'for c in tt_025C_1v80 ss_100C_1v60 ff_n40C_1v95; do RUN=flow/runs
 python3 scripts/plot_timing.py flow/runs/run1
 python3 scripts/plot_waves.py                      # needs a simulation built with -DVCD
 python3 scripts/render_layout.py release/eth_mac_top.gds <pdk>/sky130A/libs.tech/klayout/tech/sky130A.lyp
+python3 scripts/layout_blocks_map.py && python3 scripts/layout_blocks_draw.py --labels   # block-coloured layout (HTML/SVG)
 ```
 
 Licence: Apache-2.0.
