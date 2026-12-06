@@ -80,8 +80,9 @@ tighter constraints than sign-off ([eth_pnr.sdc](../flow/eth_pnr.sdc)), because 
 steps see estimated wires. And a step after the post-CTS repair deletes chains of
 single-fanout buffers ([collapse_buffer_chains.py](../flow/librelane_plugin_eth/collapse_buffer_chains.py)):
 with the large setup margin of version 3 the repair once left sixteen minimum-size buffers in
-a row in the pause timer, 2.5 ns at the slow corner. Version 2 has no such chain, so the step
-changes nothing there.
+a row in the pause timer, 2.5 ns at the slow corner. The released layout of version 2 was
+built before this step existed; run on its post-CTS database the step finds no chain and
+removes nothing.
 
 **Scan test.** One chain per clock (host, transmit, receive); `test_mode` puts the reset pin and
 one clock on every flip-flop. The memories are not part of the scan test: in test mode their

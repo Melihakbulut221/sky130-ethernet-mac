@@ -71,11 +71,11 @@ corners (receive pins: +0.16 ns setup at the slow corner, +0.06 ns hold at the f
 The first layout (version 1.0, whose complete run directory is still in `flow/runs/run1`) left
 four things open. Sources and flow files of version 1.1 are in [v1/](v1).
 
-- **Slew at the slow corner.** 30 pins were above the 0.75 ns transition target. The cause was
-  OpenROAD building fan-out trees from delay gates, the weakest "buffer" of the library. The
-  design-repair steps now run without them
-  ([plugin](flow/librelane_plugin_eth/__init__.py)): 0 slew and 0 capacitance violations at
-  all corners.
+- **Slew at the slow corner.** 30 pins were above the 0.75 ns transition target. Design
+  repair now works to tighter targets (45 % of the slew limit, 30 % of the capacitance limit)
+  and runs once more after global routing ([v1/flow/config.json](v1/flow/config.json)): 0 slew
+  and 0 capacitance violations at all corners. The netlist of this version still has delay
+  gates as fan-out buffers; taking them out of design repair came with version 2.
 - **Hold margin.** Worst hold slack went from +0.06 ns to +0.19 ns.
 - **Scan.** LibreLane has no scan step, so the plugin adds one: every flip-flop becomes its
   scan twin and is stitched into one chain per clock (394 + 83 + 298 flip-flops). A test
@@ -92,7 +92,11 @@ four things open. Sources and flow files of version 1.1 are in [v1/](v1).
 What the pad-ring result does not cover: the DRC ran on the pad cells' abstract views in
 Magic (16 markers on the pads' own n-well edge) and on the full layout in KLayout (0 errors);
 LVS treats the pads as black boxes; there is no seal ring, no metal fill and no density
-check; power-up sequencing of the I/O supplies was not looked at.
+check; power-up sequencing of the I/O supplies was not looked at. At the slow corner 132
+pins are above the slew target (most of them at the pads, worst 2.9 ns, which is past the
+1.5 ns end of the library tables), 269 nets above the capacitance target and 182 above the
+fan-out target; the flow also reports 66 illegal overlaps for this build
+([summary](docs/reports/chip/summary.md)).
 
 ## Version 2: the product-level MAC
 
@@ -138,8 +142,9 @@ Two things were needed to meet the gigabit timing, and both are described in
  APB: eth_regs, ptp (clock, timestamps), qbv (gate list), mdio_master
 ```
 
-- **IEEE 1588:** seconds / nanoseconds clock with a fine rate adjustment, a timestamp for
-  every received PTP event message and for transmitted frames that ask for one, a
+- **IEEE 1588:** seconds / nanoseconds clock with a fine rate adjustment, one timestamp
+  register for received PTP-over-Ethernet messages (types 0 to 7; a stamp is held until
+  software has read it) and one for transmitted frames that ask for a stamp, a
   pulse-per-second output.
 - **Two transmit queues and 802.1Qbv:** the transmit SRAM is split into a normal and an
   express queue; a gate list of up to four entries on the PTP clock decides which queue may
@@ -157,7 +162,8 @@ Register map: [docs/registers.md](docs/registers.md). Design notes: [docs/design
 ## Verification
 
 Each version has one self-checking test bench with a PHY model, a host model with random
-back-pressure, and expected frame check sequences from Python's `zlib.crc32`.
+back-pressure, and a CRC routine of its own for the expected frame check sequences (checked
+against the standard value CBF43926h for "123456789").
 
 | | Version 2 ([tb/tb_eth_mac.v](tb/tb_eth_mac.v)) | Version 3 ([tb/tb_eth_mac3.v](tb/tb_eth_mac3.v)) |
 |---|---|---|
@@ -181,23 +187,56 @@ FCS, two bytes earlier, but not there, for a reason: in that case the MAC does c
 as lost, but its jam follows one byte time after the frame instead of directly, and the gap
 check of the test bench would object. See below.
 
-For version 3 the RTL test bench passes on the final RTL. The broken-RTL check, the
-gate-level simulation and the scan test have not been run on the final RTL and netlist yet.
+For version 3 the broken-RTL check has not been run on the final RTL yet.
+
+What the test benches do not do: pause times are checked only for 40 and 100 quanta, so the
+borrow into the high byte of the pause timer never runs in simulation; the half-duplex checks
+are one-sided (giving up early, or any late-collision threshold between 31 and 73 bytes, would
+pass); the frame counts in the table are printed, not asserted; and 15 of the 41 broken
+designs are caught by the watchdog (the simulation hangs) rather than by a specific check.
+
+## Known bugs
+
+An independent review of the RTL after the layouts were finished found these. They are in the
+released RTL and layouts of versions 2 and 3; none is fixed yet.
+
+- **The frame buffer overflows when frames fill it exactly.** When the last data word of a
+  frame brings the buffer to exactly its size, the commit of that frame makes the fill level
+  one word too large, the "room for data" flag comes back, and the next frame overwrites the
+  oldest unread one, which is then delivered as good (or sent with a valid FCS). Frames of 57
+  to 60 bytes take 16 words and every buffer size is a multiple of 16, so 32 minimum-size
+  received frames with a stalled host are enough (24 or 8 frames for the two transmit queues
+  of version 3). [tb/tb_frame_buf.v](tb/tb_frame_buf.v) reproduces it. The fix is one line
+  (`total < WORDS` instead of `total != WORDS` in `frame_buf.v`) and needs new layouts.
+- **The frame counter of the buffer has six bits.** 64 very short transmit frames queued at
+  once (28 bytes or less in version 2) wrap it to zero and the reader stops.
+- **Counter read on APB (version 3).** The high byte of a 16-bit statistics counter is
+  latched whenever the address lines point at a counter, whether or not this peripheral is
+  selected, so a transfer to another peripheral between the two byte reads can spoil the
+  high byte.
+- **A collision in the last two bytes of a frame** (half duplex): the frame is counted as a
+  late collision and dropped, which is right, but the 32-bit jam starts one byte time after
+  the end of the frame instead of following it directly.
 
 ## What is not covered
 
-- **No silicon.** And no formal clock-domain-crossing check: the crossings are Gray-pointer
-  FIFOs and two-flop synchronizers, reviewed by construction and exercised in simulation.
+- **No silicon.** And no formal clock-domain-crossing check: frame data and events cross
+  through Gray-pointer FIFOs and two-flop synchronizers. Configuration (station and exact
+  addresses, hash table, mode bits, the EEE timers) goes from the host domain straight into
+  the MAC clock domains and is excluded from timing; it may only be written while the MAC is
+  disabled.
+- **Host timing assumptions.** Sign-off uses a clock uncertainty of 0.25 ns and a derate of
+  5 %. The other chip is assumed to hold the host inputs for 1.0 ns after the clock edge;
+  the slow-corner hold numbers of versions 2 and 3 depend on that (without it the host
+  inputs would miss hold by 0.8 to 0.95 ns).
 - **Gigabit margins are thin.** Version 2 meets 125 MHz at the slow corner with 0.002 ns to
   spare, and the GMII receive window with less than 0.1 ns on either side, under a clock
   uncertainty of 0.25 ns. Version 3 misses the cycle by 0.19 ns on five paths at the slow corner with
   worst-case wires (see Results).
-- **A collision in the last two bytes of a frame** (half duplex, both versions): the frame
-  is counted as a late collision and dropped, which is right, but the 32-bit jam starts one
-  byte time after the end of the frame instead of following it directly. The transmit state
-  machine runs two bytes ahead of the pins and has nothing left to replace by then.
 - **SRAM timing model.** The macro comes with a typical-corner timing library only, and that
-  one is used at all nine corners. In Magic DRC the macros are abstract views; KLayout DRC
+  one is used at all nine corners. Its slew limit of 0.04 ns, which no cell of this library
+  can meet, is replaced by 1.5 ns ([flow/prepare_sram.py](flow/prepare_sram.py)); the SRAM
+  pins see up to 1.3 ns at the slow corner. LVS treats the macros as black boxes. In Magic DRC the macros are abstract views; KLayout DRC
   runs on the full layout.
 - **Slew targets.** At the slow corner with worst-case wires 100 pins on 31 nets of version 2
   are above the 0.75 ns transition target (worst 1.33 ns; the library tables end at 1.5 ns)
@@ -215,6 +254,13 @@ gate-level simulation and the scan test have not been run on the final RTL and n
 - **Not implemented:** RGMII, half duplex at 1000 Mbit/s, VLAN tag insertion or removal,
   IPv6 and IP-option checksums, more than two queues or four gate-list entries. Timestamps
   are taken on the host clock, so they carry up to 20 ns of jitter.
+- **Limits of the version 3 features.** The time-aware shaper checks that a frame fits into
+  its window when the frame is handed to the MAC, with a programmable guard time (reset value
+  2 µs). The MAC may still be busy with the previous frame and its gap, held by a PAUSE, or
+  waking from low power idle, so "nothing reaches into the next window" holds only if the
+  guard time covers that; the test bench has no frame that fits by less than the guard. The
+  PTP rate (addend) is written one byte at a time and takes effect at once, so a change that
+  carries across bytes runs at a wrong rate for a few cycles. PTP over UDP is not recognised.
 - **Power** is the flow's estimate with default switching activity.
 
 ## Does Ethernet need SRAM?
