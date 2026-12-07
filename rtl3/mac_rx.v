@@ -123,8 +123,15 @@ module mac_rx #(
     // The held word leaves in two steps: it is copied to the FIFO data register when the
     // next word is complete (or the frame ends), and written one clock later if the frame is
     // accepted. The verdict of the address filter falls together with the first copy.
+    //
+    // xw and xwe are the word and its write strobe as this block forms them; fifo_wdata and
+    // fifo_we repeat them one clock later. The FIFO can be half a millimetre away, and this
+    // way the word crosses that distance from flip-flop to flip-flop, not behind the logic
+    // that decides in the same cycle whether a word is complete.
     reg         cap;           // copy the held word
     reg         pp;            // a copied word waits for its write strobe
+    reg  [32:0] xw;
+    reg         xwe;
     always @* begin
         cap = 1'b0;
         if (bv && cnt[1:0] == 2'd3 && hv) cap = 1'b1;
@@ -144,6 +151,7 @@ module mac_rx #(
             long <= 1'b0; er_seen <= 1'b0; ovf <= 1'b0; dribble <= 1'b0; pq <= 16'd0;
             st_pend <= 1'b0; status <= 32'd0;
             fifo_wdata <= 33'd0; fifo_we <= 1'b0; pq_wdata <= 16'd0; pq_we <= 1'b0;
+            xw <= 33'd0; xwe <= 1'b0;
             vl1 <= 1'b0; vlan <= 1'b0; sfd_tgl <= 1'b0; lpi <= 1'b0;
         end else begin
             d_rxd <= rxd; d_dv <= rx_dv; d_er <= rx_er;
@@ -152,14 +160,16 @@ module mac_rx #(
             pq_we <= 1'b0;
 
             // one write port into the FIFO: data first, the status word when there is room
-            fifo_we <= 1'b0; pp <= 1'b0;
+            // (and no write is on its way that could take that room)
+            fifo_wdata <= xw; fifo_we <= xwe;
+            xwe <= 1'b0; pp <= 1'b0;
             if (cap) begin
-                fifo_wdata <= {1'b0, hold}; pp <= ~long;
+                xw <= {1'b0, hold}; pp <= ~long;
             end
             if (pp) begin
-                fifo_we <= acc;
-            end else if (!cap && st_pend && !fifo_full && !fifo_we) begin
-                fifo_we <= 1'b1; fifo_wdata <= {1'b1, status}; st_pend <= 1'b0;
+                xwe <= acc;
+            end else if (!cap && st_pend && !fifo_full && !fifo_we && !xwe) begin
+                xwe <= 1'b1; xw <= {1'b1, status}; st_pend <= 1'b0;
             end
             if (state != S_DATA || bv) begin
                 a_uni <= n_uni; a_x0 <= n_x0; a_x1 <= n_x1; a_x2 <= n_x2; a_pda <= n_pda;

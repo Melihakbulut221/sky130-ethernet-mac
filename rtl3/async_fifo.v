@@ -46,9 +46,23 @@ module async_fifo #(
     // ---------------- read side ----------------
     reg           iempty;                      // nothing in the storage for the reader
     wire          load     = ~iempty & (rempty | rinc);   // move the head word to the output
-    wire [AW:0]   rbin_n   = rbin + {{AW{1'b0}}, load};
-    wire [AW:0]   rgray_n  = (rbin_n >> 1) ^ rbin_n;
-    wire          iempty_n = (rgray_n == rq2_wgray);
+    // rinc comes late in the cycle (in the MAC it depends on the byte counter), so both
+    // outcomes are worked out from flip-flops and load only selects between them
+    wire [AW:0]   rbin_p1  = rbin + {{AW{1'b0}}, 1'b1};
+    wire [AW:0]   rgray_p1 = (rbin_p1 >> 1) ^ rbin_p1;
+    wire          e_stay   = (rgray    == rq2_wgray);
+    wire          e_adv    = (rgray_p1 == rq2_wgray);
+    // The selection is made by multiplexer cells that are instantiated here: left to itself,
+    // synthesis folds load back into the comparison, and the late signal has five gates in
+    // front of the flip-flop again.
+    wire [AW:0]   rbin_n, rgray_n;
+    wire          iempty_n;
+    genvar g;
+    generate for (g = 0; g <= AW; g = g + 1) begin : g_sel
+        (* keep *) sky130_fd_sc_hd__mux2_1 u_bin  (.A0(rbin[g]),  .A1(rbin_p1[g]),  .S(load), .X(rbin_n[g]));
+        (* keep *) sky130_fd_sc_hd__mux2_1 u_gray (.A0(rgray[g]), .A1(rgray_p1[g]), .S(load), .X(rgray_n[g]));
+    end endgenerate
+    (* keep *) sky130_fd_sc_hd__mux2_1 u_empty (.A0(e_stay), .A1(e_adv), .S(load), .X(iempty_n));
 
     always @(posedge rclk or negedge rrst_n)
         if (!rrst_n) begin

@@ -33,22 +33,22 @@ recovery) is a separate chip on the MII / GMII pins.
 | | Version 1.1 | Version 1.1 with pad ring | Version 2 | Version 3 |
 |---|---|---|---|---|
 | Die | 0.11 mm² | 5.38 mm² | 1.34 mm² | 1.71 mm² |
-| Standard cells | 5 626 | 14 619 | 31 319 | 53 281 |
-| Flip-flops | 775 | 775 | 2 335 | 3 500 |
+| Standard cells | 5 626 | 14 619 | 31 218 | 53 477 |
+| Flip-flops | 775 | 775 | 2 345 | 3 621 |
 | SRAM macros | 0 | 0 | 2 | 2 |
-| Worst setup slack, typical (25 °C, 1.80 V) | +8.72 ns | +6.96 ns | +0.86 ns | +0.90 ns |
-| Worst setup slack, slow (100 °C, 1.60 V) | +3.41 ns | +0.39 ns | +0.002 ns | −0.19 ns |
+| Worst setup slack, typical (25 °C, 1.80 V) | +8.72 ns | +6.96 ns | +0.86 ns | +0.89 ns |
+| Worst setup slack, slow (100 °C, 1.60 V) | +3.41 ns | +0.39 ns | +0.09 ns | +0.08 ns |
 | Worst setup slack, fast (−40 °C, 1.95 V) | +9.55 ns | +9.43 ns | +1.15 ns | +1.18 ns |
-| Worst hold slack, typical | +0.38 ns | +0.19 ns | +0.24 ns | +0.16 ns |
-| Worst hold slack, slow | +0.19 ns | +0.022 ns | +0.18 ns | +0.048 ns |
-| Worst hold slack, fast | +0.20 ns | +0.22 ns | +0.09 ns | +0.06 ns |
-| Paths that miss setup (slow corners / others) | 0 / 0 | 0 / 0 | 0 / 0 | 5 / 0 |
+| Worst hold slack, typical | +0.38 ns | +0.19 ns | +0.26 ns | +0.19 ns |
+| Worst hold slack, slow | +0.19 ns | +0.022 ns | +0.31 ns | +0.11 ns |
+| Worst hold slack, fast | +0.20 ns | +0.22 ns | +0.09 ns | +0.048 ns |
+| Paths that miss setup (slow corners / others) | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | Paths that miss hold (all corners) | 0 | 0 | 0 | 0 |
 | DRC: Magic / KLayout | 0 / 0 | 16 / 0 | 0 / 0 | 0 / 0 |
 | LVS differences | 0 | 0 | 0 | 0 |
 | Antenna violations | 0 | 0 | 0 | 0 |
-| Power, typical corner | 8 mW | 127 mW | 69 mW | 113 mW |
-| Wire length | 0.13 m | 0.35 m | 0.81 m | 1.66 m |
+| Power, typical corner | 8 mW | 127 mW | 70 mW | 115 mW |
+| Wire length | 0.13 m | 0.35 m | 0.81 m | 1.57 m |
 
 Sign-off is static timing at nine corners (typical, slow and fast process, each with three
 wire-parasitic extractions), Magic and KLayout DRC, Netgen LVS and the antenna check, all from
@@ -57,14 +57,35 @@ LibreLane 3.0.17. The full reports are in [docs/reports/](docs/reports), the lay
 
 ![Worst slack per corner](docs/img/slack_versions.png)
 
-**Version 3 does not close completely.** At the slow corner with worst-case wire parasitics
-five paths miss the 8 ns cycle of the gigabit clocks, the worst by 0.19 ns (about 122 MHz
-instead of 125 MHz): the release of the receive-domain reset at three flip-flops of the
-address filter, one path into the transmit byte register and one into the read side of the
-transmit FIFO. With typical and best-case wires the slow corner is met (+0.02 ns and
-+0.16 ns), and so are the typical and fast corners; hold is met at all nine. The 10/100 modes
-run the same logic on 40 ns clocks and are not affected. The GMII pin windows are met at all
-corners (receive pins: +0.16 ns setup at the slow corner, +0.06 ns hold at the fast corner).
+**Version 3 closes at all nine corners, with little to spare.** The worst setup slack is
++0.08 ns at the slow corner with worst-case wires, and it is not a gigabit path: it is the
+carry from the sub-nanosecond accumulator of the PTP clock into the seconds counter, in the
+20 ns host clock domain. The tightest gigabit paths are the GMII receive pins (+0.11 ns), the
+byte collection of the receiver (+0.22 ns) and the word buffer in front of the transmitter
+(+0.35 ns); the release of the resets has 3.4 ns to spare. The worst hold slack is +0.05 ns,
+at the GMII receive pins at the fast corner. No net fails the antenna check.
+
+The layout that followed the bug fixes did not close: 60 paths missed the 8 ns cycle at the
+slow corner, the worst by 0.58 ns. Two changes closed it.
+
+- **Two register stages in the RTL.** Both failing groups were wire delay between the MAC
+  blocks and the small FIFOs, which sit up to a millimetre apart on this die. The
+  transmitter's decision to take the next word went to the FIFO and back within one cycle
+  (2.5 mm of wire with ten buffers on it, 2.9 ns), and one gate of the receiver was left
+  driving a 470 µm wire to the FIFO's write data on its own (2.1 ns). A two-word buffer now
+  sits between the transmit FIFO and the transmitter, and the receiver puts the FIFO word
+  together one cycle earlier in a register of its own
+  ([docs/design.md](docs/design.md#version-3-the-modern-features)). The test bench passes
+  with the same frame counts as before.
+- **Six delay cells on the scan chain.** With the new RTL the routed layout met setup at all
+  corners, but three links of the scan chain (the output of one flip-flop straight into the
+  scan input of the next) missed hold at the fast corner, the worst by 0.05 ns. Their two
+  flip-flops hang on different branches of the receive clock tree, and the skew between
+  the branches after routing was larger than the hold repair had estimated. A flow step
+  ([pad_scan_inputs.py](flow/librelane_plugin_eth/pad_scan_inputs.py)) puts a delay cell in
+  front of the scan inputs listed in [flow/config3.json](flow/config3.json): these three and
+  three more that had less than 0.1 ns. The flow was then run again from that step, on the
+  saved state of the first pass. No functional path goes through these cells.
 
 ## Version 1.1: the gaps of the first layout, closed
 
@@ -120,18 +141,24 @@ fan-out target; the flow also reports 66 illegal overlaps for this build
 
 ![Version 2 layout by block](docs/img/layout_v2_blocks.png)
 
-Two things were needed to meet the gigabit timing, and both are described in
+Three things were needed to meet the gigabit timing, all described in
 [docs/design.md](docs/design.md):
 
 - **The receive pins.** GMII leaves 2 ns around the clock edge, and gate delays change by a
   factor of three between the fast and the slow corner. The pins are sampled on a clock path
   of three buffers, behind a data delay line of eight cells of the same buffer type; a flow
   step takes out the delay buffers that clock tree synthesis adds to that clock path. The
-  window is met with +0.08 ns (setup, slow corner) and +0.09 ns (hold, fast corner).
+  window is met with +0.09 ns (setup, slow corner) and +0.09 ns (hold, fast corner).
 - **Hold repair.** With the stock flow the hold repair inserted about 2 600 of the largest
   delay gates, many of them on the output of a flip-flop that also starts a long path, which
   cost that path 1.2 to 1.7 ns at the slow corner. Without the large delay gates, and with placement and routing
   running on slightly tighter constraints than sign-off, all nine corners close.
+- **Reset trees.** A synchronized reset has to reach every flip-flop of its domain within one
+  cycle. Design repair buffers a net with many loads as a chain along its route: in one run
+  the reset of 93 flip-flops went through 22 buffers, 8.1 ns at the slow corner. A flow step
+  ([balance_reset_trees.py](flow/librelane_plugin_eth/balance_reset_trees.py)) replaces those
+  buffers by a balanced tree with at most eight loads per buffer; the reset release then has
+  4.0 ns to spare.
 
 ## Version 3: the modern features
 
@@ -168,55 +195,64 @@ against the standard value CBF43926h for "123456789").
 | | Version 2 ([tb/tb_eth_mac.v](tb/tb_eth_mac.v)) | Version 3 ([tb/tb_eth_mac3.v](tb/tb_eth_mac3.v)) |
 |---|---|---|
 | Test groups | MII transmit and receive, store and forward, address filter, flow control, both directions at once, half duplex, GMII | the same plus transmit queues, checksum offload, PTP, time-aware shaper, low power idle |
-| Frames on the wire | 69 sent, 2 PAUSE, 22 collision fragments | 166 sent, 2 PAUSE, 22 collision fragments |
-| Frames to the host | 68 | 122 |
+| Frames on the wire | 102 sent, 2 PAUSE, 22 collision fragments | 262 sent, 2 PAUSE, 22 collision fragments |
+| Frames to the host | 100 | 154 |
 | Smallest transmit gap seen | 96 bit times | 96 bit times |
-| Broken-RTL check | 41 of 42 broken designs caught | not run on the final RTL yet |
+| Broken-RTL check | 42 of 43 broken designs caught | 76 of 77 broken designs caught |
 | Routed netlist, same test | PASS, same frame counts | PASS, same frame counts |
-| Scan test on the routed netlist | PASS: 1379 + 287 + 649 flip-flops, 4010 bits checked | PASS: 2511 + 313 + 656 flip-flops, 6244 bits checked |
+| Scan test on the routed netlist | PASS: 1387 + 289 + 649 flip-flops, 4030 bits checked | PASS: 2522 + 389 + 690 flip-flops, 6414 bits checked |
 
 The broken-RTL check ([scripts/mutation_check.py](scripts/mutation_check.py)) builds one copy
 of the design per deliberate bug (wrong CRC polynomial, short gap, hash bit looked up one byte
 early, no backoff, wrong checksum position and so on) and counts how many make the test bench
 fail. Logs: [version 2](docs/reports/v2/mutation_check.txt),
-[version 1.0](docs/mutation_check.txt).
+[version 3](docs/reports/v3/mutation_check.txt), [version 1.0](docs/mutation_check.txt).
 
-The one broken design that version 2 does not catch ignores a collision that is first seen
-while the last two bytes of a frame leave the pins. The test bench forces a collision in the
+The one broken design that neither test bench catches ignores a collision that is first seen
+while the last two bytes of a frame leave the pins. The test benches force a collision in the
 FCS, two bytes earlier, but not there, for a reason: in that case the MAC does count the frame
 as lost, but its jam follows one byte time after the frame instead of directly, and the gap
 check of the test bench would object. See below.
 
-For version 3 the broken-RTL check has not been run on the final RTL yet.
+The first run of the check on version 3 missed three more, and two of them were gaps in the
+test bench, now closed: nothing filled the receive buffer to exactly its last word, and no
+test had a frame waiting in both transmit queues when both gates open. The third was not a
+bug at all: writing a register in both phases of an APB transfer instead of only the second
+writes the same value twice, so it is no longer on the list.
 
 What the test benches do not do: pause times are checked only for 40 and 100 quanta, so the
 borrow into the high byte of the pause timer never runs in simulation; the half-duplex checks
 are one-sided (giving up early, or any late-collision threshold between 31 and 73 bytes, would
-pass); the frame counts in the table are printed, not asserted; and 15 of the 41 broken
-designs are caught by the watchdog (the simulation hangs) rather than by a specific check.
+pass); the frame counts in the table are printed, not asserted; and 18 of the 42 broken
+designs of version 2 (23 of the 76 of version 3) are caught by the watchdog (the simulation hangs)
+rather than by a specific check.
 
-## Known bugs
+## Bugs found by review
 
-An independent review of the RTL after the layouts were finished found these. They are in the
-released RTL and layouts of versions 2 and 3; none is fixed yet.
+An independent review of the RTL after the first layouts of versions 2 and 3 found four
+bugs. Three are fixed in the RTL and in the layouts of this repository. The first and the
+third have tests that fail on the old RTL; the second has none.
 
-- **The frame buffer overflows when frames fill it exactly.** When the last data word of a
-  frame brings the buffer to exactly its size, the commit of that frame makes the fill level
-  one word too large, the "room for data" flag comes back, and the next frame overwrites the
-  oldest unread one, which is then delivered as good (or sent with a valid FCS). Frames of 57
-  to 60 bytes take 16 words and every buffer size is a multiple of 16, so 32 minimum-size
-  received frames with a stalled host are enough (24 or 8 frames for the two transmit queues
-  of version 3). [tb/tb_frame_buf.v](tb/tb_frame_buf.v) reproduces it. The fix is one line
-  (`total < WORDS` instead of `total != WORDS` in `frame_buf.v`) and needs new layouts.
-- **The frame counter of the buffer has six bits.** 64 very short transmit frames queued at
-  once (28 bytes or less in version 2) wrap it to zero and the reader stops.
-- **Counter read on APB (version 3).** The high byte of a 16-bit statistics counter is
-  latched whenever the address lines point at a counter, whether or not this peripheral is
-  selected, so a transfer to another peripheral between the two byte reads can spoil the
-  high byte.
-- **A collision in the last two bytes of a frame** (half duplex): the frame is counted as a
-  late collision and dropped, which is right, but the 32-bit jam starts one byte time after
-  the end of the frame instead of following it directly.
+- **Fixed: the frame buffer overflowed when frames filled it exactly.** When the last data
+  word of a frame brought the buffer to exactly its size, the commit of that frame made the
+  fill level one word too large, the "room for data" flag came back, and the next frame
+  overwrote the oldest unread one, which was then delivered as good (or sent with a valid
+  FCS). Frames of 57 to 60 bytes take 16 words and every buffer size is a multiple of 16, so
+  32 minimum-size received frames with a stalled host were enough. The flag is now
+  `total < WORDS` instead of `total != WORDS` in `frame_buf.v`.
+  [tb/tb_frame_buf.v](tb/tb_frame_buf.v) and tests in both test benches (frames that fill a
+  buffer to its last word in each direction, then one or two more) cover it.
+- **Fixed: the frame counter of the buffer had six bits.** 64 very short transmit frames
+  queued at once (28 bytes or less in version 2) wrapped it to zero and the reader stopped.
+  It has nine bits now, enough for a buffer full of the shortest frames. No test queues that
+  many frames.
+- **Fixed: counter read on APB (version 3).** The high byte of a 16-bit statistics counter
+  was latched whenever the address lines pointed at a counter, whether or not this
+  peripheral was selected, so a transfer to another peripheral between the two byte reads
+  could spoil the high byte. The latch now needs the select.
+- **Open: a collision in the last two bytes of a frame** (half duplex). The frame is counted
+  as a late collision and dropped, which is right, but the 32-bit jam starts one byte time
+  after the end of the frame instead of following it directly.
 
 ## What is not covered
 
@@ -229,20 +265,25 @@ released RTL and layouts of versions 2 and 3; none is fixed yet.
   5 %. The other chip is assumed to hold the host inputs for 1.0 ns after the clock edge;
   the slow-corner hold numbers of versions 2 and 3 depend on that (without it the host
   inputs would miss hold by 0.8 to 0.95 ns).
-- **Gigabit margins are thin.** Version 2 meets 125 MHz at the slow corner with 0.002 ns to
-  spare, and the GMII receive window with less than 0.1 ns on either side, under a clock
-  uncertainty of 0.25 ns. Version 3 misses the cycle by 0.19 ns on five paths at the slow corner with
-  worst-case wires (see Results).
+- **Gigabit margins are thin.** Version 2 meets 125 MHz at the slow corner with 0.09 ns to
+  spare, and the GMII receive window with 0.09 ns on either side, under a clock uncertainty
+  of 0.25 ns. Version 3 has 0.08 ns of setup slack at the slow corner and 0.05 ns of hold
+  slack at the fast corner, and its GMII receive window is met with 0.11 ns (setup) and
+  0.05 ns (hold). Before the two register stages went in, one layout of version 3 differed
+  from the next by about half a nanosecond, so a placement of changed RTL can land on either
+  side of zero again.
+- **The scan-chain correction is a list.** The six scan inputs with a delay cell were taken
+  from the sign-off report of one layout and are named by register in the configuration. A
+  layout of changed RTL needs that list checked again.
 - **SRAM timing model.** The macro comes with a typical-corner timing library only, and that
   one is used at all nine corners. Its slew limit of 0.04 ns, which no cell of this library
   can meet, is replaced by 1.5 ns ([flow/prepare_sram.py](flow/prepare_sram.py)); the SRAM
-  pins see up to 1.3 ns at the slow corner. LVS treats the macros as black boxes. In Magic DRC the macros are abstract views; KLayout DRC
+  pins see up to 1.4 ns at the slow corner. LVS treats the macros as black boxes. In Magic DRC the macros are abstract views; KLayout DRC
   runs on the full layout.
-- **Slew targets.** At the slow corner with worst-case wires 100 pins on 31 nets of version 2
-  are above the 0.75 ns transition target (worst 1.33 ns; the library tables end at 1.5 ns)
-  and 40 nets are above the capacitance target. In version 3 it is 727 pins on 111 nets
-  (worst 1.53 ns, just past the end of the tables) and 158 nets. The setup and hold numbers
-  above include those slews.
+- **Slew targets.** At the slow corner with worst-case wires 156 pins on 34 nets of version 2
+  are above the 0.75 ns transition target (worst 1.43 ns; the library tables end at 1.5 ns)
+  and 41 nets are above the capacitance target. In version 3 it is 724 pins on 96 nets (worst
+  1.27 ns) and 151 nets. The setup and hold numbers above include those slews.
 - **Scan.** No test patterns were generated and no fault coverage was measured. The twenty
   flip-flops of the receive pin stage are not on a chain. In test mode the SRAM outputs are
   replaced by four scan flip-flops per memory, and the memory inputs are folded into
@@ -298,7 +339,7 @@ scripts/vm.sh 'sh scripts/sim_rtl3.sh'                   # version 3 test bench
 python3 scripts/mutation_check.py                        # version 2 broken-RTL check
 python3 scripts/mutation_check.py rtl3 tb/tb_eth_mac3.v  # version 3
 flow/run.sh run2 config.json                             # version 2, RTL to GDS, about an hour
-flow/run.sh run3 config3.json                            # version 3
+flow/run.sh run3 config3.json                            # version 3 (see the note below)
 python3 scripts/summary.py flow/runs/run2                # sign-off numbers
 python3 scripts/scan_vectors.py flow/runs/run2           # scan vectors (version 3: add "scan3")
 scripts/vm.sh 'sh scripts/gl_sim.sh flow/runs/run2'      # routed netlist: test bench and scan test
@@ -308,6 +349,14 @@ python3 scripts/layout_blocks.py flow/runs/run2 blocks.html "Version 2"   # bloc
 
 Version 3 gate-level simulation: `TB=tb/tb_eth_mac3.v SCAN_TB=tb/tb_scan3.v sh scripts/gl_sim.sh flow/runs/run3`.
 Version 1.1 and the pad ring: `v1/flow/run.sh` and `v1/flow/run_chip.sh`.
+
+The layout of version 3 in this repository was made in two passes: the flow from start to
+finish with an empty `SCAN_HOLD_PADS`, then again from the step `Eth.PadScanInputs` on the
+saved state of the step before it (`librelane --run-tag <tag> --from Eth.PadScanInputs -i
+runs/<tag>/48-openroad-repairantennas/state_out.json config3.json`), with the list that is
+now in `config3.json`. [docs/reports/v3/flow.log](docs/reports/v3/flow.log) is the log of
+the first pass up to that step followed by the log of the second. A single run of
+`flow/run.sh` with the list in place has not been done.
 
 Licence: Apache-2.0.
 

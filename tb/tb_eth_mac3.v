@@ -906,6 +906,26 @@ module tb_eth_mac3;
         phy_frame(MAC0, 16'h0800, 64, 423, 0, 1);   x_rx_ok = x_rx_ok + 1;
         wait_rx_idle;
 
+        // ---- 11b. transmit queue 0 filled to the last word. A 60-byte frame takes 16 words
+        // with its header, and 24 of them are exactly the 384 words of the queue: with the
+        // transmitter off, the 25th must wait instead of overwriting the first.
+        $display("[%0t] buffer filled exactly", $time);
+        reg_wr(8'h06, 8'h02);
+        fork
+            for (i = 0; i < 25; i = i + 1) begin host_send(60, 1430 + i, 0, 1); x_tx_ok = x_tx_ok + 1; end
+            begin repeat (3000) @(posedge clk); reg_wr(8'h06, 8'h03); end
+        join
+        wait_tx_idle;
+
+        // ---- 11c. receive buffer filled to the last word: 32 frames of 16 words with the
+        // host not reading, and two more that must be dropped whole. This also shows that
+        // every word of the frames received so far was given back.
+        rdy_mode = 0;
+        for (i = 0; i < 32; i = i + 1) begin phy_frame(MAC0, 16'h0800, 64, 1460 + i, 0, 1); x_rx_ok = x_rx_ok + 1; end
+        for (i = 0; i < 2; i = i + 1) begin phy_frame(MAC0, 16'h0800, 64, 1495 + i, 0, 0); x_rx_drop = x_rx_drop + 1; end
+        rdy_mode = 2;
+        wait_rx_idle;
+
         // ---- 12. both directions at once, both queues
         $display("[%0t] both directions", $time);
         fork
@@ -1025,6 +1045,17 @@ module tb_eth_mac3;
         repeat (100000) @(posedge clk);                      // 2 ms = 4 cycles
         if (tx_seen != n0 + 1 || tq_head[1] == tq_tail[1]) fail("a closed gate let a frame through");
         qbv_check = 0;
+        // both gates closed and one frame waiting in each queue: when both gates open in the
+        // same list entry, the express frame has to go first
+        reg_wr(8'hA0, 8'h00);
+        host_send_q(64, 1242, 0, 1, 1'b0); x_tx_ok = x_tx_ok + 1;
+        repeat (30000) @(posedge clk);                       // 600 us, more than one cycle
+        if (tq_head[0] == tq_tail[0] || tq_head[1] == tq_tail[1]) fail("closed gates let a frame through");
+        n0 = ord_n;
+        reg_wr(8'hA0, 8'h03);
+        wait_tx_idle;
+        if (ord_n != n0 + 2 || ord[n0] !== 1'b1 || ord[n0+1] !== 1'b0)
+            fail("both gates open: the express frame was not sent first");
         reg_wr(8'h90, 8'h00);                                // shaper off: all gates open
         wait_tx_idle;
 
@@ -1161,6 +1192,16 @@ module tb_eth_mac3;
         wait_tx_idle;
         if (qbv_frames0 != 16 || qbv_frames1 != 16) fail("gigabit shaper: frame count");
         qbv_check = 0; reg_wr(8'h90, 8'h00);
+
+        // ---- 18b. the two bytes of a counter belong together, also when the bus addresses
+        // another peripheral between the two reads (the sent-frames counter is above 255 now)
+        for (i = 0; i < 70; i = i + 1) begin host_send(64, 1500 + i, 0, 1); x_tx_ok = x_tx_ok + 1; end
+        wait_tx_idle;
+        reg_rd(8'h40, d16[7:0]);
+        @(negedge clk); paddr = 8'h48;                   // psel is low
+        repeat (2) @(negedge clk);
+        reg_rd(8'h41, d16[15:8]);
+        if (d16 !== x_tx_ok[15:0] || x_tx_ok < 256) fail("counter read with other bus traffic in between");
         reg_wr(8'h06, 8'h40);
         check_all_counters;
 
@@ -1191,7 +1232,7 @@ module tb_eth_mac3;
     always #2_000_000 $fflush;          // keep the log file current
 
     initial begin
-        #900_000_000;
+        #80_000_000;                    // the complete test takes 31 ms
         $display("RESULT: FAIL (watchdog, simulation hung)");
         $finish;
     end

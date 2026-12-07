@@ -198,4 +198,52 @@ module sram_obuf (
     (* keep *) sky130_fd_sc_hd__mux2_4 u_b30 (.A0(a[30]), .A1(byp[2]), .S(sel), .X(x[30]));
     (* keep *) sky130_fd_sc_hd__mux2_4 u_b31 (.A0(a[31]), .A1(byp[3]), .S(sel), .X(x[31]));
 endmodule
+
+// Two-word buffer between the read side of a clock-crossing FIFO and the block that uses the
+// words. Both sides speak the protocol of the FIFO (data valid while empty is low, re takes
+// the word).
+//
+// It is there for the 125 MHz paths. The consumer decides late in the cycle whether it takes
+// a word, and the FIFO may be a millimetre away. Without the buffer that decision travels to
+// the FIFO and loads its output register in the same cycle. With it the late signal stays
+// here (it selects what q0 gets), the request to the FIFO comes from the flag v1 alone, and
+// the data crosses the distance from flip-flop to flip-flop.
+module fifo_stage #(
+    parameter W = 36
+) (
+    input  wire         clk,
+    input  wire         rst_n,
+    input  wire [W-1:0] f_rdata,
+    input  wire         f_empty,
+    output wire         f_re,
+    output wire [W-1:0] rdata,
+    output wire         empty,
+    input  wire         re
+);
+    reg [W-1:0] q0, q1;        // q0 is the head, q1 holds a word that arrived while q0 was taken
+    reg         v0, v1;
+
+    // v1 low means q1 is free, and then there is room whatever the consumer does
+    assign f_re  = ~f_empty & ~v1;
+    assign rdata = q0;
+    assign empty = ~v0;
+    wire   pop   = re & v0;
+
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n) begin
+            v0 <= 1'b0; v1 <= 1'b0;
+        end else if (pop) begin
+            v0 <= v1 | f_re; v1 <= 1'b0;
+        end else if (f_re) begin
+            if (v0) v1 <= 1'b1; else v0 <= 1'b1;
+        end
+
+    // the data registers have no reset, they only count while their flag is high; q1 takes
+    // every word from the FIFO, and v1 tells whether it was needed
+    always @(posedge clk) begin
+        if (f_re) q1 <= f_rdata;
+        if (pop)      q0 <= v1 ? q1 : f_rdata;
+        else if (!v0) q0 <= f_rdata;
+    end
+endmodule
 `default_nettype wire

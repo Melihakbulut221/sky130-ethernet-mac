@@ -26,7 +26,8 @@ BLOCKS = [
      "Start delimiter, bytes from nibbles, address filter (exact, hash), CRC-32 check, PAUSE detection."),
     ("tx", "MAC transmit", "#00a888", r"^u_tx\.|^u_rs_tx|^u_txclk|^u_s_\w*tx|^crs_tx|^col_tx",
      "Preamble, padding, CRC-32, inter-frame gap, PAUSE frames, collisions and backoff, low power idle."),
-    ("cdc", "Clock-crossing FIFOs", "#e24d8b", r"^u_(tx|rx|pq|vd)_fifo\.|^tf_|^rf_|^pq_|^vd_",
+    # u_tx_stage: the two-word buffer between the transmit FIFO and mac_tx (version 3)
+    ("cdc", "Clock-crossing FIFOs", "#e24d8b", r"^u_(tx|rx|pq|vd)_fifo\.|^u_tx_stage\.|^tf_|^ts_(rdata|re|empty)|^rf_|^pq_|^vd_",
      "Gray-pointer FIFOs that carry 32-bit words between the host clock and the two MAC clocks."),
     ("csum", "Checksum offload", "#e2e8f0", r"^u_(txp|rxp)\.u_parse\.",
      "Follows each frame in 32-bit words: IPv4 header sum, TCP/UDP sum with pseudo header."),
@@ -34,7 +35,7 @@ BLOCKS = [
      "Writes host frames into the TX SRAM, commits complete frames, rewinds for a retransmission."),
     ("rxp", "Receive buffer control", "#e76624", r"^u_rxp\.|^r_s[01]_|^r_byp|^r_obs|^u_rq_buf|^r_mem",
      "Writes received frames into the RX SRAM, drops bad ones, hands good ones to the host."),
-    ("ptp", "IEEE 1588 clock", "#5eead4", r"^u_ptp\.|^ptp_|^rx_ptp|^tx_ptp|^ts_",
+    ("ptp", "IEEE 1588 clock", "#5eead4", r"^u_ptp\.|^ptp_|^rx_ptp|^tx_ptp|^ts_tgl",
      "Seconds / nanoseconds counter with a fine rate adjustment, receive and transmit timestamps, PPS."),
     ("qbv", "Time-aware scheduler", "#fb7185", r"^u_qbv\.|^qbv_",
      "802.1Qbv gate list on the PTP clock; decides which of the two transmit queues may start a frame."),

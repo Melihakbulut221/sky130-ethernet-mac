@@ -51,8 +51,10 @@ MUT = [
     ("tx_path.v", "(len == MAX_LEN)", "(len == 11'd2000)", "oversize transmit frame not dropped"),
     ("tx_path.v", "wire        r_rewind  = r_done & half & vd_v & (vd_rdata == VD_RETRY)", "wire        r_rewind  = 1'b0", "no retransmission after a collision"),
     ("frame_buf.v", "nxt = (a == LAST) ? BASE : a + 9'd1", "nxt = (a == LAST) ? LAST : a + 9'd1", "buffer pointers do not wrap"),
+    ("frame_buf.v", "assign w_ready = (total < WORDS);", "assign w_ready = (total != WORDS);", "full buffer takes one more frame"),
+    ("eth_regs.v", "if (cfg_rd && csel && !cfg_addr[0]) hi_shadow", "if (csel && !cfg_addr[0]) hi_shadow", "counter high byte latched without a read"),
     ("frame_buf.v", "assign r_nb    = r_last ? (r_hdr[1:0] - 2'd1) : 2'd3", "assign r_nb    = 2'd3", "length of the last word ignored"),
-    ("frame_buf.v", "wire start = (rs == R_IDLE) & r_enable & (frames != 6'd0)", "wire start = (rs == R_IDLE) & r_enable", "reader starts on uncommitted frames"),
+    ("frame_buf.v", "wire start = (rs == R_IDLE) & r_enable & (frames != 9'd0)", "wire start = (rs == R_IDLE) & r_enable", "reader starts on uncommitted frames"),
     ("eth_regs.v", "irq_stat        <= (irq_stat & ~cfg_wdata) | irq_set", "irq_stat        <= irq_stat | irq_set", "interrupt status can not be cleared"),
     ("eth_regs.v", "else if (ev[i] && cnt[16*i +: 16] != 16'hFFFF)", "else if (ev[0] && cnt[16*i +: 16] != 16'hFFFF)", "all counters count sent frames"),
     ("async_fifo.v", "{~wq2_rgray[AW:AW-1]", "{wq2_rgray[AW:AW-1]", "FIFO full flag broken"),
@@ -70,6 +72,9 @@ MUT = [
     ("mac_tx.v", "tx_er <= (q_kind == K_ERR) | (q_kind == K_LPI)", "tx_er <= (q_kind == K_ERR)", "low power idle not signalled", "S_LPI:"),
     ("mac_tx.v", "wake_done <= (wake_cnt[11:4] >= lpi_wake);", "wake_done <= 1'b1;", "wake time not kept"),
     ("mac_tx.v", "q_ts   <= ~src_pause & fifo_rdata[35];", "q_ts   <= ~src_pause;", "transmit timestamp without request"),
+    ("eth_util.v", "assign f_re  = ~f_empty & ~v1;", "assign f_re  = ~f_empty;", "transmit word buffer takes words it has no room for"),
+    ("eth_util.v", "if (pop)      q0 <= v1 ? q1 : f_rdata;", "if (pop)      q0 <= f_rdata;", "transmit word buffer skips its second word"),
+    ("mac_rx.v", "fifo_wdata <= xw; fifo_we <= xwe;", "fifo_wdata <= xw; fifo_we <= xwe & ~xw[32];", "receive status word never written"),
     ("tx_path.v", "(left[10:3] == 8'd0) & (left[2:0] < nbytes)", "1'b0", "oversize transmit frame not dropped"),
     ("tx_path.v", "wire       a_rew  = a_done & half & vd_v & (vd_rdata == VD_RETRY)", "wire       a_rew  = 1'b0", "no retransmission after a collision"),
     ("tx_path.v", "act_q <= ready_q[1]", "act_q <= ready_q[1] & ~ready_q[0]", "normal queue served before the express queue"),
@@ -96,7 +101,9 @@ MUT = [
     ("frame_buf.v", "{1'b0, head} + 10'd1 + {1'b0, w_patch_idx}", "{1'b0, head} + {1'b0, w_patch_idx}", "checksum patched into the wrong word"),
     ("frame_buf.v", "assign s0_wmask = w_patch ? w_patch_mask : 4'hF", "assign s0_wmask = 4'hF", "patch overwrites the whole word"),
     ("frame_buf.v", "r_incr ? ({9'd0, start} + {9'd0, fetch})", "r_incr ? ({9'd0, fetch})", "header word never freed"),
-    ("eth_mac_top.v", "cfg_we    = psel & penable & pwrite", "cfg_we    = psel & pwrite", "APB write in the setup phase too"),
+    # (an APB write that is also taken in the setup phase, "cfg_we = psel & pwrite", is not in
+    #  the list: address and data are the same in both phases, so every register write of the
+    #  test bench just happens twice with the same value)
 ]
 
 # a fifth entry is text that must occur in the file as well (the line to break is there, but

@@ -23,6 +23,15 @@ LibreLane 3.0.17 has no scan step, so the step works on the synthesized netlist:
 ``Eth.RemoveRxClockDelay`` runs right after clock tree synthesis and takes the padding out of
 the clock branch of the receive pin flip-flops again.
 
+``Eth.BalanceResetTrees`` runs right after the first design repair and replaces the buffer
+chains that the repair leaves on the reset nets of the 125 MHz domains by balanced trees
+(``balance_reset_trees.py``). ``Eth.CollapseBufferChains`` runs after the post-CTS timing
+repair and deletes chains of single-fanout buffers (``collapse_buffer_chains.py``).
+
+``Eth.PadScanInputs`` runs before the post-routing-estimate timing repair and puts a delay
+cell in front of the scan inputs listed in ``SCAN_HOLD_PADS``: the correction for scan-chain
+links that missed the hold check after routing in an earlier run (``pad_scan_inputs.py``).
+
 The chain order is written to ``scan_chains.json`` in the step directory; the scan test bench
 is generated from it (``scripts/scan_vectors.py``).
 
@@ -31,9 +40,10 @@ Found by LibreLane when this directory's parent is on PYTHONPATH (see ``flow/run
 import json
 import os
 import re
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from librelane.common import Path
+from librelane.config import Variable
 from librelane.flows import Flow
 from librelane.flows.chip import Chip
 from librelane.flows.classic import Classic
@@ -321,6 +331,58 @@ class CollapseBufferChains(OdbpyStep):
         return os.path.join(os.path.dirname(__file__), "collapse_buffer_chains.py")
 
 
+@Step.factory.register()
+class BalanceResetTrees(OdbpyStep):
+    """
+    Replaces the buffer chains that design repair builds on the reset nets of the 125 MHz
+    domains by balanced trees (see balance_reset_trees.py).
+    """
+
+    id = "Eth.BalanceResetTrees"
+    name = "Balanced Buffer Trees on the Fast Reset Nets"
+
+    NETS = ["rst_tx_n", "rst_rx_n", "rst_txf_n", "rst_rxf_n"]
+
+    def get_script_path(self) -> str:
+        return os.path.join(os.path.dirname(__file__), "balance_reset_trees.py")
+
+    def get_command(self) -> List[str]:
+        cmd = super().get_command()
+        for net in self.NETS:
+            cmd += ["--net", net]
+        return cmd
+
+
+@Step.factory.register()
+class PadScanInputs(OdbpyStep):
+    """
+    Puts a delay cell in front of the scan input of the flip-flops listed in SCAN_HOLD_PADS:
+    the correction for scan-chain links that missed the hold check after routing in the
+    previous run (see pad_scan_inputs.py).
+    """
+
+    id = "Eth.PadScanInputs"
+    name = "Delay Cells on Listed Scan Inputs"
+
+    config_vars = list(OdbpyStep.config_vars) + [
+        Variable(
+            "SCAN_HOLD_PADS",
+            Optional[List[str]],
+            "Q nets of the flip-flops that get a delay cell in front of their scan input.",
+            default=None,
+        ),
+    ]
+
+    def get_script_path(self) -> str:
+        return os.path.join(os.path.dirname(__file__), "pad_scan_inputs.py")
+
+    def get_command(self) -> List[str]:
+        cmd = super().get_command()
+        for reg in self.config["SCAN_HOLD_PADS"] or []:
+            cmd += ["--reg", reg]
+        return cmd
+
+
 # MANUAL_GLOBAL_PLACEMENTS (the SRAM output buffers, flow/place_obuf.py) is applied a second
 # time right after global placement: the stock flow applies it only after the design repair,
 # which would then see these buffers far from their pins and buffer the nets once more.
@@ -329,10 +391,12 @@ SUBSTITUTIONS = [
     ("+OpenROAD.GlobalPlacement", ManualGlobalPlacement),
     ("+OpenROAD.CTS", RemoveRxClockDelay),
     ("OpenROAD.RepairDesignPostGPL", EthRepairDesignPostGPL),
+    ("+Eth.RepairDesignPostGPL", BalanceResetTrees),
     ("OpenROAD.RepairDesignPostGRT", EthRepairDesignPostGRT),
     ("OpenROAD.ResizerTimingPostCTS", EthResizerTimingPostCTS),
     ("+Eth.ResizerTimingPostCTS", CollapseBufferChains),
     ("OpenROAD.ResizerTimingPostGRT", EthResizerTimingPostGRT),
+    ("-Eth.ResizerTimingPostGRT", PadScanInputs),
 ]
 
 

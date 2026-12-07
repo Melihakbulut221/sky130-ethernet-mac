@@ -177,19 +177,21 @@ module mac_tx (
             // steps, the low half with slot_tick and the high half one clock later if the low
             // half borrowed: a 16-bit decrement in one step does not fit into the 8 ns cycle at
             // the slow corner. A counter that is not zero stays not zero between the steps.
+            // slot_tick and slot_tick2 are never high together, so the two steps are written
+            // as separate statements: the high half must not wait for the zero compare.
             if (adv) presc <= presc + 6'd1;
             slot_tick  <= adv & (presc == 6'd63);
             slot_tick2 <= slot_tick;
             tmr_idle  <= (pause_cnt == 16'd0) & (bo_cnt == 10'd0);
             if (slot_tick && bo_cnt != 10'd0)
                 {b_bor, bo_cnt[4:0]} <= {1'b0, bo_cnt[4:0]} - 6'd1;
-            else if (slot_tick2) begin
+            if (slot_tick2) begin
                 b_bor <= 1'b0;
                 if (b_bor) bo_cnt[9:5] <= bo_cnt[9:5] - 5'd1;
             end
             if (slot_tick && pause_cnt != 16'd0)
                 {p_bor, pause_cnt[7:0]} <= {1'b0, pause_cnt[7:0]} - 9'd1;
-            else if (slot_tick2) begin
+            if (slot_tick2) begin
                 p_bor <= 1'b0;
                 if (p_bor) pause_cnt[15:8] <= pause_cnt[15:8] - 8'd1;
             end

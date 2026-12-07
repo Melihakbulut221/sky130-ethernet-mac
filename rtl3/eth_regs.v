@@ -50,6 +50,7 @@ module eth_regs #(
     input  wire [7:0]   cfg_addr,
     input  wire [7:0]   cfg_wdata,
     input  wire         cfg_we,
+    input  wire         cfg_rd,        // a read of this block starts (APB setup phase)
     output reg  [7:0]   cfg_rdata,
     output wire         irq,
 
@@ -168,7 +169,7 @@ module eth_regs #(
             end
 
             // read: registered, one cycle after the address
-            if (csel && !cfg_addr[0]) hi_shadow <= csel_v[15:8];
+            if (cfg_rd && csel && !cfg_addr[0]) hi_shadow <= csel_v[15:8];
             cfg_rdata <= 8'd0;
             casez (cfg_addr)
                 8'h00: cfg_rdata <= mac_addr[47:40];

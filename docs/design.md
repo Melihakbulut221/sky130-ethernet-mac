@@ -69,20 +69,44 @@ The gigabit paths are built for that: the transmit data path has two register st
 address filter compares each address byte as it arrives, with the byte to compare selected one
 byte ahead, and looks the hash bit up one byte before the verdict; the slot and pause timers
 count down in two steps (low half, then high half); the FIFOs between the clock domains have a
-registered output; and each reset synchronizer drives the domain through two flip-flops, one
+registered output, and their read side works out both possible next states (pointer kept,
+pointer advanced) from flip-flops and lets the read request only select between them (the
+selecting multiplexers are library cells placed by hand in
+[async_fifo.v](../rtl/async_fifo.v), because synthesis otherwise folds the late request back
+into the compare logic); and each reset synchronizer drives the domain through two flip-flops, one
 for the MAC block and one for the FIFOs.
 
-**Timing repair in the flow.** Four things in [flow/](../flow) exist only because of the
+**Timing repair in the flow.** Five things in [flow/](../flow) exist only because of the
 gigabit timing. Design repair may not use delay gates as buffers. Hold repair may not use the
 largest delay gates: one of them on the output of a flip-flop costs every long path from that
 flip-flop more than a nanosecond at the slow corner. Placement and routing work on slightly
 tighter constraints than sign-off ([eth_pnr.sdc](../flow/eth_pnr.sdc)), because the repair
-steps see estimated wires. And a step after the post-CTS repair deletes chains of
+steps see estimated wires. A step after the post-CTS repair deletes chains of
 single-fanout buffers ([collapse_buffer_chains.py](../flow/librelane_plugin_eth/collapse_buffer_chains.py)):
 with the large setup margin of version 3 the repair once left sixteen minimum-size buffers in
-a row in the pause timer, 2.5 ns at the slow corner. The released layout of version 2 was
-built before this step existed; run on its post-CTS database the step finds no chain and
-removes nothing.
+a row in the pause timer, 2.5 ns at the slow corner. And the reset nets of the two 125 MHz
+domains get their buffers from a step of their own
+([balance_reset_trees.py](../flow/librelane_plugin_eth/balance_reset_trees.py)). A
+synchronized reset has to reach every flip-flop of its domain within one clock cycle of the
+synchronizer. Design repair buffers a net with many loads by walking along its route, which
+gives a chain with a few loads on every buffer; in one run of version 2 the reset of the
+FIFO flip-flops in the transmit domain went through 22 buffers, 8.1 ns at the slow corner,
+for 93 flip-flops. The step deletes those buffers and builds a tree instead: the pins are
+grouped by position, at most eight to a buffer, and the same is done with the buffers until
+one is left, so every flip-flop of a net is the same number of buffers, two or three, away
+from the synchronizer.
+
+Version 3 needs a sixth: a correction step for the scan chain
+([pad_scan_inputs.py](../flow/librelane_plugin_eth/pad_scan_inputs.py)). A scan chain connects
+the output of one flip-flop straight to the scan input of the next, so the hold check of a
+link depends only on the clock skew between the two. The hold repair fixes these links on
+estimated wires, with 0.2 ns of margin. In the first routed layout of the current RTL three
+links between flip-flops on different branches of the receive clock tree still missed the
+check at the fast corner, by up to 0.05 ns. The step puts one delay cell in front of the scan
+inputs listed in `SCAN_HOLD_PADS` of [config3.json](../flow/config3.json) (those three and
+three more with less than 0.1 ns), before the timing repair that follows global routing; the
+flow was run again from there on the saved state. The flip-flops are named by register, so
+the list belongs to this RTL and has to be checked again after a change.
 
 **Scan test.** One chain per clock (host, transmit, receive); `test_mode` puts the reset pin and
 one clock on every flip-flop. The memories are not part of the scan test: in test mode their
@@ -99,7 +123,7 @@ space of a frame is freed only when the whole frame has been read. Version 3 rem
 
 ```
  s_axis -> checksum insert -> queue 0 / queue 1 (TX SRAM) -> scheduler + gate list
-                                                    -> small FIFO -> mac_tx -> TXD
+                                         -> small FIFO -> word buffer -> mac_tx -> TXD
  m_axis <- RX frame buffer (SRAM) <- checksum check <- small FIFO <- mac_rx <- rx_io <- RXD
  APB: eth_regs, ptp (clock, timestamps), qbv (gate list), mdio_master
 ```
@@ -139,5 +163,26 @@ SRAM. IPv4 with a 20-byte header, not fragmented, with or without one VLAN tag; 
 idle to the PHY (TX_EN low, TX_ER high, TXD = 01) and holds off the next frame for the wake time
 after leaving it. Low power idle from the link partner is detected and reported. The MAC does not
 stop its own clocks.
+
+**Timing at 125 MHz.** The gigabit logic is that of version 2, but the die is larger and the
+MAC blocks sit up to a millimetre away from the small FIFOs that connect them to the host
+side. Two paths that fit in version 2 then missed the 8 ns cycle at the slow corner, on wire
+delay rather than logic depth, and each got a register stage in the RTL.
+
+*Transmit.* `mac_tx` works on bytes and takes a new 32-bit word when the byte counter reaches
+the number of valid bytes of the current word. That decision was the read request of the
+FIFO: from the byte counter to the word at the FIFO output and back into the transmitter,
+then to the read pointer and the 36 flip-flops of the FIFO's output register, 2.5 mm of wire
+with ten buffers on it (2.9 ns). A two-word buffer ([fifo_stage in eth_util.v](../rtl3/eth_util.v))
+now sits between the FIFO and the transmitter. It takes a word from the FIFO whenever its
+second register is free, which one flip-flop decides, and the transmitter's request only
+moves words inside the buffer. The data crosses from the FIFO flip-flop to flip-flop.
+
+*Receive.* `mac_rx` collects four bytes into a word and writes either that word or the status
+word of the frame to the FIFO. The choice was made by the state machine in the cycle of the
+write, through one gate that ended up driving a 470 µm wire on its own (2.1 ns). The word is
+now put together in a register of the receiver one cycle earlier (`xw`, `xwe`), so the write
+data of the FIFO comes straight from flip-flops. A word reaches the FIFO one clock later than
+before; the status word still follows the last data word of its frame.
 
 Register map and bus signals: [registers.md](registers.md).

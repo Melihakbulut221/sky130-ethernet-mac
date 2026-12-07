@@ -574,6 +574,23 @@ module tb_eth_mac;
         phy_frame(MAC0, 16'h0800, 64, 423, 0, 1);   x_rx_ok = x_rx_ok + 1;
         wait_rx_idle;
 
+        // ---- 10b. buffers filled to the last word. A 60-byte frame takes 16 words with its
+        // header, and 32 of them are exactly the 512 words of a buffer. Receive: 32 frames
+        // with the host not reading, two more must be dropped whole. Transmit: 32 frames
+        // with the transmitter off, the 33rd must wait instead of overwriting the first.
+        $display("[%0t] buffers filled exactly", $time);
+        rdy_mode = 0;
+        for (i = 0; i < 32; i = i + 1) begin phy_frame(MAC0, 16'h0800, 64, 430 + i, 0, 1); x_rx_ok = x_rx_ok + 1; end
+        for (i = 0; i < 2; i = i + 1) begin phy_frame(MAC0, 16'h0800, 64, 470 + i, 0, 0); x_rx_drop = x_rx_drop + 1; end
+        rdy_mode = 2;
+        wait_rx_idle;
+        reg_wr(8'h06, 8'h02);
+        fork
+            for (i = 0; i < 33; i = i + 1) begin host_send(60, 1430 + i, 0, 1); x_tx_ok = x_tx_ok + 1; end
+            begin repeat (3000) @(posedge clk); reg_wr(8'h06, 8'h03); end
+        join
+        wait_tx_idle;
+
         // ---- 11. both directions at once
         $display("[%0t] both directions", $time);
         fork
@@ -692,7 +709,7 @@ module tb_eth_mac;
     always #2_000_000 $fflush;          // keep the log file current
 
     initial begin
-        #400_000_000;
+        #60_000_000;                    // the complete test takes 26 ms
         $display("RESULT: FAIL (watchdog, simulation hung)");
         $finish;
     end

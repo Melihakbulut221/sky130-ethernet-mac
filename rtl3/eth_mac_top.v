@@ -89,6 +89,7 @@ module eth_mac_top (
     wire [7:0] cfg_addr  = paddr;
     wire [7:0] cfg_wdata = pwdata;
     wire       cfg_we    = psel & penable & pwrite;
+    wire       cfg_rd    = psel & ~penable & ~pwrite;   // setup phase of a read
     wire [7:0] regs_rdata, ptp_rdata, qbv_rdata;
     assign prdata = regs_rdata | ptp_rdata | qbv_rdata;
     assign pready = 1'b1;
@@ -156,7 +157,8 @@ module eth_mac_top (
 
     eth_regs u_regs (
         .clk(clk), .rst_n(rst_s_n),
-        .cfg_addr(cfg_addr), .cfg_wdata(cfg_wdata), .cfg_we(cfg_we), .cfg_rdata(regs_rdata), .irq(irq),
+        .cfg_addr(cfg_addr), .cfg_wdata(cfg_wdata), .cfg_we(cfg_we), .cfg_rd(cfg_rd),
+        .cfg_rdata(regs_rdata), .irq(irq),
         .mac_addr(mac_addr), .ex_addr(ex_addr), .ex_en(ex_en), .hash(hash),
         .ctrl0(ctrl0), .ctrl1(ctrl1), .wm_hi(wm_hi), .wm_lo(wm_lo),
         .md_phy(md_phy), .md_reg(md_reg), .md_wdata(md_wdata),
@@ -249,8 +251,8 @@ module eth_mac_top (
     sram_obuf u_rq_buf (.a(r_mem_q), .byp(r_byp), .sel(test_mode), .x(r_s1_dout));
 
     // ---------------- transmit ----------------
-    wire [35:0] tf_wdata, tf_rdata;
-    wire        tf_we, tf_full, tf_re, tf_empty;
+    wire [35:0] tf_wdata, tf_rdata, ts_rdata;
+    wire        tf_we, tf_full, tf_re, tf_empty, ts_re, ts_empty;
     wire [2:0]  vd_wdata, vd_rdata;
     wire        vd_we, vd_full, vd_re, vd_empty;
     wire [15:0] pq_wdata, pq_rdata;
@@ -277,6 +279,12 @@ module eth_mac_top (
         .wclk(clk),    .wrst_n(rst_sb_n),  .winc(tf_we), .wdata(tf_wdata), .wfull(tf_full),
         .rclk(tx_clk), .rrst_n(rst_txf_n), .rinc(tf_re), .rdata(tf_rdata), .rempty(tf_empty)
     );
+    // the transmitter takes its words from a two-word buffer next to it, not from the FIFO
+    fifo_stage #(.W(36)) u_tx_stage (
+        .clk(tx_clk), .rst_n(rst_tx_n),
+        .f_rdata(tf_rdata), .f_empty(tf_empty), .f_re(tf_re),
+        .rdata(ts_rdata), .empty(ts_empty), .re(ts_re)
+    );
     async_fifo #(.W(3), .AW(2)) u_vd_fifo (
         .wclk(tx_clk), .wrst_n(rst_txf_n), .winc(vd_we), .wdata(vd_wdata), .wfull(vd_full),
         .rclk(clk),    .rrst_n(rst_sb_n),  .rinc(vd_re), .rdata(vd_rdata), .rempty(vd_empty)
@@ -293,7 +301,7 @@ module eth_mac_top (
         .clk(tx_clk), .rst_n(rst_tx_n),
         .enable(tx_en_tx), .gmii(c_gmii), .half(c_half), .fc_tx_en(c_fc_tx), .mac_addr(mac_addr),
         .eee_en(c_eee), .lpi_idle(lpi_idle), .lpi_wake(lpi_wake), .lpi_active(lpi_tx), .ts_tgl(ts_tgl),
-        .fifo_rdata(tf_rdata), .fifo_empty(tf_empty), .fifo_re(tf_re),
+        .fifo_rdata(ts_rdata), .fifo_empty(ts_empty), .fifo_re(ts_re),
         .pq_rdata(pq_rdata), .pq_empty(pq_empty), .pq_re(pq_re), .xoff(xoff_tx),
         .vd_wdata(vd_wdata), .vd_we(vd_we), .vd_full(vd_full),
         .col(col_tx), .crs(crs_tx),

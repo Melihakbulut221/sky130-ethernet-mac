@@ -77,11 +77,13 @@ module frame_buf #(
     reg [8:0] wp;          // next data word
     reg [9:0] cur;         // words of the frame being written, header included
     reg [9:0] used;        // words of committed frames
-    reg [5:0] frames;      // committed frames not yet released
+    reg [8:0] frames;      // committed frames not yet released (at most WORDS / 2)
 
     wire [9:0] total = used + cur;
     assign level   = total;
-    assign w_ready = (total != WORDS);
+    // after the commit of a frame that fills the buffer exactly, total is WORDS + 1 (the
+    // header slot of the next frame is counted before there is room for it)
+    assign w_ready = (total < WORDS);
     wire   wr      = w_valid & w_ready;
 
     wire [9:0] pa  = {1'b0, head} + 10'd1 + {1'b0, w_patch_idx};
@@ -106,7 +108,7 @@ module frame_buf #(
     wire [8:0] nwords = (r_hdr[10:0] + 11'd3) >> 2;
     wire [9:0] fwords = {1'b0, nwords} + 10'd1;
 
-    wire start = (rs == R_IDLE) & r_enable & (frames != 6'd0);
+    wire start = (rs == R_IDLE) & r_enable & (frames != 9'd0);
     wire pop   = v0 & r_ready;
     // keep at most two words between the SRAM and the consumer
     wire [1:0] held = {1'b0, v0} + {1'b0, v1} + {1'b0, infl};
@@ -121,7 +123,7 @@ module frame_buf #(
     assign r_nb    = r_last ? (r_hdr[1:0] - 2'd1) : 2'd3;
     assign r_done  = (rs == R_DATA) & (wd == 9'd0);
     assign r_idle   = (rs == R_IDLE);
-    assign r_avail  = (rs == R_IDLE) & (frames != 6'd0);
+    assign r_avail  = (rs == R_IDLE) & (frames != 9'd0);
     assign r_parked = (rs == R_DATA) & ~infl & ((wl == 9'd0) | (held == 2'd2));
 
     wire release_ok = r_release & r_done;
@@ -131,7 +133,7 @@ module frame_buf #(
 
     always @(posedge clk or negedge rst_n)
         if (!rst_n) begin
-            head <= BASE; wp <= nxt(BASE); cur <= 10'd1; used <= 10'd0; frames <= 6'd0;
+            head <= BASE; wp <= nxt(BASE); cur <= 10'd1; used <= 10'd0; frames <= 9'd0;
             rs <= R_IDLE; fp <= BASE; ra <= BASE; wl <= 9'd0; wd <= 9'd0; infl <= 1'b0;
             q0 <= 32'd0; q1 <= 32'd0; v0 <= 1'b0; v1 <= 1'b0;
             r_hdr_valid <= 1'b0; r_hdr <= 32'd0;
@@ -145,7 +147,7 @@ module frame_buf #(
                 wp <= nxt(wp); cur <= cur + 10'd1;
             end
             used   <= used + ((w_commit & ~w_abort) ? cur : 10'd0) - freed;
-            frames <= frames + {5'd0, w_commit & ~w_abort} - {5'd0, release_ok};
+            frames <= frames + {8'd0, w_commit & ~w_abort} - {8'd0, release_ok};
 
             // reader
             infl <= fetch;

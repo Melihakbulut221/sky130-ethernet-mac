@@ -6,6 +6,9 @@ endmodule
 module sky130_fd_sc_hd__mux2_4 (input wire A0, input wire A1, input wire S, output wire X);
     assign X = S ? A1 : A0;
 endmodule
+module sky130_fd_sc_hd__mux2_1 (input wire A0, input wire A1, input wire S, output wire X);
+    assign X = S ? A1 : A0;
+endmodule
 module sky130_fd_sc_hd__clkbuf_1 (input wire A, output wire X);
     assign X = A;
 endmodule
