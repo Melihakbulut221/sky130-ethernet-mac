@@ -5,3 +5,4 @@ flow/runs/p*/
 flow/runs/c*/
 .stages/
 flow/p*.log
+tb/vec/*_pat.txt.gz

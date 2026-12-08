@@ -96,17 +96,35 @@ grouped by position, at most eight to a buffer, and the same is done with the bu
 one is left, so every flip-flop of a net is the same number of buffers, two or three, away
 from the synchronizer.
 
-Version 3 needs a sixth: a correction step for the scan chain
+Version 3 needs two more.
+
+*A delay cell on every scan link*
 ([pad_scan_inputs.py](../flow/librelane_plugin_eth/pad_scan_inputs.py)). A scan chain connects
 the output of one flip-flop straight to the scan input of the next, so the hold check of a
 link depends only on the clock skew between the two. The hold repair fixes these links on
-estimated wires, with 0.2 ns of margin. In the first routed layout of the current RTL three
-links between flip-flops on different branches of the receive clock tree still missed the
-check at the fast corner, by up to 0.05 ns. The step puts one delay cell in front of the scan
-inputs listed in `SCAN_HOLD_PADS` of [config3.json](../flow/config3.json) (those three and
-three more with less than 0.1 ns), before the timing repair that follows global routing; the
-flow was run again from there on the saved state. The flip-flops are named by register, so
-the list belongs to this RTL and has to be checked again after a change.
+estimated wires. In the first routed layouts of version 3 a few links between flip-flops on
+different branches of the receive clock tree still missed the check at the fast corner, by up
+to 0.05 ns; the cure then was a list of six scan inputs taken from the sign-off report and a
+second pass of the flow. The step now puts a `dlygate4sd1_1` in front of the scan input of
+every flip-flop (`SCAN_HOLD_PADS` set to `["*"]` in [config3.json](../flow/config3.json)),
+before the timing repair that follows global routing: 3 634 cells that no functional path
+sees. The layout meets hold in one pass, and there is no list to keep up to date.
+
+*Registers placed by hand*
+([place_registers.py](../flow/librelane_plugin_eth/place_registers.py)). The global placement
+minimizes wire length and does not look at timing. The word buffer in front of the
+transmitter (below) hangs on the 36 data wires of the FIFO, so every run put it next to the
+FIFO, a millimetre away from the state machine that pops it. The data, which crosses from
+flip-flop to flip-flop and has time, got the short wires; the pop request and the "word
+valid" flag, which have to make the distance within the same cycle as the logic at both
+ends, got the long ones, up to 2.6 ns at the slow corner. One layout met the cycle like that
+with 0.35 ns to spare. The next one, with the state machine a quarter of a millimetre further
+away, missed it by 0.64 ns. The 85 flip-flops of the buffer and of the core of the state
+machine (`PREPLACED_REGS`: the two words, their flags, state, byte index, byte counter) are
+now fixed on sites inside a box above the receive memory before global placement, five to a
+row with room for their logic in between, and released after it. The FIFO's read side and
+the rest of the transmitter then gather around the box by themselves, and the same paths
+have 0.6 ns or more to spare at the slow corner.
 
 **Scan test.** One chain per clock (host, transmit, receive); `test_mode` puts the reset pin and
 one clock on every flip-flop. The memories are not part of the scan test: in test mode their
@@ -185,4 +203,87 @@ now put together in a register of the receiver one cycle earlier (`xw`, `xwe`), 
 data of the FIFO comes straight from flip-flops. A word reaches the FIFO one clock later than
 before; the status word still follows the last data word of its frame.
 
-Register map and bus signals: [registers.md](registers.md).
+**Collision at the end of a frame.** The state machine runs one byte time ahead of the pins.
+When it has handed over the FCS it is done with the frame, while the last byte is still on
+its way out (`S_TAIL`, two byte times). Version 2 counts a collision seen there as a late
+collision and drops the frame, which is right, but its jam starts one byte time after the
+frame instead of directly behind it. Version 3 closes that gap, case by case: seen in the
+first byte time of the tail, the byte behind the FCS in the output stage becomes the first
+jam byte; seen in the first clock of the second byte time, with the last nibble on the pins
+and idle already in the output stage, the pins are forced to the jam pattern for two clocks
+until the jam bytes of the state machine arrive; seen in the last clock, the pins are idle,
+and the frame counts as sent. The jam is 32 bits long in every case, and TX_EN stays high
+from the frame into the jam.
+
+**PTP rate register.** The addend is four bytes on a bus of eight bits. The bytes are
+collected in a shadow register and take effect together, with the write of the last one
+(address 6Bh), so the clock never runs at a rate made of old and new bytes.
+
+**Production test.** [scripts/fault_sim.py](../scripts/fault_sim.py) generates the scan
+patterns for the routed netlist and measures what they detect. The fault model is
+stuck-at-0 and stuck-at-1 on every cell pin (a pair on every net, and a pair on every input
+pin of a net with more than one load). A pattern loads the three chains, applies the data
+inputs, compares the outputs, pulses the clock of one domain once and unloads; a few
+patterns pulse the reset instead of a clock. Random patterns come first and reach about
+89 %. Then a search (PODEM) looks for a pattern for each fault that is still open; what the
+search leaves undecided in a pattern is filled at random 64 times, and all of it is fault
+simulated against all open faults. The simulator has three values, so the memories and the
+twenty flip-flops outside the chains are unknown rather than guessed, and a fault counts only
+where the good and the faulty value are both known and differ. Result for the layout in this
+repository: 208 890 faults, 11 reset and 4 754 capture patterns,
+98.28 % detected. Of the 3 587 faults that are left, the search was exhausted for 1 837: no
+pattern exists for them under the test conditions (they sit behind `test_mode`, `scan_en`,
+tie cells, the memories or the flip-flops outside the chains), and without them the coverage
+is 99.15 %. The other 1 750 were given up after 100 reversals of the search. The report
+([release/v3/ip/scan_faults.txt](../release/v3/ip/scan_faults.txt)) lists both groups by
+register.
+
+The patterns are checked against the event-driven simulator, which shares no code with the
+fault simulator: [tb/tb_scan_pat3.v](../tb/tb_scan_pat3.v) applies a sample of them to the
+routed netlist, compares every output and every bit that comes out of the chains, then
+forces a few faults one at a time and checks that the pattern which claims each of them
+fails.
+
+**Simulation with the delays of the layout.** [scripts/sdf_sim.sh](../scripts/sdf_sim.sh)
+runs the short version of the test bench (gigabit transmit, receive, both at once, checksum
+offload, counters, MDIO) on the routed netlist with the cell and wire delays that the
+sign-off timing analysis wrote for a corner (SDF), on the timing models of the cells instead
+of the unit-delay ones. Every path then runs with its own delay, at the slow and at the fast
+corner. Three things about Icarus Verilog matter here, and
+[scripts/sdf_netlist.py](../scripts/sdf_netlist.py) deals with them in copies of the netlist
+and of the SDF file. Its SDF reader takes every dot in a name for a level of hierarchy, and
+the flat netlist has dots inside its names, so they are renamed. The reader also walks
+through the list of all instances for every entry of the file, and three quarters of the
+214 000 instances are fill, decoupling and tap cells; with them, and with one entry per wire,
+reading the file would have taken about ten hours. The cells without a function are left
+out, and the wire delays are written into the netlist instead: the pin at the far end of
+each wire is connected through a buffer primitive with the rise and fall delay of that wire
+(51 256 of them at the slow corner; the other wires are below half a picosecond). The file
+that is left holds the cell delays and is read in about ten minutes. And the simulator does not
+evaluate the timing checks of the cells (setup, hold, pulse width): a path that is too slow
+shows up as a wrong frame, not as a message.
+
+Result for the layout in this repository: the short test (44 frames sent and 67 received at
+gigabit speed) passes at the slow corner with the largest wire parasitics and at the fast
+corner with the smallest, and the reader has no message for either file. To show that the
+delays are in effect, the test bench measures the time from the rising edge at the `clk125`
+pin to the latest edge of the forwarded clock and of the transmit data: 2.40 ns and 6.83 ns
+at the slow corner, 0.85 ns and 2.31 ns at the fast one. The timing reports of the same
+corners have 2.400 ns and 6.825 ns, 0.848 ns and 2.307 ns, once their 5 % derate is taken
+out. The memories run with the delays of their simulation model (their entries of the SDF
+file name bus pins, which the reader cannot parse).
+
+**Clock domain crossings.** [scripts/cdc_check.py](../scripts/cdc_check.py) works on the
+routed netlist: it finds the clock of every flip-flop, traces the logic in front of its data
+input back to the flip-flops it starts from, and classifies every pair that is not in one
+domain. There are 35 two-flip-flop synchronizers (a single source, no logic, a single load in
+the same domain), four FIFO memories that are read in the other domain after the
+synchronized pointer says so, and 17 configuration registers of the host that the MAC logic
+reads directly (addresses, hash table, mode bits, EEE timers), which software may only
+change while the direction they control is switched off. Nothing else crosses, and every
+flip-flop is reset from the synchronizer of its own domain. The check is structural: it
+shows that no crossing was forgotten or lost a flip-flop on the way through synthesis and
+layout, not that a Gray-coded pointer is Gray coded, which the test bench covers.
+
+Register map and bus signals: [registers.md](registers.md). Using the block in a chip:
+[integration.md](integration.md).

@@ -37,15 +37,26 @@
     "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
     "RUN_POST_GRT_DESIGN_REPAIR": true,
     "CTS_SINK_CLUSTERING_SIZE": 8,
-    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.2,
-    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.2,
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.3,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.3,
     "SCAN_HOLD_PADS": [
-        "u_rx.hold[22]",
-        "u_rx.status[5]",
-        "u_rx.w[22]",
-        "u_rx.status[17]",
-        "u_rx.xwe",
-        "rf_wdata[0]"
+        "*"
+    ],
+    "PREPLACED_REGS": [
+        "u_tx_stage\\.q1\\[\\d+\\]",
+        "ts_rdata\\[\\d+\\]",
+        "u_tx_stage\\.v[01]",
+        "u_tx\\.state\\[\\d+\\]",
+        "u_tx\\.bi\\[\\d+\\]",
+        "u_tx\\.cnt\\[\\d+\\]",
+        "u_tx\\.src_pause",
+        "u_tx\\.tail_popped"
+    ],
+    "PREPLACED_BOX": [
+        1000,
+        700,
+        1140,
+        758
     ],
     "EXTRA_EXCLUDED_CELLS": [
         "sky130_fd_sc_hd__clkdlybuf4s25_1",
@@ -70,8 +81,14 @@
                 "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_2kbyte_1rw1r_32x512_8.lef"
             ],
             "lib": {
-                "*": [
+                "*_tt_025C_1v80": [
                     "dir::sramlib/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+                ],
+                "*_ss_100C_1v60": [
+                    "dir::sramlib/sky130_sram_2kbyte_1rw1r_32x512_8_SS_1p6V_100C.lib"
+                ],
+                "*_ff_n40C_1v95": [
+                    "dir::sramlib/sky130_sram_2kbyte_1rw1r_32x512_8_FF_1p95V_n40C.lib"
                 ]
             },
             "vh": [

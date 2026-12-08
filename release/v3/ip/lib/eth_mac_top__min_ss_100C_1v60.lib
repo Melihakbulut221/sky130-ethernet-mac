@@ -1,0 +1,4066 @@
+library (eth_mac_top) {
+  comment                        : "";
+  delay_model                    : table_lookup;
+  simulation                     : false;
+  capacitive_load_unit (1,pF);
+  leakage_power_unit             : 1pW;
+  current_unit                   : "1mA";
+  pulling_resistance_unit        : "1kohm";
+  time_unit                      : "1ns";
+  voltage_unit                   : "1v";
+  library_features(report_delay_calculation);
+
+  input_threshold_pct_rise : 50;
+  input_threshold_pct_fall : 50;
+  output_threshold_pct_rise : 50;
+  output_threshold_pct_fall : 50;
+  slew_lower_threshold_pct_rise : 20;
+  slew_lower_threshold_pct_fall : 20;
+  slew_upper_threshold_pct_rise : 80;
+  slew_upper_threshold_pct_fall : 80;
+  slew_derate_from_library : 1.0;
+
+
+  nom_process                    : 1.0;
+  nom_temperature                : 100.0;
+  nom_voltage                    : 1.60;
+
+  lu_table_template(template_1) {
+    variable_1 : total_output_net_capacitance;
+    index_1("0.00050,  0.00181,  0.00654,  0.02365,  0.08552,  0.30928,  1.11848");
+  }
+  type ("gmii_rxd") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 8;
+    bit_from : 7;
+    bit_to : 0;
+  }
+  type ("gmii_txd") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 8;
+    bit_from : 7;
+    bit_to : 0;
+  }
+  type ("m_axis_tdata") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 32;
+    bit_from : 31;
+    bit_to : 0;
+  }
+  type ("m_axis_tkeep") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 4;
+    bit_from : 3;
+    bit_to : 0;
+  }
+  type ("m_axis_tuser") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 8;
+    bit_from : 7;
+    bit_to : 0;
+  }
+  type ("paddr") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 8;
+    bit_from : 7;
+    bit_to : 0;
+  }
+  type ("prdata") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 8;
+    bit_from : 7;
+    bit_to : 0;
+  }
+  type ("pwdata") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 8;
+    bit_from : 7;
+    bit_to : 0;
+  }
+  type ("s_axis_tdata") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 32;
+    bit_from : 31;
+    bit_to : 0;
+  }
+  type ("s_axis_tkeep") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 4;
+    bit_from : 3;
+    bit_to : 0;
+  }
+  type ("s_axis_tuser") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 3;
+    bit_from : 2;
+    bit_to : 0;
+  }
+
+  cell ("eth_mac_top") {
+    area : 1494982.500 
+    is_macro_cell : true;
+    pin("clk") {
+      direction : input;
+      clock : true;
+      capacitance : 0.1545;
+      timing() {
+        timing_sense : positive_unate;
+        timing_type : min_clock_tree_path;
+	cell_rise(scalar) {
+          values("1.89126");
+	}
+	cell_fall(scalar) {
+          values("1.82722");
+	}
+      }
+      timing() {
+        timing_sense : positive_unate;
+        timing_type : max_clock_tree_path;
+	cell_rise(scalar) {
+          values("2.83840");
+	}
+	cell_fall(scalar) {
+          values("2.58515");
+	}
+      }
+    }
+    pin("clk125") {
+      direction : input;
+      clock : true;
+      capacitance : 0.0621;
+      timing() {
+        timing_sense : positive_unate;
+        timing_type : min_clock_tree_path;
+	cell_rise(scalar) {
+          values("2.39221");
+	}
+	cell_fall(scalar) {
+          values("2.21019");
+	}
+      }
+      timing() {
+        timing_sense : positive_unate;
+        timing_type : max_clock_tree_path;
+	cell_rise(scalar) {
+          values("2.85487");
+	}
+	cell_fall(scalar) {
+          values("2.62584");
+	}
+      }
+    }
+    pin("gmii_col") {
+      direction : input;
+      capacitance : 0.0032;
+    }
+    pin("gmii_crs") {
+      direction : input;
+      capacitance : 0.0030;
+    }
+    pin("gmii_gtx_clk") {
+      direction : output;
+      capacitance : 0.0008;
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("2.26115,2.27494,2.31097,2.40977,2.69234,3.49326,5.78585");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("0.03465,0.05090,0.09815,0.23657,0.63530,1.77067,4.99540");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("8.49085,8.50190,8.52767,8.59070,8.76362,9.25973,10.66733");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("0.02788,0.03812,0.06553,0.14469,0.38012,1.06348,2.98198");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : falling_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("-4.00438,-3.99059,-3.95457,-3.85576,-3.57319,-2.77227,-0.47968");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("0.03465,0.05090,0.09815,0.23657,0.63530,1.77067,4.99540");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("-1.98116,-1.97012,-1.94434,-1.88131,-1.70840,-1.21229,0.19532");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("0.02788,0.03812,0.06553,0.14469,0.38012,1.06348,2.98198");
+	}
+      }
+      timing() {
+        related_pin : "gmii_gtx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("2.26115,2.27494,2.31097,2.40977,2.69234,3.49326,5.78585");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("0.03465,0.05090,0.09815,0.23657,0.63530,1.77067,4.99540");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("5.28792,5.29896,5.32474,5.38777,5.56068,6.05679,7.46440");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("0.02788,0.03812,0.06553,0.14469,0.38012,1.06348,2.98198");
+	}
+      }
+      timing() {
+        related_pin : "gmii_gtx_clk";
+        timing_type : falling_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("-4.00438,-3.99059,-3.95457,-3.85576,-3.57319,-2.77227,-0.47968");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("0.03465,0.05090,0.09815,0.23657,0.63530,1.77067,4.99540");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("2.01884,2.02988,2.05566,2.11869,2.29160,2.78771,4.19532");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00143,  0.00409,  0.01172,  0.03354,  0.09598,  0.27467");
+          values("0.02788,0.03812,0.06553,0.14469,0.38012,1.06348,2.98198");
+	}
+      }
+    }
+    pin("gmii_rx_clk") {
+      direction : input;
+      clock : true;
+      capacitance : 0.0525;
+      timing() {
+        timing_sense : positive_unate;
+        timing_type : min_clock_tree_path;
+	cell_rise(scalar) {
+          values("0.73663");
+	}
+	cell_fall(scalar) {
+          values("0.80782");
+	}
+      }
+      timing() {
+        timing_sense : negative_unate;
+        timing_type : min_clock_tree_path;
+	cell_rise(scalar) {
+          values("1.84879");
+	}
+	cell_fall(scalar) {
+          values("1.76152");
+	}
+      }
+      timing() {
+        timing_sense : positive_unate;
+        timing_type : max_clock_tree_path;
+	cell_rise(scalar) {
+          values("2.37226");
+	}
+	cell_fall(scalar) {
+          values("2.35287");
+	}
+      }
+      timing() {
+        timing_sense : negative_unate;
+        timing_type : max_clock_tree_path;
+	cell_rise(scalar) {
+          values("1.85436");
+	}
+	cell_fall(scalar) {
+          values("1.76586");
+	}
+      }
+    }
+    pin("gmii_rx_dv") {
+      direction : input;
+      capacitance : 0.0237;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-1.08781");
+	}
+	fall_constraint(scalar) {
+          values("-1.28249");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.14894");
+	}
+	fall_constraint(scalar) {
+          values("1.46831");
+	}
+      }
+    }
+    pin("gmii_rx_er") {
+      direction : input;
+      capacitance : 0.0186;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-1.05917");
+	}
+	fall_constraint(scalar) {
+          values("-1.26852");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.12046");
+	}
+	fall_constraint(scalar) {
+          values("1.45460");
+	}
+      }
+    }
+    pin("gmii_tx_clk") {
+      direction : input;
+      clock : true;
+      capacitance : 0.0932;
+      timing() {
+        timing_sense : positive_unate;
+        timing_type : min_clock_tree_path;
+	cell_rise(scalar) {
+          values("2.44585");
+	}
+	cell_fall(scalar) {
+          values("2.26532");
+	}
+      }
+      timing() {
+        timing_sense : positive_unate;
+        timing_type : max_clock_tree_path;
+	cell_rise(scalar) {
+          values("2.90852");
+	}
+	cell_fall(scalar) {
+          values("2.68097");
+	}
+      }
+    }
+    pin("gmii_tx_en") {
+      direction : output;
+      capacitance : 0.0010;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.80783,5.81841,5.84585,5.91895,6.14558,6.88672,9.29880");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03025,0.03950,0.06810,0.16294,0.48640,1.54921,5.00813");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.72960,5.73947,5.76513,5.82977,6.02259,6.65142,8.69848");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05840,0.13394,0.39166,1.24487,4.01477");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.75419,5.76477,5.79220,5.86531,6.09194,6.83308,9.24515");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03025,0.03950,0.06810,0.16294,0.48640,1.54921,5.00813");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.67595,5.68583,5.71148,5.77613,5.96894,6.59778,8.64483");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05840,0.13394,0.39166,1.24487,4.01477");
+	}
+      }
+    }
+    pin("gmii_tx_er") {
+      direction : output;
+      capacitance : 0.0008;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.67321,5.68668,5.71765,5.79376,6.02015,6.75772,9.16499");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04308,0.05196,0.07836,0.16891,0.48609,1.54451,5.00311");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.49956,5.50990,5.53598,5.60173,5.79566,6.42676,8.47707");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02993,0.03779,0.06125,0.13569,0.39166,1.23977,4.01228");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.61957,5.63303,5.66401,5.74011,5.96650,6.70408,9.11134");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04308,0.05196,0.07836,0.16891,0.48609,1.54451,5.00311");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.44591,5.45625,5.48234,5.54808,5.74201,6.37311,8.42342");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02993,0.03779,0.06125,0.13569,0.39166,1.23977,4.01228");
+	}
+      }
+    }
+    pin("irq") {
+      direction : output;
+      capacitance : 0.0008;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("6.13188,6.14251,6.16989,6.24300,6.46954,7.21098,9.62269");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03030,0.03947,0.06815,0.16282,0.48628,1.54908,5.01035");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("6.92862,6.93852,6.96415,7.02883,7.22165,7.85045,9.89833");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02692,0.03497,0.05845,0.13393,0.39162,1.24485,4.01526");
+	}
+      }
+    }
+    pin("m_axis_tlast") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("7.31370,7.32431,7.35142,7.42475,7.65181,8.38752,10.79629");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03070,0.03989,0.06861,0.16310,0.48608,1.54570,4.99362");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.42492,5.43492,5.46027,5.52524,5.71828,6.34731,8.39960");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02706,0.03502,0.05874,0.13393,0.39135,1.24309,4.01686");
+	}
+      }
+    }
+    pin("m_axis_tready") {
+      direction : input;
+      capacitance : 0.0038;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.47198");
+	}
+	fall_constraint(scalar) {
+          values("-0.35730");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.18586");
+	}
+	fall_constraint(scalar) {
+          values("9.84722");
+	}
+      }
+    }
+    pin("m_axis_tvalid") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.57150,4.58229,4.60963,4.68315,4.91020,5.64556,8.05399");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03153,0.04069,0.06926,0.16350,0.48606,1.54536,4.99283");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.53270,4.54268,4.56797,4.63297,4.82610,5.45538,7.50730");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02710,0.03506,0.05875,0.13395,0.39135,1.24229,4.01614");
+	}
+      }
+    }
+    pin("mdc") {
+      direction : output;
+      capacitance : 0.0015;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.33057,4.34269,4.37179,4.44654,4.67321,5.40977,7.81747");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03726,0.04627,0.07372,0.16614,0.48603,1.54494,4.99811");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.34534,4.35560,4.38151,4.44715,4.64102,5.27200,7.32231");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02950,0.03737,0.06085,0.13541,0.39161,1.23958,4.01237");
+	}
+      }
+    }
+    pin("mdio_i") {
+      direction : input;
+      capacitance : 0.0031;
+    }
+    pin("mdio_o") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.33199,4.34448,4.37408,4.44917,4.67573,5.41263,7.82013");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03886,0.04782,0.07496,0.16688,0.48602,1.54483,4.99959");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.08469,4.09474,4.12017,4.18551,4.37920,5.00985,7.06014");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02828,0.03619,0.05972,0.13462,0.39147,1.23907,4.01264");
+	}
+      }
+    }
+    pin("mdio_oe") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.36002,4.37123,4.39912,4.47302,4.69995,5.43569,7.84389");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03331,0.04243,0.07065,0.16432,0.48605,1.54523,4.99448");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.39276,4.40269,4.42787,4.49290,4.68623,5.31601,7.36718");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02719,0.03514,0.05878,0.13397,0.39135,1.24063,4.01464");
+	}
+      }
+    }
+    pin("penable") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.84987");
+	}
+	fall_constraint(scalar) {
+          values("-0.98313");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("4.20347");
+	}
+	fall_constraint(scalar) {
+          values("3.15259");
+	}
+      }
+    }
+    pin("pps") {
+      direction : output;
+      capacitance : 0.0008;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.51726,4.52833,4.55605,4.62983,4.85680,5.59241,8.00069");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03274,0.04187,0.07020,0.16406,0.48605,1.54527,4.99395");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.50627,4.51621,4.54143,4.60646,4.79971,5.42931,7.48075");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02716,0.03511,0.05877,0.13396,0.39135,1.24123,4.01517");
+	}
+      }
+    }
+    pin("pready") {
+      direction : output;
+      capacitance : 0.0012;
+    }
+    pin("psel") {
+      direction : input;
+      capacitance : 0.0035;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.96621");
+	}
+	fall_constraint(scalar) {
+          values("-0.49945");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("3.94731");
+	}
+	fall_constraint(scalar) {
+          values("3.07771");
+	}
+      }
+    }
+    pin("pwrite") {
+      direction : input;
+      capacitance : 0.0040;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.34639");
+	}
+	fall_constraint(scalar) {
+          values("-0.54516");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("3.83672");
+	}
+	fall_constraint(scalar) {
+          values("3.15857");
+	}
+      }
+    }
+    pin("rst_n") {
+      direction : input;
+      capacitance : 0.0056;
+    }
+    pin("s_axis_tlast") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.42466");
+	}
+	fall_constraint(scalar) {
+          values("-0.35569");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.51471");
+	}
+	fall_constraint(scalar) {
+          values("1.29907");
+	}
+      }
+    }
+    pin("s_axis_tready") {
+      direction : output;
+      capacitance : 0.0008;
+      timing() {
+        related_pin : "s_axis_tuser[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00181,  0.00654,  0.02365,  0.08552,  0.30928,  1.11848");
+          values("4.80898,4.81806,4.84321,4.90967,5.11032,5.81780,8.37195");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00181,  0.00654,  0.02365,  0.08552,  0.30928,  1.11848");
+          values("0.03927,0.04588,0.06710,0.13828,0.40707,1.40262,4.99598");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00181,  0.00654,  0.02365,  0.08552,  0.30928,  1.11848");
+          values("5.28949,5.29721,5.31946,5.37550,5.53186,6.06791,7.99341");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00181,  0.00654,  0.02365,  0.08552,  0.30928,  1.11848");
+          values("0.03436,0.03975,0.05692,0.10971,0.30107,1.02089,3.64125");
+	}
+      }
+    }
+    pin("s_axis_tvalid") {
+      direction : input;
+      capacitance : 0.0031;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.43578");
+	}
+	fall_constraint(scalar) {
+          values("-0.43348");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("7.67004");
+	}
+	fall_constraint(scalar) {
+          values("6.17178");
+	}
+      }
+    }
+    pin("scan_en") {
+      direction : input;
+      capacitance : 0.0104;
+    }
+    pin("test_mode") {
+      direction : input;
+      capacitance : 0.0056;
+    }
+    bus("gmii_rxd") {
+      bus_type : gmii_rxd;
+      direction : input;
+      capacitance : 0.0000;
+    pin("gmii_rxd[7]") {
+      direction : input;
+      capacitance : 0.0110;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-1.01506");
+	}
+	fall_constraint(scalar) {
+          values("-1.24309");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.07601");
+	}
+	fall_constraint(scalar) {
+          values("1.42864");
+	}
+      }
+    }
+    pin("gmii_rxd[6]") {
+      direction : input;
+      capacitance : 0.0093;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.98499");
+	}
+	fall_constraint(scalar) {
+          values("-1.22088");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.04592");
+	}
+	fall_constraint(scalar) {
+          values("1.40639");
+	}
+      }
+    }
+    pin("gmii_rxd[5]") {
+      direction : input;
+      capacitance : 0.0092;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.99161");
+	}
+	fall_constraint(scalar) {
+          values("-1.22874");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.05268");
+	}
+	fall_constraint(scalar) {
+          values("1.41448");
+	}
+      }
+    }
+    pin("gmii_rxd[4]") {
+      direction : input;
+      capacitance : 0.0090;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.98424");
+	}
+	fall_constraint(scalar) {
+          values("-1.22287");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.04524");
+	}
+	fall_constraint(scalar) {
+          values("1.40851");
+	}
+      }
+    }
+    pin("gmii_rxd[3]") {
+      direction : input;
+      capacitance : 0.0090;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.97889");
+	}
+	fall_constraint(scalar) {
+          values("-1.21842");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.03996");
+	}
+	fall_constraint(scalar) {
+          values("1.40416");
+	}
+      }
+    }
+    pin("gmii_rxd[2]") {
+      direction : input;
+      capacitance : 0.0091;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.99403");
+	}
+	fall_constraint(scalar) {
+          values("-1.22896");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.05493");
+	}
+	fall_constraint(scalar) {
+          values("1.41444");
+	}
+      }
+    }
+    pin("gmii_rxd[1]") {
+      direction : input;
+      capacitance : 0.0093;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-1.00963");
+	}
+	fall_constraint(scalar) {
+          values("-1.24085");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.07053");
+	}
+	fall_constraint(scalar) {
+          values("1.42630");
+	}
+      }
+    }
+    pin("gmii_rxd[0]") {
+      direction : input;
+      capacitance : 0.0207;
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-1.08768");
+	}
+	fall_constraint(scalar) {
+          values("-1.28849");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.14874");
+	}
+	fall_constraint(scalar) {
+          values("1.47423");
+	}
+      }
+    }
+    }
+    bus("gmii_txd") {
+      bus_type : gmii_txd;
+      direction : output;
+      capacitance : 0.0000;
+    pin("gmii_txd[7]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.84801,5.85859,5.88602,5.95913,6.18575,6.92691,9.33896");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03025,0.03949,0.06810,0.16293,0.48639,1.54920,5.00826");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.77782,5.78770,5.81335,5.87800,6.07082,6.69964,8.74685");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05841,0.13394,0.39165,1.24487,4.01486");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.79436,5.80495,5.83238,5.90548,6.13211,6.87327,9.28532");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03025,0.03949,0.06810,0.16293,0.48639,1.54920,5.00826");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.72417,5.73405,5.75970,5.82436,6.01717,6.64600,8.69321");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05841,0.13394,0.39165,1.24487,4.01486");
+	}
+      }
+    }
+    pin("gmii_txd[6]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.74264,5.75322,5.78065,5.85376,6.08039,6.82153,9.23361");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03025,0.03950,0.06810,0.16294,0.48640,1.54921,5.00806");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.68843,5.69830,5.72396,5.78860,5.98142,6.61025,8.65729");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05840,0.13394,0.39166,1.24487,4.01476");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.68900,5.69958,5.72701,5.80011,6.02675,6.76788,9.17997");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03025,0.03950,0.06810,0.16294,0.48640,1.54921,5.00806");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.63478,5.64466,5.67031,5.73496,5.92777,6.55661,8.60364");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05840,0.13394,0.39166,1.24487,4.01476");
+	}
+      }
+    }
+    pin("gmii_txd[5]") {
+      direction : output;
+      capacitance : 0.0010;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("6.30724,6.31782,6.34525,6.41836,6.64499,7.38614,9.79820");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03025,0.03949,0.06810,0.16294,0.48639,1.54920,5.00820");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.98587,5.99574,6.02141,6.08603,6.27884,6.90770,8.95433");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05838,0.13394,0.39168,1.24488,4.01452");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("6.25360,6.26418,6.29161,6.36472,6.59134,7.33250,9.74456");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03025,0.03949,0.06810,0.16294,0.48639,1.54920,5.00820");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.93223,5.94209,5.96776,6.03239,6.22520,6.85405,8.90069");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05838,0.13394,0.39168,1.24488,4.01452");
+	}
+      }
+    }
+    pin("gmii_txd[4]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.69866,5.70923,5.73668,5.80978,6.03644,6.77749,9.18968");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03023,0.03950,0.06808,0.16298,0.48643,1.54925,5.00741");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.58946,5.59931,5.62500,5.68960,5.88241,6.51129,8.55750");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05836,0.13394,0.39171,1.24490,4.01427");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.64502,5.65558,5.68303,5.75613,5.98279,6.72384,9.13603");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03023,0.03950,0.06808,0.16298,0.48643,1.54925,5.00741");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.53582,5.54567,5.57135,5.63596,5.82877,6.45764,8.50385");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05836,0.13394,0.39171,1.24490,4.01427");
+	}
+      }
+    }
+    pin("gmii_txd[3]") {
+      direction : output;
+      capacitance : 0.0010;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.63399,5.64455,5.67200,5.74511,5.97176,6.71281,9.12500");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03023,0.03950,0.06808,0.16298,0.48643,1.54925,5.00744");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.45211,5.46196,5.48764,5.55225,5.74505,6.37393,8.42015");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05836,0.13394,0.39171,1.24490,4.01428");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.58034,5.59091,5.61836,5.69146,5.91812,6.65917,9.07136");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03023,0.03950,0.06808,0.16298,0.48643,1.54925,5.00744");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.39846,5.40831,5.43400,5.49860,5.69141,6.32029,8.36651");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05836,0.13394,0.39171,1.24490,4.01428");
+	}
+      }
+    }
+    pin("gmii_txd[2]") {
+      direction : output;
+      capacitance : 0.0009;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.79030,5.79792,5.82049,5.88197,6.07794,6.79123,9.35237");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03575,0.04184,0.06148,0.13046,0.39626,1.39299,5.00316");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.74145,5.74818,5.76698,5.81204,5.92406,6.28068,7.56670");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03374,0.03782,0.05085,0.08769,0.21048,0.68653,2.45082");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.73665,5.74427,5.76684,5.82832,6.02429,6.73759,9.29873");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03575,0.04184,0.06148,0.13046,0.39626,1.39299,5.00316");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.68781,5.69453,5.71333,5.75840,5.87042,6.22704,7.51306");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03374,0.03782,0.05085,0.08769,0.21048,0.68653,2.45082");
+	}
+      }
+    }
+    pin("gmii_txd[1]") {
+      direction : output;
+      capacitance : 0.0008;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.64042,5.64760,5.66932,5.73003,5.92593,6.64061,9.19626");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03283,0.03896,0.05885,0.12886,0.39610,1.39382,4.99825");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.65401,5.66074,5.67954,5.72462,5.83650,6.19301,7.47934");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03377,0.03780,0.05069,0.08771,0.21058,0.68622,2.44983");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.58677,5.59395,5.61567,5.67638,5.87228,6.58696,9.14261");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03283,0.03896,0.05885,0.12886,0.39610,1.39382,4.99825");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.60036,5.60709,5.62590,5.67097,5.78286,6.13937,7.42569");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03377,0.03780,0.05069,0.08771,0.21058,0.68622,2.44983");
+	}
+      }
+    }
+    pin("gmii_txd[0]") {
+      direction : output;
+      capacitance : 0.0009;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.84045,5.84764,5.86936,5.93008,6.12599,6.84019,9.39648");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03282,0.03894,0.05883,0.12885,0.39611,1.39372,4.99866");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.78563,5.79236,5.81117,5.85624,5.96810,6.32459,7.61097");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03377,0.03779,0.05066,0.08772,0.21060,0.68617,2.44965");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.78681,5.79400,5.81572,5.87643,6.07235,6.78655,9.34283");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03282,0.03894,0.05883,0.12885,0.39611,1.39372,4.99866");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("5.73198,5.73871,5.75752,5.80259,5.91446,6.27095,7.55733");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00183,  0.00668,  0.02442,  0.08925,  0.32624,  1.19248");
+          values("0.03377,0.03779,0.05066,0.08772,0.21060,0.68617,2.44965");
+	}
+      }
+    }
+    }
+    bus("m_axis_tdata") {
+      bus_type : m_axis_tdata;
+      direction : output;
+      capacitance : 0.0000;
+    pin("m_axis_tdata[31]") {
+      direction : output;
+      capacitance : 0.0014;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.08994,4.10050,4.12795,4.20106,4.42773,5.16874,7.58097");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03023,0.03951,0.06807,0.16299,0.48645,1.54927,5.00715");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.13396,4.14383,4.16949,4.23413,4.42694,5.05579,7.10258");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05839,0.13394,0.39168,1.24488,4.01462");
+	}
+      }
+    }
+    pin("m_axis_tdata[30]") {
+      direction : output;
+      capacitance : 0.0014;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.21707,4.22861,4.25695,4.33116,4.55800,5.29403,7.70205");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03476,0.04383,0.07177,0.16499,0.48604,1.54512,4.99581");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.18844,4.19833,4.22340,4.28848,4.48199,5.11225,7.16271");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02728,0.03522,0.05881,0.13399,0.39136,1.23906,4.01321");
+	}
+      }
+    }
+    pin("m_axis_tdata[29]") {
+      direction : output;
+      capacitance : 0.0014;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.25976,4.27155,4.30021,4.37465,4.60142,5.33768,7.74556");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03582,0.04487,0.07260,0.16548,0.48604,1.54505,4.99679");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.21516,4.22508,4.25024,4.31541,4.50901,5.13947,7.18975");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02760,0.03552,0.05909,0.13418,0.39140,1.23878,4.01278");
+	}
+      }
+    }
+    pin("m_axis_tdata[28]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.35292,4.36525,4.39462,4.46955,4.69617,5.43291,7.84050");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03813,0.04712,0.07440,0.16654,0.48603,1.54488,4.99892");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.27024,4.28033,4.30585,4.37125,4.56498,5.19570,7.24599");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02853,0.03642,0.05995,0.13478,0.39150,1.23917,4.01258");
+	}
+      }
+    }
+    pin("m_axis_tdata[27]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.43600,4.44874,4.47867,4.55399,4.78048,5.51760,7.92496");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03992,0.04886,0.07579,0.16737,0.48602,1.54475,5.00057");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.32310,4.33334,4.35918,4.42478,4.61863,5.24957,7.29987");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02934,0.03721,0.06070,0.13530,0.39160,1.23951,4.01241");
+	}
+      }
+    }
+    pin("m_axis_tdata[26]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.41906,4.43186,4.46187,4.53724,4.76372,5.50089,7.90822");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04018,0.04911,0.07599,0.16749,0.48602,1.54473,5.00081");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.30563,4.31589,4.34177,4.40740,4.60126,5.23222,7.28252");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02944,0.03731,0.06079,0.13537,0.39161,1.23956,4.01239");
+	}
+      }
+    }
+    pin("m_axis_tdata[25]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.51720,4.53065,4.56158,4.63765,4.86403,5.60162,8.00885");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04298,0.05186,0.07826,0.16885,0.48607,1.54452,5.00308");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.35979,4.37027,4.39666,4.46260,4.65664,5.28796,7.33827");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03071,0.03854,0.06197,0.13619,0.39175,1.24010,4.01211");
+	}
+      }
+    }
+    pin("m_axis_tdata[24]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.32434,4.33491,4.36236,4.43546,4.66211,5.40319,7.81534");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03024,0.03950,0.06809,0.16296,0.48642,1.54924,5.00767");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.41620,4.42608,4.45174,4.51639,4.70920,5.33803,7.38524");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05841,0.13394,0.39165,1.24487,4.01486");
+	}
+      }
+    }
+    pin("m_axis_tdata[23]") {
+      direction : output;
+      capacitance : 0.0014;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.31498,4.32555,4.35300,4.42610,4.65275,5.39383,7.80598");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03024,0.03950,0.06809,0.16296,0.48642,1.54923,5.00769");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.41034,4.42023,4.44588,4.51053,4.70334,5.33217,7.37941");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05841,0.13394,0.39165,1.24487,4.01488");
+	}
+      }
+    }
+    pin("m_axis_tdata[22]") {
+      direction : output;
+      capacitance : 0.0018;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.46002,4.47059,4.49803,4.57113,4.79778,5.53887,7.95101");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03024,0.03950,0.06809,0.16296,0.48641,1.54923,5.00777");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.50738,4.51726,4.54291,4.60756,4.80037,5.42921,7.47624");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05840,0.13394,0.39166,1.24487,4.01476");
+	}
+      }
+    }
+    pin("m_axis_tdata[21]") {
+      direction : output;
+      capacitance : 0.0017;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.42965,4.44248,4.47252,4.54792,4.77439,5.51159,7.91890");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04030,0.04923,0.07608,0.16754,0.48602,1.54472,5.00092");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.37634,4.38701,4.41382,4.48004,4.67423,5.30583,7.35616");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03178,0.03958,0.06296,0.13687,0.39188,1.24055,4.01188");
+	}
+      }
+    }
+    pin("m_axis_tdata[20]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.42440,4.43708,4.46693,4.54220,4.76871,5.50577,7.91317");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03967,0.04861,0.07559,0.16725,0.48602,1.54477,5.00034");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.37490,4.38551,4.41218,4.47830,4.67244,5.30395,7.35427");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03142,0.03923,0.06263,0.13664,0.39183,1.24040,4.01196");
+	}
+      }
+    }
+    pin("m_axis_tdata[19]") {
+      direction : output;
+      capacitance : 0.0022;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.48728,4.50042,4.53087,4.60656,4.83293,5.57042,7.97756");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04163,0.05052,0.07712,0.16816,0.48601,1.54462,5.00214");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.42246,4.43328,4.46043,4.52685,4.72116,5.35300,7.40334");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03263,0.04040,0.06375,0.13742,0.39197,1.24090,4.01170");
+	}
+      }
+    }
+    pin("m_axis_tdata[18]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.49857,4.51181,4.54240,4.61817,4.84452,5.58209,7.98918");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04206,0.05094,0.07745,0.16835,0.48601,1.54459,5.00254");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.43027,4.44113,4.46837,4.53485,4.72919,5.36109,7.41143");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03286,0.04062,0.06396,0.13756,0.39200,1.24100,4.01165");
+	}
+      }
+    }
+    pin("m_axis_tdata[17]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.58967,4.60332,4.63465,4.71106,4.93754,5.67502,8.08256");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04391,0.05281,0.07914,0.16939,0.48618,1.54445,5.00342");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.50666,4.51773,4.54546,4.61225,4.80676,5.43900,7.48936");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03409,0.04181,0.06509,0.13835,0.39214,1.24152,4.01138");
+	}
+      }
+    }
+    pin("m_axis_tdata[16]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.47845,4.49174,4.52239,4.59822,4.82455,5.56217,7.96923");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04228,0.05115,0.07762,0.16845,0.48601,1.54458,5.00274");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.30714,4.31747,4.34351,4.40924,4.60315,5.23423,7.28454");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02984,0.03770,0.06116,0.13562,0.39165,1.23973,4.01230");
+	}
+      }
+    }
+    pin("m_axis_tdata[15]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.44156,4.45462,4.48498,4.56060,4.78700,5.52442,7.93160");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04132,0.05022,0.07688,0.16801,0.48601,1.54465,5.00186");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.28939,4.29966,4.32558,4.39123,4.58510,5.21608,7.26639");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02952,0.03738,0.06087,0.13542,0.39162,1.23959,4.01237");
+	}
+      }
+    }
+    pin("m_axis_tdata[14]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.29206,4.30429,4.33355,4.40841,4.63505,5.37171,7.77935");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03776,0.04676,0.07411,0.16637,0.48603,1.54490,4.99858");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.17998,4.18998,4.21532,4.28059,4.47425,5.10484,7.15512");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02804,0.03595,0.05950,0.13447,0.39145,1.23897,4.01269");
+	}
+      }
+    }
+    pin("m_axis_tdata[13]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.37761,4.39023,4.42001,4.49522,4.72175,5.45877,7.86619");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03943,0.04838,0.07541,0.16714,0.48602,1.54478,5.00012");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.23036,4.24047,4.26605,4.33148,4.52523,5.15598,7.20627");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02865,0.03655,0.06007,0.13486,0.39152,1.23923,4.01255");
+	}
+      }
+    }
+    pin("m_axis_tdata[12]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.37827,4.39096,4.42082,4.49609,4.72260,5.45967,7.86706");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03970,0.04864,0.07562,0.16727,0.48602,1.54476,5.00037");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.22529,4.23543,4.26105,4.32650,4.52027,5.15104,7.20134");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02876,0.03665,0.06016,0.13493,0.39153,1.23927,4.01253");
+	}
+      }
+    }
+    pin("m_axis_tdata[11]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.33466,4.34719,4.37684,4.45197,4.67852,5.41545,7.82293");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03902,0.04799,0.07509,0.16695,0.48602,1.54481,4.99974");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.20077,4.21087,4.23642,4.30183,4.49556,5.12629,7.17658");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02858,0.03647,0.06000,0.13482,0.39151,1.23919,4.01257");
+	}
+      }
+    }
+    pin("m_axis_tdata[10]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.41014,4.42306,4.45324,4.52874,4.75517,5.49247,7.89972");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04074,0.04965,0.07642,0.16774,0.48601,1.54469,5.00132");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.24099,4.25121,4.27703,4.34260,4.53643,5.16735,7.21765");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02925,0.03712,0.06062,0.13524,0.39158,1.23948,4.01243");
+	}
+      }
+    }
+    pin("m_axis_tdata[9]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.47367,4.48715,4.51816,4.59429,4.82069,5.55825,7.96554");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04315,0.05203,0.07842,0.16895,0.48609,1.54451,5.00314");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.29867,4.30923,4.33582,4.40188,4.59599,5.22744,7.27776");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03120,0.03901,0.06242,0.13650,0.39181,1.24030,4.01201");
+	}
+      }
+    }
+    pin("m_axis_tdata[8]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.34231,4.35493,4.38471,4.45992,4.68645,5.42346,7.83089");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03943,0.04838,0.07541,0.16714,0.48602,1.54478,5.00012");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.21544,4.22565,4.25142,4.31698,4.51080,5.14169,7.19199");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02916,0.03704,0.06054,0.13519,0.39157,1.23944,4.01245");
+	}
+      }
+    }
+    pin("m_axis_tdata[7]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.44928,4.46250,4.49305,4.56880,4.79516,5.53271,7.93981");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.04195,0.05083,0.07737,0.16830,0.48601,1.54460,5.00244");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.26740,4.27776,4.30388,4.36965,4.56359,5.19471,7.24502");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03001,0.03787,0.06133,0.13574,0.39167,1.23980,4.01226");
+	}
+      }
+    }
+    pin("m_axis_tdata[6]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.45507,4.46660,4.49493,4.56914,4.79598,5.53201,7.94003");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03474,0.04381,0.07176,0.16498,0.48604,1.54512,4.99579");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.42840,4.43839,4.46369,4.52895,4.72260,5.35316,7.40344");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02796,0.03587,0.05942,0.13442,0.39144,1.23893,4.01271");
+	}
+      }
+    }
+    pin("m_axis_tdata[5]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.42765,4.43885,4.46675,4.54065,4.76759,5.50332,7.91152");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03332,0.04244,0.07066,0.16433,0.48605,1.54523,4.99449");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.40162,4.41151,4.43658,4.50166,4.69516,5.32542,7.37589");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02728,0.03522,0.05881,0.13399,0.39136,1.23909,4.01324");
+	}
+      }
+    }
+    pin("m_axis_tdata[4]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.41831,4.42932,4.45696,4.53068,4.75768,5.49324,7.90154");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03249,0.04163,0.07001,0.16394,0.48606,1.54529,4.99372");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.37931,4.38924,4.41440,4.47944,4.67280,5.30265,7.35371");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02721,0.03515,0.05878,0.13397,0.39136,1.24039,4.01442");
+	}
+      }
+    }
+    pin("m_axis_tdata[3]") {
+      direction : output;
+      capacitance : 0.0015;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.52748,4.53814,4.56532,4.63872,4.86581,5.60105,8.00955");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03098,0.04016,0.06883,0.16324,0.48606,1.54540,4.99233");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.47582,4.48579,4.51106,4.57606,4.76924,5.39864,7.45038");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02713,0.03508,0.05876,0.13395,0.39135,1.24188,4.01577");
+	}
+      }
+    }
+    pin("m_axis_tdata[2]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.75158,4.76221,4.78955,4.86269,5.08925,5.83025,8.24159");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03035,0.03950,0.06820,0.16282,0.48623,1.54874,5.00937");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.01944,5.02939,5.05496,5.11973,5.31256,5.94127,7.99090");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02694,0.03496,0.05853,0.13393,0.39152,1.24479,4.01630");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.87020,4.88083,4.90817,4.98131,5.20787,5.94887,8.36021");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03035,0.03950,0.06820,0.16282,0.48623,1.54874,5.00937");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.10311,5.11306,5.13863,5.20340,5.39623,6.02494,8.07457");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02694,0.03496,0.05853,0.13393,0.39152,1.24479,4.01630");
+	}
+      }
+    }
+    pin("m_axis_tdata[1]") {
+      direction : output;
+      capacitance : 0.0015;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.55937,5.57001,5.59734,5.67048,5.89705,6.63801,9.04933");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03035,0.03951,0.06821,0.16282,0.48623,1.54871,5.00926");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.66984,5.67980,5.70536,5.77014,5.96297,6.59167,8.64161");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02694,0.03496,0.05855,0.13393,0.39151,1.24478,4.01649");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.50573,5.51636,5.54370,5.61684,5.84341,6.58436,8.99569");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03035,0.03951,0.06821,0.16282,0.48623,1.54871,5.00926");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.61619,5.62615,5.65171,5.71650,5.90933,6.53802,8.58796");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02694,0.03496,0.05855,0.13393,0.39151,1.24478,4.01649");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.03152,5.04215,5.06949,5.14262,5.36919,6.11015,8.52148");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03035,0.03951,0.06821,0.16282,0.48623,1.54871,5.00926");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.16790,5.17785,5.20342,5.26820,5.46103,6.08973,8.13966");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02694,0.03496,0.05855,0.13393,0.39151,1.24478,4.01649");
+	}
+      }
+    }
+    pin("m_axis_tdata[0]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.43489,5.44551,5.47289,5.54600,5.77254,6.51398,8.92569");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03030,0.03947,0.06815,0.16282,0.48628,1.54908,5.01032");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.52757,5.53747,5.56310,5.62779,5.82061,6.44940,8.49743");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02692,0.03497,0.05845,0.13393,0.39161,1.24484,4.01535");
+	}
+      }
+    }
+    }
+    bus("m_axis_tkeep") {
+      bus_type : m_axis_tkeep;
+      direction : output;
+      capacitance : 0.0000;
+    pin("m_axis_tkeep[3]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.24328,5.25390,5.28115,5.35436,5.58114,6.31991,8.73018");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03050,0.03966,0.06837,0.16294,0.48617,1.54747,5.00277");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("7.02729,7.03732,7.06280,7.12770,7.32055,7.94913,10.00145");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02697,0.03495,0.05867,0.13392,0.39138,1.24471,4.01790");
+	}
+      }
+    }
+    pin("m_axis_tkeep[2]") {
+      direction : output;
+      capacitance : 0.0017;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.22919,5.23983,5.26719,5.34031,5.56683,6.30823,8.71977");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03032,0.03948,0.06817,0.16280,0.48624,1.54897,5.01057");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("7.03002,7.04005,7.06549,7.13043,7.32332,7.95197,10.00483");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02699,0.03496,0.05871,0.13392,0.39134,1.24436,4.01801");
+	}
+      }
+    }
+    pin("m_axis_tkeep[1]") {
+      direction : output;
+      capacitance : 0.0015;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.31249,5.32311,5.35038,5.42358,5.65032,6.38946,8.79991");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03047,0.03964,0.06834,0.16292,0.48618,1.54768,5.00388");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("7.20223,7.21214,7.23726,7.30232,7.49575,8.12580,10.17657");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02724,0.03518,0.05880,0.13398,0.39136,1.23974,4.01383");
+	}
+      }
+    }
+    pin("m_axis_tkeep[0]") {
+      direction : output;
+      capacitance : 0.0013;
+    }
+    }
+    bus("m_axis_tuser") {
+      bus_type : m_axis_tuser;
+      direction : output;
+      capacitance : 0.0000;
+    pin("m_axis_tuser[7]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.11553,4.12609,4.15355,4.22665,4.45332,5.19434,7.60656");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03023,0.03951,0.06808,0.16299,0.48644,1.54926,5.00721");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.24667,4.25655,4.28221,4.34685,4.53966,5.16850,7.21544");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05840,0.13394,0.39167,1.24488,4.01471");
+	}
+      }
+    }
+    pin("m_axis_tuser[6]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.96009,3.97069,3.99781,4.07114,4.29821,5.03384,7.44258");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03071,0.03989,0.06861,0.16311,0.48608,1.54567,4.99342");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("4.00261,4.01259,4.03789,4.10288,4.29600,4.92524,6.97722");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02710,0.03505,0.05875,0.13394,0.39135,1.24241,4.01625");
+	}
+      }
+    }
+    pin("m_axis_tuser[5]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.90310,3.91372,3.94096,4.01418,4.24097,4.97965,7.38987");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03050,0.03967,0.06838,0.16294,0.48617,1.54741,5.00249");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.98091,3.99093,4.01633,4.08128,4.27424,4.90304,6.95566");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02702,0.03499,0.05872,0.13392,0.39134,1.24383,4.01753");
+	}
+      }
+    }
+    pin("m_axis_tuser[4]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.86495,3.87558,3.90285,3.97604,4.20277,4.94207,7.35260");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03046,0.03963,0.06833,0.16291,0.48618,1.54777,5.00435");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.94781,3.95784,3.98326,4.04820,4.24112,4.86982,6.92260");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02700,0.03497,0.05872,0.13392,0.39134,1.24418,4.01785");
+	}
+      }
+    }
+    pin("m_axis_tuser[3]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.82859,3.83916,3.86661,3.93971,4.16637,4.90741,7.31961");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03023,0.03950,0.06808,0.16298,0.48644,1.54925,5.00736");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.93604,3.94592,3.97157,4.03623,4.22904,4.85787,6.90512");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02691,0.03497,0.05841,0.13394,0.39165,1.24487,4.01489");
+	}
+      }
+    }
+    pin("m_axis_tuser[2]") {
+      direction : output;
+      capacitance : 0.0010;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.78502,3.79557,3.82304,3.89614,4.12282,4.86379,7.27608");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03022,0.03951,0.06807,0.16301,0.48646,1.54928,5.00686");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.89900,3.90887,3.93453,3.99916,4.19198,4.82082,6.86767");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05839,0.13394,0.39167,1.24488,4.01465");
+	}
+      }
+    }
+    pin("m_axis_tuser[1]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.85734,3.86789,3.89536,3.96846,4.19515,4.93610,7.34841");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03022,0.03951,0.06806,0.16302,0.48647,1.54929,5.00670");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.95986,3.96973,3.99540,4.06002,4.25284,4.88169,6.92837");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02690,0.03498,0.05838,0.13394,0.39168,1.24488,4.01455");
+	}
+      }
+    }
+    pin("m_axis_tuser[0]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.79196,3.80255,3.82997,3.90307,4.12967,4.87092,7.28287");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03027,0.03949,0.06812,0.16290,0.48635,1.54916,5.00892");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("3.90099,3.91091,3.93651,4.00123,4.19406,4.82282,6.87143");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02692,0.03497,0.05848,0.13393,0.39158,1.24482,4.01570");
+	}
+      }
+    }
+    }
+    bus("paddr") {
+      bus_type : paddr;
+      direction : input;
+      capacitance : 0.0000;
+    pin("paddr[7]") {
+      direction : input;
+      capacitance : 0.0050;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-1.14641");
+	}
+	fall_constraint(scalar) {
+          values("-0.88002");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("6.63086");
+	}
+	fall_constraint(scalar) {
+          values("6.44535");
+	}
+      }
+    }
+    pin("paddr[6]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.83498");
+	}
+	fall_constraint(scalar) {
+          values("-0.56758");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("6.54087");
+	}
+	fall_constraint(scalar) {
+          values("6.03973");
+	}
+      }
+    }
+    pin("paddr[5]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.27920");
+	}
+	fall_constraint(scalar) {
+          values("-0.50660");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("6.23472");
+	}
+	fall_constraint(scalar) {
+          values("6.06052");
+	}
+      }
+    }
+    pin("paddr[4]") {
+      direction : input;
+      capacitance : 0.0039;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.39207");
+	}
+	fall_constraint(scalar) {
+          values("-1.04541");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("6.33850");
+	}
+	fall_constraint(scalar) {
+          values("6.41311");
+	}
+      }
+    }
+    pin("paddr[3]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.65734");
+	}
+	fall_constraint(scalar) {
+          values("-0.70818");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("6.58622");
+	}
+	fall_constraint(scalar) {
+          values("6.48870");
+	}
+      }
+    }
+    pin("paddr[2]") {
+      direction : input;
+      capacitance : 0.0039;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.57779");
+	}
+	fall_constraint(scalar) {
+          values("-0.79722");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("6.68690");
+	}
+	fall_constraint(scalar) {
+          values("6.61986");
+	}
+      }
+    }
+    pin("paddr[1]") {
+      direction : input;
+      capacitance : 0.0038;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.50695");
+	}
+	fall_constraint(scalar) {
+          values("-0.75931");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("7.65222");
+	}
+	fall_constraint(scalar) {
+          values("6.92073");
+	}
+      }
+    }
+    pin("paddr[0]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.69527");
+	}
+	fall_constraint(scalar) {
+          values("-0.65227");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("7.41874");
+	}
+	fall_constraint(scalar) {
+          values("7.12453");
+	}
+      }
+    }
+    }
+    bus("prdata") {
+      bus_type : prdata;
+      direction : output;
+      capacitance : 0.0000;
+    pin("prdata[7]") {
+      direction : output;
+      capacitance : 0.0014;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.32105,5.33169,5.35904,5.43216,5.65871,6.39991,8.81135");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03034,0.03949,0.06819,0.16281,0.48624,1.54885,5.00998");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.60732,5.61727,5.64284,5.70760,5.90043,6.52915,8.57863");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02693,0.03496,0.05853,0.13393,0.39153,1.24480,4.01621");
+	}
+      }
+    }
+    pin("prdata[6]") {
+      direction : output;
+      capacitance : 0.0032;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.45490,5.46553,5.49279,5.56599,5.79272,6.53193,8.94241");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03047,0.03963,0.06834,0.16292,0.48618,1.54772,5.00407");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.66825,5.67829,5.70374,5.76867,5.96155,6.59017,8.64308");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02699,0.03495,0.05871,0.13392,0.39134,1.24446,4.01810");
+	}
+      }
+    }
+    pin("prdata[5]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.28268,5.29332,5.32065,5.39379,5.62036,6.36128,8.77259");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03035,0.03951,0.06821,0.16282,0.48623,1.54869,5.00915");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.55912,5.56907,5.59464,5.65941,5.85224,6.48095,8.53068");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02694,0.03496,0.05854,0.13393,0.39152,1.24479,4.01636");
+	}
+      }
+    }
+    pin("prdata[4]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.32473,5.33537,5.36271,5.43584,5.66239,6.40354,8.81496");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03034,0.03949,0.06819,0.16281,0.48624,1.54882,5.00982");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.58935,5.59929,5.62487,5.68963,5.88246,6.51118,8.56074");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02693,0.03496,0.05853,0.13393,0.39153,1.24480,4.01626");
+	}
+      }
+    }
+    pin("prdata[3]") {
+      direction : output;
+      capacitance : 0.0013;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.29431,5.30494,5.33229,5.40542,5.63196,6.37324,8.78473");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03033,0.03948,0.06818,0.16280,0.48624,1.54890,5.01023");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.56172,5.57166,5.59725,5.66199,5.85482,6.48355,8.53275");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02693,0.03496,0.05851,0.13393,0.39155,1.24481,4.01605");
+	}
+      }
+    }
+    pin("prdata[2]") {
+      direction : output;
+      capacitance : 0.0018;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.19200,5.20263,5.22995,5.30310,5.52973,6.27011,8.68116");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03039,0.03955,0.06825,0.16285,0.48621,1.54839,5.00754");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.50785,5.51784,5.54336,5.60820,5.80105,6.42968,8.48090");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.02695,0.03495,0.05862,0.13392,0.39144,1.24475,4.01725");
+	}
+      }
+    }
+    pin("prdata[1]") {
+      direction : output;
+      capacitance : 0.0014;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.48341,5.49548,5.52453,5.59923,5.82592,6.56244,8.97016");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03706,0.04607,0.07356,0.16605,0.48603,1.54496,4.99793");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("6.27273,6.28317,6.30949,6.37538,6.56939,7.20065,9.25097");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03051,0.03835,0.06179,0.13606,0.39173,1.24001,4.01215");
+	}
+      }
+    }
+    pin("prdata[0]") {
+      direction : output;
+      capacitance : 0.0014;
+      timing() {
+        related_pin : "clk";
+        timing_type : rising_edge;
+	cell_rise(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("5.74474,5.75705,5.78640,5.86132,6.08794,6.82467,9.23227");
+	}
+	rise_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03807,0.04705,0.07435,0.16651,0.48603,1.54488,4.99886");
+	}
+	cell_fall(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("6.47737,6.48793,6.51451,6.58058,6.77468,7.40613,9.45645");
+	}
+	fall_transition(template_1) {
+          index_1("0.00050,  0.00164,  0.00535,  0.01750,  0.05725,  0.18729,  0.61265");
+          values("0.03119,0.03900,0.06241,0.13649,0.39181,1.24030,4.01201");
+	}
+      }
+    }
+    }
+    bus("pwdata") {
+      bus_type : pwdata;
+      direction : input;
+      capacitance : 0.0000;
+    pin("pwdata[7]") {
+      direction : input;
+      capacitance : 0.0043;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.58754");
+	}
+	fall_constraint(scalar) {
+          values("-0.66009");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.99110");
+	}
+	fall_constraint(scalar) {
+          values("2.98725");
+	}
+      }
+    }
+    pin("pwdata[6]") {
+      direction : input;
+      capacitance : 0.0050;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.34986");
+	}
+	fall_constraint(scalar) {
+          values("-0.69109");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("2.27748");
+	}
+	fall_constraint(scalar) {
+          values("3.29211");
+	}
+      }
+    }
+    pin("pwdata[5]") {
+      direction : input;
+      capacitance : 0.0043;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.43460");
+	}
+	fall_constraint(scalar) {
+          values("-0.53983");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.70868");
+	}
+	fall_constraint(scalar) {
+          values("2.53874");
+	}
+      }
+    }
+    pin("pwdata[4]") {
+      direction : input;
+      capacitance : 0.0039;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.47731");
+	}
+	fall_constraint(scalar) {
+          values("-0.57015");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.79547");
+	}
+	fall_constraint(scalar) {
+          values("2.65386");
+	}
+      }
+    }
+    pin("pwdata[3]") {
+      direction : input;
+      capacitance : 0.0044;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.23309");
+	}
+	fall_constraint(scalar) {
+          values("-0.57595");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.64757");
+	}
+	fall_constraint(scalar) {
+          values("2.50726");
+	}
+      }
+    }
+    pin("pwdata[2]") {
+      direction : input;
+      capacitance : 0.0061;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.39111");
+	}
+	fall_constraint(scalar) {
+          values("-0.51933");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("1.75391");
+	}
+	fall_constraint(scalar) {
+          values("2.74588");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.79643");
+	}
+	fall_constraint(scalar) {
+          values("-0.88813");
+	}
+      }
+      timing() {
+        related_pin : "gmii_rx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("0.94931");
+	}
+	fall_constraint(scalar) {
+          values("1.22286");
+	}
+      }
+    }
+    pin("pwdata[1]") {
+      direction : input;
+      capacitance : 0.0049;
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.27633");
+	}
+	fall_constraint(scalar) {
+          values("-0.31603");
+	}
+      }
+      timing() {
+        related_pin : "gmii_tx_clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("0.42949");
+	}
+	fall_constraint(scalar) {
+          values("0.65102");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.32997");
+	}
+	fall_constraint(scalar) {
+          values("-0.36967");
+	}
+      }
+      timing() {
+        related_pin : "clk125";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("0.48313");
+	}
+	fall_constraint(scalar) {
+          values("0.70467");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.43695");
+	}
+	fall_constraint(scalar) {
+          values("-0.81834");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("2.40332");
+	}
+	fall_constraint(scalar) {
+          values("2.97005");
+	}
+      }
+    }
+    pin("pwdata[0]") {
+      direction : input;
+      capacitance : 0.0056;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.38446");
+	}
+	fall_constraint(scalar) {
+          values("-0.53392");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("3.22247");
+	}
+	fall_constraint(scalar) {
+          values("3.07345");
+	}
+      }
+    }
+    }
+    bus("s_axis_tdata") {
+      bus_type : s_axis_tdata;
+      direction : input;
+      capacitance : 0.0000;
+    pin("s_axis_tdata[31]") {
+      direction : input;
+      capacitance : 0.0032;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.62195");
+	}
+	fall_constraint(scalar) {
+          values("-0.59477");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("8.87436");
+	}
+	fall_constraint(scalar) {
+          values("8.90676");
+	}
+      }
+    }
+    pin("s_axis_tdata[30]") {
+      direction : input;
+      capacitance : 0.0035;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.65443");
+	}
+	fall_constraint(scalar) {
+          values("-0.82291");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.02009");
+	}
+	fall_constraint(scalar) {
+          values("8.35251");
+	}
+      }
+    }
+    pin("s_axis_tdata[29]") {
+      direction : input;
+      capacitance : 0.0035;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.54510");
+	}
+	fall_constraint(scalar) {
+          values("-0.50420");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("8.82623");
+	}
+	fall_constraint(scalar) {
+          values("8.79078");
+	}
+      }
+    }
+    pin("s_axis_tdata[28]") {
+      direction : input;
+      capacitance : 0.0031;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.43629");
+	}
+	fall_constraint(scalar) {
+          values("-0.46842");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.60339");
+	}
+	fall_constraint(scalar) {
+          values("9.54386");
+	}
+      }
+    }
+    pin("s_axis_tdata[27]") {
+      direction : input;
+      capacitance : 0.0035;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.81643");
+	}
+	fall_constraint(scalar) {
+          values("-0.92521");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("10.24196");
+	}
+	fall_constraint(scalar) {
+          values("9.32744");
+	}
+      }
+    }
+    pin("s_axis_tdata[26]") {
+      direction : input;
+      capacitance : 0.0031;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.32879");
+	}
+	fall_constraint(scalar) {
+          values("-0.32689");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.77699");
+	}
+	fall_constraint(scalar) {
+          values("9.20919");
+	}
+      }
+    }
+    pin("s_axis_tdata[25]") {
+      direction : input;
+      capacitance : 0.0035;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.58522");
+	}
+	fall_constraint(scalar) {
+          values("-0.56926");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("10.95347");
+	}
+	fall_constraint(scalar) {
+          values("9.57635");
+	}
+      }
+    }
+    pin("s_axis_tdata[24]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.56731");
+	}
+	fall_constraint(scalar) {
+          values("-0.51893");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("10.88628");
+	}
+	fall_constraint(scalar) {
+          values("9.44178");
+	}
+      }
+    }
+    pin("s_axis_tdata[23]") {
+      direction : input;
+      capacitance : 0.0034;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.35432");
+	}
+	fall_constraint(scalar) {
+          values("-0.49826");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("5.93209");
+	}
+	fall_constraint(scalar) {
+          values("5.34339");
+	}
+      }
+    }
+    pin("s_axis_tdata[22]") {
+      direction : input;
+      capacitance : 0.0037;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.61082");
+	}
+	fall_constraint(scalar) {
+          values("-0.51556");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("5.80492");
+	}
+	fall_constraint(scalar) {
+          values("4.55176");
+	}
+      }
+    }
+    pin("s_axis_tdata[21]") {
+      direction : input;
+      capacitance : 0.0034;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.61173");
+	}
+	fall_constraint(scalar) {
+          values("-0.64332");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("5.81897");
+	}
+	fall_constraint(scalar) {
+          values("5.64944");
+	}
+      }
+    }
+    pin("s_axis_tdata[20]") {
+      direction : input;
+      capacitance : 0.0037;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.58353");
+	}
+	fall_constraint(scalar) {
+          values("-0.49210");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("7.57449");
+	}
+	fall_constraint(scalar) {
+          values("6.24580");
+	}
+      }
+    }
+    pin("s_axis_tdata[19]") {
+      direction : input;
+      capacitance : 0.0031;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.64510");
+	}
+	fall_constraint(scalar) {
+          values("-0.64483");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("6.78251");
+	}
+	fall_constraint(scalar) {
+          values("5.12374");
+	}
+      }
+    }
+    pin("s_axis_tdata[18]") {
+      direction : input;
+      capacitance : 0.0038;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.55500");
+	}
+	fall_constraint(scalar) {
+          values("-0.80194");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("7.61712");
+	}
+	fall_constraint(scalar) {
+          values("6.77522");
+	}
+      }
+    }
+    pin("s_axis_tdata[17]") {
+      direction : input;
+      capacitance : 0.0032;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.56622");
+	}
+	fall_constraint(scalar) {
+          values("-0.79630");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("8.58464");
+	}
+	fall_constraint(scalar) {
+          values("8.25914");
+	}
+      }
+    }
+    pin("s_axis_tdata[16]") {
+      direction : input;
+      capacitance : 0.0038;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.55954");
+	}
+	fall_constraint(scalar) {
+          values("-0.54078");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("7.47845");
+	}
+	fall_constraint(scalar) {
+          values("7.37896");
+	}
+      }
+    }
+    pin("s_axis_tdata[15]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.42182");
+	}
+	fall_constraint(scalar) {
+          values("-0.62657");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.43032");
+	}
+	fall_constraint(scalar) {
+          values("9.55794");
+	}
+      }
+    }
+    pin("s_axis_tdata[14]") {
+      direction : input;
+      capacitance : 0.0033;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.54522");
+	}
+	fall_constraint(scalar) {
+          values("-0.61077");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.54139");
+	}
+	fall_constraint(scalar) {
+          values("9.71305");
+	}
+      }
+    }
+    pin("s_axis_tdata[13]") {
+      direction : input;
+      capacitance : 0.0032;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.35041");
+	}
+	fall_constraint(scalar) {
+          values("-0.57249");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("10.37393");
+	}
+	fall_constraint(scalar) {
+          values("10.71863");
+	}
+      }
+    }
+    pin("s_axis_tdata[12]") {
+      direction : input;
+      capacitance : 0.0037;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.45349");
+	}
+	fall_constraint(scalar) {
+          values("-0.50565");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("10.50966");
+	}
+	fall_constraint(scalar) {
+          values("11.05802");
+	}
+      }
+    }
+    pin("s_axis_tdata[11]") {
+      direction : input;
+      capacitance : 0.0031;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.51733");
+	}
+	fall_constraint(scalar) {
+          values("-0.62986");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("11.07521");
+	}
+	fall_constraint(scalar) {
+          values("11.52922");
+	}
+      }
+    }
+    pin("s_axis_tdata[10]") {
+      direction : input;
+      capacitance : 0.0035;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.62570");
+	}
+	fall_constraint(scalar) {
+          values("-0.68326");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("11.06219");
+	}
+	fall_constraint(scalar) {
+          values("11.43322");
+	}
+      }
+    }
+    pin("s_axis_tdata[9]") {
+      direction : input;
+      capacitance : 0.0031;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.50882");
+	}
+	fall_constraint(scalar) {
+          values("-0.58028");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("11.21728");
+	}
+	fall_constraint(scalar) {
+          values("11.51111");
+	}
+      }
+    }
+    pin("s_axis_tdata[8]") {
+      direction : input;
+      capacitance : 0.0031;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.50362");
+	}
+	fall_constraint(scalar) {
+          values("-0.52773");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("11.03403");
+	}
+	fall_constraint(scalar) {
+          values("11.32698");
+	}
+      }
+    }
+    pin("s_axis_tdata[7]") {
+      direction : input;
+      capacitance : 0.0032;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.39847");
+	}
+	fall_constraint(scalar) {
+          values("-0.44517");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("5.88387");
+	}
+	fall_constraint(scalar) {
+          values("5.90953");
+	}
+      }
+    }
+    pin("s_axis_tdata[6]") {
+      direction : input;
+      capacitance : 0.0039;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.44027");
+	}
+	fall_constraint(scalar) {
+          values("-0.67630");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("7.03388");
+	}
+	fall_constraint(scalar) {
+          values("7.09316");
+	}
+      }
+    }
+    pin("s_axis_tdata[5]") {
+      direction : input;
+      capacitance : 0.0045;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.58474");
+	}
+	fall_constraint(scalar) {
+          values("-0.81383");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("8.08749");
+	}
+	fall_constraint(scalar) {
+          values("7.86145");
+	}
+      }
+    }
+    pin("s_axis_tdata[4]") {
+      direction : input;
+      capacitance : 0.0033;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.53002");
+	}
+	fall_constraint(scalar) {
+          values("-0.74295");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("8.83006");
+	}
+	fall_constraint(scalar) {
+          values("8.95285");
+	}
+      }
+    }
+    pin("s_axis_tdata[3]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.45273");
+	}
+	fall_constraint(scalar) {
+          values("-0.64341");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("7.97108");
+	}
+	fall_constraint(scalar) {
+          values("8.14603");
+	}
+      }
+    }
+    pin("s_axis_tdata[2]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.41117");
+	}
+	fall_constraint(scalar) {
+          values("-0.64034");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.55521");
+	}
+	fall_constraint(scalar) {
+          values("9.97283");
+	}
+      }
+    }
+    pin("s_axis_tdata[1]") {
+      direction : input;
+      capacitance : 0.0036;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.45543");
+	}
+	fall_constraint(scalar) {
+          values("-0.62217");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.28440");
+	}
+	fall_constraint(scalar) {
+          values("9.23150");
+	}
+      }
+    }
+    pin("s_axis_tdata[0]") {
+      direction : input;
+      capacitance : 0.0031;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.38936");
+	}
+	fall_constraint(scalar) {
+          values("-0.58047");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.31279");
+	}
+	fall_constraint(scalar) {
+          values("9.36138");
+	}
+      }
+    }
+    }
+    bus("s_axis_tkeep") {
+      bus_type : s_axis_tkeep;
+      direction : input;
+      capacitance : 0.0000;
+    pin("s_axis_tkeep[3]") {
+      direction : input;
+      capacitance : 0.0035;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.43798");
+	}
+	fall_constraint(scalar) {
+          values("-0.44916");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("8.51573");
+	}
+	fall_constraint(scalar) {
+          values("8.35034");
+	}
+      }
+    }
+    pin("s_axis_tkeep[2]") {
+      direction : input;
+      capacitance : 0.0038;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.43061");
+	}
+	fall_constraint(scalar) {
+          values("-0.35353");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.28637");
+	}
+	fall_constraint(scalar) {
+          values("8.62746");
+	}
+      }
+    }
+    pin("s_axis_tkeep[1]") {
+      direction : input;
+      capacitance : 0.0032;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.23617");
+	}
+	fall_constraint(scalar) {
+          values("-0.22230");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("9.26084");
+	}
+	fall_constraint(scalar) {
+          values("8.63088");
+	}
+      }
+    }
+    pin("s_axis_tkeep[0]") {
+      direction : input;
+      capacitance : 0.0000;
+    }
+    }
+    bus("s_axis_tuser") {
+      bus_type : s_axis_tuser;
+      direction : input;
+      capacitance : 0.0000;
+    pin("s_axis_tuser[2]") {
+      direction : input;
+      capacitance : 0.0037;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.23914");
+	}
+	fall_constraint(scalar) {
+          values("-0.65119");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("0.33819");
+	}
+	fall_constraint(scalar) {
+          values("0.94749");
+	}
+      }
+    }
+    pin("s_axis_tuser[1]") {
+      direction : input;
+      capacitance : 0.0032;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.09502");
+	}
+	fall_constraint(scalar) {
+          values("-0.50755");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("0.18895");
+	}
+	fall_constraint(scalar) {
+          values("0.79667");
+	}
+      }
+    }
+    pin("s_axis_tuser[0]") {
+      direction : input;
+      capacitance : 0.0032;
+      timing() {
+        related_pin : "clk";
+        timing_type : hold_rising;
+	rise_constraint(scalar) {
+          values("-0.27928");
+	}
+	fall_constraint(scalar) {
+          values("-0.39178");
+	}
+      }
+      timing() {
+        related_pin : "clk";
+        timing_type : setup_rising;
+	rise_constraint(scalar) {
+          values("8.45452");
+	}
+	fall_constraint(scalar) {
+          values("8.49436");
+	}
+      }
+    }
+    }
+  }
+
+}

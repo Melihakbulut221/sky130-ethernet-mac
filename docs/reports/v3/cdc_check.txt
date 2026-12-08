@@ -1,0 +1,44 @@
+Clock domain crossings and resets, p3n
+
+flip-flops by clock domain: host 2555, rx 710, tx 389
+
+two-flip-flop synchronizers (first stages): 35
+  host -> rx      5
+  host -> tx      9
+  rx -> host      6
+  rx -> tx        3
+  tx -> host      9
+  tx -> rx        3
+
+FIFO memory read in another domain: 4 registers
+  domains      register                      bits  loads   read by
+  host -> tx   u_tx_fifo.mem[*][*]            288     36   tf_rdata[*]
+  rx -> host   u_rx_fifo.mem[*][*]            264     33   r_s0_din[*] rf_rdata[*]
+  rx -> tx     u_pq_fifo.mem[*][*]             64     16   pq_rdata[*]
+  tx -> host   u_vd_fifo.mem[*][*]             12      3   u_txp.vd_rdata[*]
+
+configuration read in another domain: 17 registers
+  domains      register                      bits  loads   read by
+  host -> rx   c_fc_rx                          1      2   u_rx.acc u_rx.pcand
+  host -> rx   c_gmii                           1    226   lpi_rx sfd_tgl u_rx.a_pda[*] u_rx.a_uni[*] ...
+  host -> rx   c_half                           1      2   u_rx.acc u_rx.pcand
+  host -> rx   c_hash                           1      2   u_rx.acc u_rx.filt_ok
+  host -> rx   c_multi                          1      2   u_rx.acc u_rx.filt_ok
+  host -> rx   c_promisc                        1      2   u_rx.acc u_rx.filt_ok
+  host -> rx   ex_addr[*]                     144     24   u_rx.a_x0[*] u_rx.a_x1[*] u_rx.a_x2[*]
+  host -> rx   ex_en[*]                         3      2   u_rx.acc u_rx.filt_ok
+  host -> rx   hash[*]                         64      1   u_rx.m_hash
+  host -> rx   mac_addr[*]                     48      8   u_rx.a_uni[*]
+  host -> tx   c_eee                            1      4   u_tx.state[*]
+  host -> tx   c_fc_tx                          1     30   u_tx.idle_slots[*] u_tx.rf_cnt[*] u_tx.src_pause u_tx.state[*] ...
+  host -> tx   c_gmii                           1    186   gmii_txd[*] ts_rdata[*] ts_tgl u_tx.attempts[*] ...
+  host -> tx   c_half                           1     79   gmii_tx_en gmii_txd[*] u_tx.attempts[*] u_tx.bi[*] ...
+  host -> tx   lpi_idle[*]                      8      1   u_tx.lpi_due
+  host -> tx   lpi_wake[*]                      8      1   u_tx.wake_done
+  host -> tx   mac_addr[*]                     48      8   u_tx.q_byte[*]
+
+resets: 2866 flip-flops reset from the synchronizer of their own domain, 0 not
+
+crossings that fail the check: 0
+
+RESULT: PASS (CDC structure)

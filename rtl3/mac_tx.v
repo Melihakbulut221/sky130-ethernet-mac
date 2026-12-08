@@ -127,6 +127,7 @@ module mac_tx (
     endcase
 
     wire [7:0] dbyte = src_pause ? pbyte : fbyte;
+    wire       collide;        // a collision is being acted on (defined with the handshakes)
     reg  [7:0] byte_now;
     reg  [2:0] kind_now;
     always @* case (state)
@@ -138,6 +139,8 @@ module mac_tx (
         S_JAM:   begin byte_now = 8'h55; kind_now = K_RAW;  end
         S_ERR:   begin byte_now = 8'h00; kind_now = K_ERR;  end
         S_LPI:   begin byte_now = 8'h01; kind_now = K_LPI;  end
+        // idle follows the FCS, unless a collision is seen just now: then the jam starts here
+        S_TAIL:  begin byte_now = 8'h55; kind_now = collide ? K_RAW : K_IDLE; end
         default: begin byte_now = 8'h00; kind_now = K_IDLE; end
     endcase
 
@@ -162,7 +165,21 @@ module mac_tx (
     // before TX_EN rises, so 9 here gives a gap of exactly 12 byte times (96 bit times)
     wire ifg_ok   = (ifg == 4'd9);
     // a collision during the preamble is acted on after the SFD (802.3 4.2.3.2.4)
-    wire collide  = half & (col_seen | col) & body;
+    //
+    // In S_TAIL the state machine is done with the frame while its last byte is still on the
+    // way to the pins, and idle would follow. A collision seen there must still get its jam
+    // directly behind the frame, with TX_EN staying high:
+    //  * seen in the first byte time of S_TAIL: the byte behind the FCS in the output stage
+    //    becomes the first jam byte (kind_now above);
+    //  * seen in the first clock of the second byte time, with the last nibble on the pins:
+    //    the output stage holds idle already, so the pins are forced to the jam pattern for
+    //    two clocks (jam_pin) until the jam bytes of the state machine arrive;
+    //  * seen in the last clock: the pins are idle, the frame is over and counts as sent.
+    // In every case the jam is 32 bits long.
+    wire tail_last = (state == S_TAIL) & (cnt == 3'd1);
+    wire col_live  = col & ~(tail_last & phase);
+    assign collide = half & (col_seen | col_live) & body;
+    wire jam_pin   = half & (col_seen | col_live) & tail_last;
     wire go_pause = ifg_ok & want_pause;
     wire work     = ~fifo_empty | want_pause;
     reg  lpi_due;              // the line has been idle for the programmed time (registered)
@@ -226,9 +243,10 @@ module mac_tx (
             if (!pq_empty) begin pause_cnt <= pq_rdata; p_bor <= 1'b0; end
 
             // output stage: CRC and pins, one byte time behind the state machine
-            tx_en <= (q_kind != K_IDLE) & (q_kind != K_LPI);
+            tx_en <= ((q_kind != K_IDLE) & (q_kind != K_LPI)) | jam_pin;
             tx_er <= (q_kind == K_ERR) | (q_kind == K_LPI);
-            txd   <= (q_kind == K_LPI) ? 8'h01
+            txd   <= jam_pin ? (gmii ? 8'h55 : 8'h05)
+                   : (q_kind == K_LPI) ? 8'h01
                    : gmii ? out_byte : {4'h0, phase ? out_byte[7:4] : out_byte[3:0]};
             if (adv) begin
                 q_kind <= kind_now; q_byte <= byte_now;
@@ -242,7 +260,7 @@ module mac_tx (
                 endcase
             end
 
-            if (half && col && sending) col_seen <= 1'b1;
+            if (half && col_live && sending) col_seen <= 1'b1;
             if (fifo_re && flast)       tail_popped <= 1'b1;
 
             if (adv) begin
@@ -252,8 +270,11 @@ module mac_tx (
                 if (state != S_IDLE && txcnt != 7'd127) txcnt <= txcnt + 7'd1;
 
                 if (collide) begin
-                    // jam, then drop the rest of the frame; later than one slot time it is fatal
-                    state <= S_JAM; cnt <= 3'd0; late <= (txcnt >= 7'd66);
+                    // jam, then drop the rest of the frame; later than one slot time it is fatal.
+                    // Four jam bytes come from S_JAM; out of S_TAIL one of them is already in
+                    // the output stage, and one more was forced on the pins if cnt is 1
+                    state <= S_JAM; cnt <= (state == S_TAIL) ? cnt + 3'd1 : 3'd0;
+                    late <= (txcnt >= 7'd66);
                 end else case (state)
                 S_IDLE: begin
                     cnt <= 3'd0; bidx <= 5'd0; bi <= 2'd0; dcnt <= 6'd0; txcnt <= 7'd0;

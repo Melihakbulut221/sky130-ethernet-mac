@@ -13,7 +13,8 @@
 //
 // Registers (60h-8Fh):
 //   60-63  seconds, 64-67 nanoseconds: write = value for "set", read = value of "capture"
-//   68-6B  addend, least significant byte first
+//   68-6B  addend, least significant byte first; the new value takes effect as a whole
+//          when 6B is written (68-6A read back what was written)
 //   6C     command: [0] capture the clock into 60-67  [1] set the clock from 60-67
 //   6D     status, write 1 to clear: [0] receive timestamp valid  [1] transmit timestamp valid
 //   70-73  receive timestamp seconds, 74-77 nanoseconds, 78-79 sequence number, 7A message type
@@ -39,7 +40,7 @@ module ptp (
 
     output reg  [31:0] sec,
     output reg  [29:0] ns,
-    output wire [8:0]  step,         // nanoseconds added in this cycle
+    output reg  [8:0]  step,         // nanoseconds added in this cycle
     output wire        sec_tick,     // the seconds counter advances in this cycle
     output reg         pps,          // high for the first 100 ms of every second
     output wire        ev_ts         // pulse: a timestamp has been stored
@@ -47,13 +48,18 @@ module ptp (
     localparam [29:0] BILLION = 30'd1_000_000_000;
 
     reg [31:0] addend;
+    reg [23:0] addend_w;             // low three bytes as written, waiting for the top byte
     reg [23:0] sub;
     reg [31:0] w_sec, c_sec;
     reg [29:0] w_ns, c_ns;
     reg        do_set, do_cap;
 
+    // The carry out of the sub-nanosecond accumulator joins the nanoseconds one cycle after
+    // it was formed (step is a register): the 24-bit addition, the 31-bit addition, the
+    // compare with one second and the increment of the seconds in a row did not leave any
+    // margin in the 20 ns cycle at the slow corner. The clock runs at the same rate; a carry
+    // is counted 20 ns later than it would be.
     wire [24:0] sub_n  = {1'b0, sub} + {1'b0, addend[23:0]};
-    assign      step   = {1'b0, addend[31:24]} + {8'd0, sub_n[24]};
     wire [30:0] ns_n   = {1'b0, ns} + {22'd0, step};
     wire        wrap   = (ns_n >= {1'b0, BILLION});
     assign      sec_tick = wrap & ~do_set;
@@ -80,13 +86,15 @@ module ptp (
     always @(posedge clk or negedge rst_n)
         if (!rst_n) begin
             sec <= 32'd0; ns <= 30'd0; sub <= 24'd0; addend <= {8'd20, 24'd0}; pps <= 1'b0;
+            addend_w <= 24'd0; step <= 9'd20;
             w_sec <= 32'd0; w_ns <= 30'd0; c_sec <= 32'd0; c_ns <= 30'd0; do_set <= 1'b0; do_cap <= 1'b0;
             rx_c0 <= 62'd0; rx_c1 <= 62'd0; rx_w <= 1'b0; rx_r <= 1'b0; rx_n <= 2'd0; tx_c <= 62'd0; tx_pend <= 1'b0;
             rx_ts <= 62'd0; tx_ts <= 62'd0; rx_ts_seq <= 16'd0; rx_ts_msg <= 4'd0;
             rx_valid <= 1'b0; tx_valid <= 1'b0; rdata <= 8'd0;
         end else begin
             // the clock
-            sub <= sub_n[23:0];
+            sub  <= sub_n[23:0];
+            step <= {1'b0, addend[31:24]} + {8'd0, sub_n[24]};
             if (do_set) begin
                 sec <= w_sec; ns <= w_ns;
             end else if (wrap) begin
@@ -120,8 +128,8 @@ module ptp (
                 8'h62: w_sec[23:16]  <= wdata;   8'h63: w_sec[31:24] <= wdata;
                 8'h64: w_ns[7:0]     <= wdata;   8'h65: w_ns[15:8]   <= wdata;
                 8'h66: w_ns[23:16]   <= wdata;   8'h67: w_ns[29:24]  <= wdata[5:0];
-                8'h68: addend[7:0]   <= wdata;   8'h69: addend[15:8] <= wdata;
-                8'h6A: addend[23:16] <= wdata;   8'h6B: addend[31:24] <= wdata;
+                8'h68: addend_w[7:0]   <= wdata; 8'h69: addend_w[15:8] <= wdata;
+                8'h6A: addend_w[23:16] <= wdata; 8'h6B: addend <= {wdata, addend_w};
                 8'h6C: begin do_cap <= wdata[0]; do_set <= wdata[1]; end
                 8'h6D: begin
                     if (wdata[0] && !rx_store) rx_valid <= 1'b0;
@@ -136,8 +144,8 @@ module ptp (
                 8'h62: rdata <= c_sec[23:16];    8'h63: rdata <= c_sec[31:24];
                 8'h64: rdata <= c_ns[7:0];       8'h65: rdata <= c_ns[15:8];
                 8'h66: rdata <= c_ns[23:16];     8'h67: rdata <= {2'd0, c_ns[29:24]};
-                8'h68: rdata <= addend[7:0];     8'h69: rdata <= addend[15:8];
-                8'h6A: rdata <= addend[23:16];   8'h6B: rdata <= addend[31:24];
+                8'h68: rdata <= addend_w[7:0];   8'h69: rdata <= addend_w[15:8];
+                8'h6A: rdata <= addend_w[23:16]; 8'h6B: rdata <= addend[31:24];
                 8'h6D: rdata <= {6'd0, tx_valid, rx_valid};
                 8'h70: rdata <= rx_ts[37:30];    8'h71: rdata <= rx_ts[45:38];
                 8'h72: rdata <= rx_ts[53:46];    8'h73: rdata <= rx_ts[61:54];

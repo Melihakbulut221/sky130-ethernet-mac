@@ -1,0 +1,47 @@
+Stuck-at fault simulation of the scan test, p3n
+
+faults (stuck-at-0/1 on stems and branches)         208890
+detected                                            205303   98.28 %
+  by the chain test (implied)                        76987
+  by the reset patterns                               5304
+  by the capture patterns                           123012
+not detected                                          3587
+  no pattern exists under the test conditions         1837   (search exhausted: held by test_mode, scan_en,
+                                                             tie cells, memories, flip-flops outside the chains)
+  search given up after  100 reversals                1750
+coverage without the faults that have no pattern   99.15 %
+
+patterns: 11 reset, 4754 capture (1534 kept from random batches, 3220 from the search for single faults)
+
+not detected, by the register or pin behind the fault:
+  qbv_rdata                      no pattern exists       729
+  memory pins                    search given up         633
+  u_txp                          search given up         378
+  u_txp                          no pattern exists       297
+  qbv_rem                        search given up         263
+  flip-flops outside the chains  no pattern exists       234
+  r_obs                          search given up         204
+  rx_data_i                      no pattern exists       128
+  memory pins                    no pattern exists       106
+  qbv_rdata                      search given up          90
+  t_obs                          search given up          71
+  u_rxp                          search given up          62
+  u_tx                           no pattern exists        61
+  u_rxp                          no pattern exists        57
+  t_byp                          no pattern exists        38
+  u_rx                           no pattern exists        35
+  output pins                    no pattern exists        26
+  r_obs                          no pattern exists        26
+  regs_rdata                     search given up          24
+  other                          no pattern exists        20
+  t_obs                          no pattern exists        14
+  r_byp                          no pattern exists        14
+  qbv_rem                        no pattern exists        13
+  u_regs                         search given up          10
+  u_qbv                          no pattern exists         8
+  u_rx                           search given up           5
+  u_rs_sys                       no pattern exists         5
+  u_rs_tx                        no pattern exists         5
+  u_rs_rx                        no pattern exists         5
+  t_byp                          search given up           4
+  (the rest)                                              22

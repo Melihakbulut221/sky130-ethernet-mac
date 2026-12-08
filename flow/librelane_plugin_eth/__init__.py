@@ -29,8 +29,14 @@ chains that the repair leaves on the reset nets of the 125 MHz domains by balanc
 repair and deletes chains of single-fanout buffers (``collapse_buffer_chains.py``).
 
 ``Eth.PadScanInputs`` runs before the post-routing-estimate timing repair and puts a delay
-cell in front of the scan inputs listed in ``SCAN_HOLD_PADS``: the correction for scan-chain
-links that missed the hold check after routing in an earlier run (``pad_scan_inputs.py``).
+cell in front of the scan inputs listed in ``SCAN_HOLD_PADS``, or in front of all of them with
+``["*"]``: hold margin for the scan-chain links beyond what the repair leaves on estimated
+wires (``pad_scan_inputs.py``).
+
+``Eth.PlaceRegisters`` and ``Eth.ReleaseRegisters`` (macro flow only) fix the flip-flops named
+by ``PREPLACED_REGS`` inside ``PREPLACED_BOX`` for the two global placements and let them go
+afterwards (``place_registers.py``): a register that has to sit next to another one for
+timing, where the wire-length-driven placement would put it somewhere else.
 
 The chain order is written to ``scan_chains.json`` in the step directory; the scan test bench
 is generated from it (``scripts/scan_vectors.py``).
@@ -40,6 +46,7 @@ Found by LibreLane when this directory's parent is on PYTHONPATH (see ``flow/run
 import json
 import os
 import re
+from decimal import Decimal
 from typing import Dict, List, Optional, Tuple
 
 from librelane.common import Path
@@ -356,19 +363,18 @@ class BalanceResetTrees(OdbpyStep):
 @Step.factory.register()
 class PadScanInputs(OdbpyStep):
     """
-    Puts a delay cell in front of the scan input of the flip-flops listed in SCAN_HOLD_PADS:
-    the correction for scan-chain links that missed the hold check after routing in the
-    previous run (see pad_scan_inputs.py).
+    Puts a delay cell in front of the scan input of the flip-flops listed in SCAN_HOLD_PADS,
+    or of every flip-flop when the list is ["*"] (see pad_scan_inputs.py).
     """
 
     id = "Eth.PadScanInputs"
-    name = "Delay Cells on Listed Scan Inputs"
+    name = "Delay Cells on Scan Inputs"
 
     config_vars = list(OdbpyStep.config_vars) + [
         Variable(
             "SCAN_HOLD_PADS",
             Optional[List[str]],
-            "Q nets of the flip-flops that get a delay cell in front of their scan input.",
+            'Q nets of the flip-flops that get a delay cell in front of their scan input; ["*"] for all.',
             default=None,
         ),
     ]
@@ -378,9 +384,65 @@ class PadScanInputs(OdbpyStep):
 
     def get_command(self) -> List[str]:
         cmd = super().get_command()
-        for reg in self.config["SCAN_HOLD_PADS"] or []:
+        regs = self.config["SCAN_HOLD_PADS"] or []
+        if list(regs) == ["*"]:
+            return cmd + ["--all-flops"]
+        for reg in regs:
             cmd += ["--reg", reg]
         return cmd
+
+
+_PREPLACED_VARS = [
+    Variable(
+        "PREPLACED_REGS",
+        Optional[List[str]],
+        "Patterns (regular expressions on the Q net name) of the flip-flops that are placed by hand "
+        "before global placement.",
+        default=None,
+    ),
+    Variable(
+        "PREPLACED_BOX",
+        Optional[List[Decimal]],
+        "The box these flip-flops are spread over: x0, y0, x1, y1.",
+        default=None,
+        units="µm",
+    ),
+]
+
+
+@Step.factory.register()
+class PlaceRegisters(OdbpyStep):
+    """
+    Fixes the flip-flops named by PREPLACED_REGS on sites inside PREPLACED_BOX before global
+    placement (see place_registers.py). Does nothing when the list is not set.
+    """
+
+    id = "Eth.PlaceRegisters"
+    name = "Hand Placement of Timing-Critical Registers"
+
+    config_vars = list(OdbpyStep.config_vars) + _PREPLACED_VARS
+
+    def get_script_path(self) -> str:
+        return os.path.join(os.path.dirname(__file__), "place_registers.py")
+
+    def get_command(self) -> List[str]:
+        cmd = super().get_command()
+        for reg in self.config["PREPLACED_REGS"] or []:
+            cmd += ["--reg", reg]
+        if self.config["PREPLACED_BOX"]:
+            cmd += ["--box"] + [str(v) for v in self.config["PREPLACED_BOX"]]
+        return cmd
+
+
+@Step.factory.register()
+class ReleaseRegisters(PlaceRegisters):
+    """Makes the flip-flops of Eth.PlaceRegisters movable again, right after global placement."""
+
+    id = "Eth.ReleaseRegisters"
+    name = "Release of the Hand-Placed Registers"
+
+    def get_command(self) -> List[str]:
+        return super().get_command() + ["--release"]
 
 
 # MANUAL_GLOBAL_PLACEMENTS (the SRAM output buffers, flow/place_obuf.py) is applied a second
@@ -399,12 +461,19 @@ SUBSTITUTIONS = [
     ("-Eth.ResizerTimingPostGRT", PadScanInputs),
 ]
 
+# The macro flow also places a few registers by hand: fixed before the first global placement,
+# released after the second (the one that knows the pins).
+SUBSTITUTIONS_MACRO = SUBSTITUTIONS + [
+    ("-OpenROAD.GlobalPlacementSkipIO", PlaceRegisters),
+    ("+OpenROAD.GlobalPlacement", ReleaseRegisters),
+]
+
 
 @Flow.factory.register()
 class EthClassic(Classic):
     """The Classic flow with scan insertion after synthesis and repair without delay cells."""
 
-    Substitutions = SUBSTITUTIONS
+    Substitutions = SUBSTITUTIONS_MACRO
 
 
 @Flow.factory.register()

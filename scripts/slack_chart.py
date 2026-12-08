@@ -84,8 +84,9 @@ for p, (title, col, lo, hi, step) in enumerate(panels):
             o.append('<circle cx="%.1f" cy="%.1f" r="6.5" fill="%s" stroke="#ffffff" stroke-width="2">'
                      '<title>%s: %s %.3f ns</title></circle>' % (sx(v), y + jitter, COL[q[1]], q[0], title, q[col]))
         worst = vals[0][col]
-        o.append('<text x="%.1f" y="%.1f" font-size="14" fill="%s" text-anchor="end">%+.2f</text>'
-                 % (sx(max(worst, lo)) - 14, y + 5, INK, worst))
+        # the summaries hold three decimals: below 0.1 ns show them all instead of rounding twice
+        o.append('<text x="%.1f" y="%.1f" font-size="14" fill="%s" text-anchor="end">%s</text>'
+                 % (sx(max(worst, lo)) - 14, y + 5, INK, ("%+.3f" if abs(worst) < 0.1 else "%+.2f") % worst))
 o.append('<text x="40" y="%d" font-size="14" fill="%s">The number is the worst corner of the row. Setup of the 10/100 designs is '
          'measured against a 20 ns host clock and 40 ns MII clocks, that of the gigabit designs also against the 8 ns '
          'GMII clocks.</text>' % (H - 22, INK2))

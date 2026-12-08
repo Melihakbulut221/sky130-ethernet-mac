@@ -1,0 +1,9 @@
+simulation of the routed netlist with the delays of corner min_ff_n40C_1v95
+
+messages of the delay annotation: 0
+sdf_netlist: 163226 cells without a function left out, 3309 names with dots renamed
+sdf_netlist: 93182 wire delays: 22067 as buffers in the netlist, 69922 are zero, 1193 end at an antenna diode
+sdf_netlist: left out of the SDF file: 3656 groups of timing checks, 1 entries without a cell delay, 2 macros with bus pins
+frames on the line: 44 sent, 0 PAUSE, 0 collision fragments; frames to the host: 67
+latest edge after the clk125 pin at gigabit speed: gmii_gtx_clk 0.85 ns, gmii_txd 2.31 ns
+RESULT: PASS

@@ -7,6 +7,11 @@ caught  XON sent as XOFF :: RESULT: FAIL (1 errors)
 caught  no limit of 16 attempts :: RESULT: FAIL (6 errors)
 caught  late collision retried :: RESULT: FAIL (9 errors)
 MISSED  collision in the last bytes of a frame missed :: RESULT: PASS
+MISSED  slot time too short :: RESULT: PASS
+MISSED  slot time too long :: RESULT: PASS
+MISSED  gives up before the 16th attempt :: RESULT: PASS
+MISSED  pause timer does not borrow :: RESULT: PASS
+MISSED  frame counter wraps at 64 :: RESULT: PASS
 caught  FCS bytes not shifted out :: RESULT: FAIL (watchdog, simulation hung)
 caught  CRC starts from zero :: RESULT: FAIL (watchdog, simulation hung)
 caught  no gap after the carrier went away :: RESULT: FAIL (2 errors)
@@ -41,4 +46,4 @@ caught  FIFO output register never empties :: RESULT: FAIL (watchdog, simulation
 caught  receive pin stage corrupts a data bit :: RESULT: FAIL (watchdog, simulation hung)
 caught  MDIO read and write opcodes swapped :: RESULT: FAIL (2 errors)
 caught  long frames not flagged :: RESULT: FAIL (1001 errors)
-mutations: 43, missed: 1
+mutations: 48, missed: 6

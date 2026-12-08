@@ -4,7 +4,8 @@ into FAIL. The mutants are simulated in parallel in one container run.
   python3 scripts/mutation_check.py [rtl-dir] [test-bench]     (default: rtl tb/tb_eth_mac.v)
 
 Mutations whose pattern does not occur in the chosen RTL are left out (the list covers the
-MAC with and without the version-3 features).
+MAC with and without the version-3 features). MUT_ONLY="text|text" runs only the mutations
+whose description contains one of the texts.
 """
 import os
 import shutil
@@ -24,6 +25,16 @@ MUT = [
     ("mac_tx.v", "attempts == 5'd15", "attempts == 5'd17", "no limit of 16 attempts"),
     ("mac_tx.v", "late <= (txcnt >= 7'd66)", "late <= 1'b0", "late collision retried"),
     ("mac_tx.v", "(state == S_FCS) | (state == S_TAIL);", "(state == S_FCS);", "collision in the last bytes of a frame missed"),
+    ("mac_tx.v", "    wire jam_pin   = half & (col_seen | col_live) & tail_last;", "    wire jam_pin   = 1'b0;", "no jam behind a collision in the last nibble"),
+    ("mac_tx.v", "kind_now = collide ? K_RAW : K_IDLE; end", "kind_now = K_IDLE; end", "jam one byte late behind the last byte"),
+    ("mac_tx.v", "cnt <= (state == S_TAIL) ? cnt + 3'd1 : 3'd0;", "cnt <= 3'd0;", "jam too long at the end of a frame"),
+    ("mac_tx.v", "wire col_live  = col & ~(tail_last & phase);", "wire col_live  = col;", "jam behind an idle clock"),
+    ("mac_tx.v", "late <= (txcnt >= 7'd66)", "late <= (txcnt >= 7'd60)", "slot time too short"),
+    ("mac_tx.v", "late <= (txcnt >= 7'd66)", "late <= (txcnt >= 7'd72)", "slot time too long"),
+    ("mac_tx.v", "attempts == 5'd15", "attempts == 5'd12", "gives up before the 16th attempt"),
+    ("mac_tx.v", "if (p_bor) pause_cnt[15:8] <= pause_cnt[15:8] - 8'd1;", "", "pause timer does not borrow"),
+    ("frame_buf.v", "frames <= frames + {8'd0, w_commit & ~w_abort} - {8'd0, release_ok};", "frames <= (frames + {8'd0, w_commit & ~w_abort} - {8'd0, release_ok}) & 9'h03F;", "frame counter wraps at 64"),
+    ("ptp.v", "8'h6A: addend_w[23:16] <= wdata; 8'h6B: addend <= {wdata, addend_w};", "8'h6A: begin addend_w[23:16] <= wdata; addend[23:0] <= {wdata, addend_w[15:0]}; end 8'h6B: addend <= {wdata, addend_w};", "addend takes effect before its top byte"),
     ("mac_tx.v", "K_FCS:  crc <= {8'hFF, crc[31:8]};", "K_FCS:  crc <= crc;", "FCS bytes not shifted out"),
     ("mac_tx.v", "K_SFD:  crc <= 32'hFFFFFFFF;", "K_SFD:  crc <= 32'h0;", "CRC starts from zero"),
     # (removing "& ~(half & crs)" from go_data alone changes nothing the test can see: the gap
@@ -110,6 +121,8 @@ MUT = [
 # dead, in the version without that feature)
 MUT = [m[:4] for m in MUT if os.path.exists(os.path.join(ROOT, RTL, m[0]))
        and all(t in open(os.path.join(ROOT, RTL, m[0])).read() for t in (m[1],) + tuple(m[4:]))]
+if os.environ.get("MUT_ONLY"):     # only the mutations whose description contains one of these texts
+    MUT = [m for m in MUT if any(t in m[3] for t in os.environ["MUT_ONLY"].split("|"))]
 work = os.path.join(ROOT, "tb", "out", "mut")
 shutil.rmtree(work, ignore_errors=True)
 for k, (fn, a, b, what) in enumerate(MUT):

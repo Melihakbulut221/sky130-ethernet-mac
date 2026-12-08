@@ -43,7 +43,7 @@ the buffer was full, 52 PAUSE frames received, 54 alignment errors.
 |---|---|---|
 | 60–63 | seconds | write: value for "set"; read: value of the last "capture" |
 | 64–67 | nanoseconds | same |
-| 68–6B | addend | nanoseconds added per host clock cycle, 8.24 fixed point; reset 20.0 (50 MHz). One step is 2^-24 ns per cycle, about 3 parts per billion |
+| 68–6B | addend | nanoseconds added per host clock cycle, 8.24 fixed point; reset 20.0 (50 MHz). One step is 2^-24 ns per cycle, about 3 parts per billion. Write the least significant byte first: the new value takes effect as a whole when 6B is written |
 | 6C | command | [0] capture the clock into 60–67, [1] set the clock from 60–67 |
 | 6D | status | write 1 to clear. [0] receive timestamp valid, [1] transmit timestamp valid. A valid timestamp is not overwritten |
 | 70–73, 74–77 | receive timestamp | seconds, nanoseconds: start-of-frame delimiter of the last accepted PTP event message |
